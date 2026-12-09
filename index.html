@@ -3,61 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terra Sabana — Cotizador y Enlaces</title>
+  <title>Terra Sabana — Catálogo y Pedidos</title>
   <style>
     :root {
-      --bg: #f6f3ee;
+      --bg: #f4f0ea;
       --card: #ffffff;
-      --text: #1e1b18;
+      --text: #1c1917;
       --muted: #5c534a;
       --accent: #2f5233;
+      --accent-soft: #eef5ef;
       --border: #dfd8ce;
-      --swatch: #2f241d;
+      --swatch: #5a3b28;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .box { max-width: 500px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    h1 { margin: 0 0 4px; font-size: 20px; }
-    .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
-    .preview { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #faf8f5; margin-bottom: 14px; }
-    .photo-slot { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; border: 1px dashed #c8bfb2; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; position: relative; }
-    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .placeholder { padding: 14px; text-align: center; font-size: 12px; color: var(--muted); }
-    .placeholder-dot { width: 42px; height: 42px; border-radius: 50%; background: var(--swatch); margin: 0 auto 8px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
-    .badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
-    .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--swatch); border: 1px solid rgba(0,0,0,0.2); }
-    .model-title { font-size: 18px; font-weight: 700; margin: 6px 0 2px; }
-    .price { font-size: 17px; font-weight: 700; color: var(--accent); }
-    .note-small { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
-    select, input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: #fff; }
-    .colors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .color-btn { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; text-align: left; cursor: pointer; }
-    .color-btn.active { border-color: var(--accent); background: #eef4ef; font-weight: 700; }
-    .mini-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.2); }
-    .summary { background: #f6f3ee; border-radius: 10px; padding: 12px; margin-top: 14px; font-size: 13px; line-height: 1.5; }
-    .wa-btn { display: block; width: 100%; margin-top: 14px; padding: 13px; text-align: center; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700; border-radius: 12px; font-size: 15px; }
-    .secondary-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .sec-btn { display: block; padding: 10px 6px; text-align: center; text-decoration: none; background: #faf8f5; color: var(--text); border: 1px solid var(--border); font-weight: 600; border-radius: 10px; font-size: 12px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px 14px 88px;
+    }
+    .box {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.05);
+    }
+    .header-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    h1 { margin: 0; font-size: 21px; letter-spacing: -0.2px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .sub { margin: 4px 0 14px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+
+    .preview {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #faf8f5;
+      margin-bottom: 14px;
+    }
+    .photo-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .placeholder {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .placeholder-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--swatch);
+      margin: 0 auto 8px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .thumb-strip::-webkit-scrollbar { display: none; }
+    .thumb-btn {
+      flex: 0 0 64px;
+      height: 52px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      padding: 0;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      opacity: 0.72;
+    }
+    .thumb-btn.active {
+      border-color: var(--accent);
+      opacity: 1;
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 12.5px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--swatch);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .price { font-size: 18px; font-weight: 800; color: var(--accent); }
+    .model-title { font-size: 17px; font-weight: 700; margin: 8px 0 2px; }
+    .note-small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 14px 0 6px;
+    }
+    select, input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .seg-btn {
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .seg-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .colors {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .color-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .color-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .mini-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .summary {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .wa-btn {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    .secondary-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sec-btn {
+      display: block;
+      padding: 10px 6px;
+      text-align: center;
+      text-decoration: none;
+      background: #faf8f5;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      border-radius: 10px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>Terra Sabana</h1>
-    <p class="sub">Cuero genuino y durabilidad cosida a mano. Elige modelo y tono en la misma pantalla.</p>
+    <div class="header-top">
+      <h1>Terra Sabana</h1>
+      <span class="tag">Cuero genuino</span>
+    </div>
+    <p class="sub">Toca una foto o elige modelo y tono, y envía tu pedido directo a WhatsApp.</p>
 
     <div class="preview">
       <div class="photo-slot" id="photoSlot"></div>
-      <div class="badge">
-        <span class="dot" id="previewDot"></span>
-        <span id="previewColorName">Tabaco Petrolizado</span>
+      <div class="thumb-strip" id="thumbStrip" aria-label="Miniaturas"></div>
+      <div class="meta-row">
+        <span class="badge">
+          <span class="dot" id="previewDot"></span>
+          <span id="previewColorName">Tabaco Envejecido</span>
+        </span>
+        <span class="price" id="previewPrice">$271.000 COP</span>
       </div>
       <div class="model-title" id="previewModelName">Ónix y demás botas</div>
-      <div class="price" id="previewPrice">$271.000 COP</div>
       <div class="note-small" id="previewExtra">Incluye Grasa Premium · Envío por Inter Rapidísimo a cargo del comprador</div>
     </div>
 
-    <label for="modelSelect">Modelo y precio</label>
+    <label for="modelSelect">1. Modelo</label>
     <select id="modelSelect">
       <option value="Ónix y demás botas|271000|291000|bota|onix">Ónix y demás botas — $271.000 / $291.000</option>
       <option value="TS Horus|381000|381000|bota|general">TS Horus — $381.000</option>
@@ -75,11 +307,8 @@
       <option value="Cotizas|121000|121000|cotiza|general">Cotizas — $121.000</option>
     </select>
 
-    <label id="tierLabel" for="tierSelect">Versión / acabado</label>
-    <select id="tierSelect"></select>
-
     <div id="onixStyleWrap">
-      <label for="onixStyleSelect">Referencia / foto Ónix</label>
+      <label for="onixStyleSelect">2. Referencia Ónix</label>
       <select id="onixStyleSelect">
         <option value="La Cotiza (bordado dorado)|20E451D7-E8CE-42B4-9F4A-72817AF7A684.jpeg|Tabaco Envejecido">Ónix La Cotiza — Bordado dorado</option>
         <option value="Arena / Miel limpia (sin bordado)|A77A76FC-AFD8-4708-8A9E-8D8F7DA67E36.jpeg|Avellana">Ónix Arena / Miel — Sin bordado</option>
@@ -91,22 +320,25 @@
       </select>
     </div>
 
-    <label>Color de cuero</label>
+    <label>3. Acabado y tiempo de entrega</label>
+    <div class="seg-grid" id="customToggle">
+      <button type="button" class="seg-btn active" data-custom="no">Estándar<br><small>8 días hábiles</small></button>
+      <button type="button" class="seg-btn" data-custom="si">Personalizada<br><small>10 días hábiles</small></button>
+    </div>
+
+    <label id="tierLabel" for="tierSelect">Precio según versión</label>
+    <select id="tierSelect"></select>
+
+    <label>4. Color de cuero</label>
     <div class="colors" id="colorList"></div>
 
-    <label for="customCheck">Personalización (bordado, hilo, grabado láser o ajuste)</label>
-    <select id="customCheck">
-      <option value="no">Estándar sin personalización (8 días hábiles)</option>
-      <option value="si">Con personalización (10 días hábiles)</option>
-    </select>
-
-    <label for="payType">Modalidad de pago</label>
+    <label for="payType">5. Modalidad de pago</label>
     <select id="payType">
       <option value="contraentrega">Contraentrega (solo estándar sin personalización)</option>
       <option value="fabrica">Fabricación / pedido (50% de anticipo)</option>
     </select>
 
-    <label for="tallaInput">Talla, costura o nota adicional</label>
+    <label for="tallaInput">6. Talla o detalle adicional</label>
     <input id="tallaInput" type="text" placeholder="Ej: Talla 41, horma justa al ancho" />
 
     <div class="summary" id="summaryBox"></div>
@@ -140,13 +372,15 @@
       "Avellana": ""
     };
 
-    let selectedColor = colors[0];
+    let selectedColor = colors[1];
+    let isCustom = false;
+
     const colorList = document.getElementById("colorList");
     const modelSelect = document.getElementById("modelSelect");
     const tierSelect = document.getElementById("tierSelect");
     const onixStyleWrap = document.getElementById("onixStyleWrap");
     const onixStyleSelect = document.getElementById("onixStyleSelect");
-    const customCheck = document.getElementById("customCheck");
+    const thumbStrip = document.getElementById("thumbStrip");
     const payType = document.getElementById("payType");
     const tallaInput = document.getElementById("tallaInput");
     const photoSlot = document.getElementById("photoSlot");
@@ -155,28 +389,77 @@
 
     const fmt = (n) => "$" + n.toLocaleString("es-CO") + " COP";
 
+    function syncColorButtons() {
+      document.querySelectorAll(".color-btn").forEach((el) => {
+        el.classList.toggle("active", el.dataset.color === selectedColor.name);
+      });
+    }
+
     function setActiveColorByName(name) {
       const found = colors.find((c) => c.name === name);
       if (!found) return;
       selectedColor = found;
-      document.querySelectorAll(".color-btn").forEach((el) => {
-        el.classList.toggle("active", el.dataset.color === found.name);
-      });
+      syncColorButtons();
     }
 
-    colors.forEach((c, idx) => {
+    colors.forEach((c) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.dataset.color = c.name;
-      btn.className = "color-btn" + (idx === 0 ? " active" : "");
+      btn.className = "color-btn" + (c.name === selectedColor.name ? " active" : "");
       btn.innerHTML = `<span class="mini-dot" style="background:${c.hex}"></span><span>${c.name}</span>`;
       btn.onclick = () => {
         selectedColor = c;
-        document.querySelectorAll(".color-btn").forEach((el) => el.classList.remove("active"));
-        btn.classList.add("active");
+        syncColorButtons();
         updateUI();
       };
       colorList.appendChild(btn);
+    });
+
+    function buildThumbnails(group) {
+      thumbStrip.innerHTML = "";
+      if (group !== "onix") {
+        thumbStrip.style.display = "none";
+        return;
+      }
+      thumbStrip.style.display = "flex";
+      Array.from(onixStyleSelect.options).forEach((opt, idx) => {
+        const [, imgFile, suggestedColor] = opt.value.split("|");
+        const tBtn = document.createElement("button");
+        tBtn.type = "button";
+        tBtn.className = "thumb-btn" + (onixStyleSelect.selectedIndex === idx ? " active" : "");
+        tBtn.title = opt.textContent;
+        tBtn.innerHTML = `<img src="${imgFile}" alt="${opt.textContent}" />`;
+        tBtn.onclick = () => {
+          onixStyleSelect.selectedIndex = idx;
+          if (suggestedColor) setActiveColorByName(suggestedColor);
+          if (idx > 0 && !isCustom) {
+            setCustomMode(true, false);
+          }
+          updateUI();
+        };
+        thumbStrip.appendChild(tBtn);
+      });
+    }
+
+    function setCustomMode(customVal, syncTierSelect = true) {
+      isCustom = customVal;
+      document.querySelectorAll("#customToggle .seg-btn").forEach((b) => {
+        b.classList.toggle("active", (b.dataset.custom === "si") === isCustom);
+      });
+      if (isCustom && payType.value === "contraentrega") {
+        payType.value = "fabrica";
+      }
+      if (syncTierSelect && tierSelect.options.length > 1) {
+        tierSelect.selectedIndex = isCustom ? 1 : 0;
+      }
+    }
+
+    document.querySelectorAll("#customToggle .seg-btn").forEach((btn) => {
+      btn.onclick = () => {
+        setCustomMode(btn.dataset.custom === "si", true);
+        updateUI();
+      };
     });
 
     function syncTiers() {
@@ -200,7 +483,9 @@
         opt2.textContent = `Personalizada — ${fmt(p2)}`;
         tierSelect.appendChild(opt1);
         tierSelect.appendChild(opt2);
+        tierSelect.selectedIndex = isCustom ? 1 : 0;
       }
+      buildThumbnails(group);
     }
 
     function renderPhoto(modelName, colorName, group) {
@@ -233,12 +518,7 @@
       const [modelName, , , kind, group] = modelSelect.value.split("|");
       const [priceStr, tierLabel] = tierSelect.value.split("|");
       const price = Number(priceStr);
-      const isCustom = customCheck.value === "si";
       const days = isCustom ? "10 días hábiles" : "8 días hábiles";
-
-      if (isCustom && payType.value === "contraentrega") {
-        payType.value = "fabrica";
-      }
 
       document.documentElement.style.setProperty("--swatch", selectedColor.hex);
       document.getElementById("previewDot").style.background = selectedColor.hex;
@@ -250,6 +530,7 @@
       document.getElementById("previewExtra").textContent =
         `${greaseText}Envío por Inter Rapidísimo a cargo del comprador`;
 
+      buildThumbnails(group);
       renderPhoto(modelName, selectedColor.name, group);
 
       let depositText = "";
@@ -295,7 +576,7 @@
       updateUI();
     });
 
-    [tierSelect, customCheck, payType, tallaInput].forEach((el) => {
+    [tierSelect, payType, tallaInput].forEach((el) => {
       el.addEventListener("input", updateUI);
       el.addEventListener("change", updateUI);
     });
