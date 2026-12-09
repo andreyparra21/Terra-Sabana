@@ -52,31 +52,44 @@
         <span class="dot" id="previewDot"></span>
         <span id="previewColorName">Tabaco Petrolizado</span>
       </div>
-      <div class="model-title" id="previewModelName">TS Horus</div>
-      <div class="price" id="previewPrice">$381.000 COP</div>
+      <div class="model-title" id="previewModelName">Ónix y demás botas</div>
+      <div class="price" id="previewPrice">$271.000 COP</div>
       <div class="note-small" id="previewExtra">Incluye Grasa Premium · Envío por Inter Rapidísimo a cargo del comprador</div>
     </div>
 
     <label for="modelSelect">Modelo y precio</label>
     <select id="modelSelect">
-      <option value="TS Horus|381000|381000|bota">TS Horus — $381.000</option>
-      <option value="Trevor|381000|381000|bota">Trevor — $381.000</option>
-      <option value="Triar|361000|361000|bota">Triar — $361.000</option>
-      <option value="Femm|351000|371000|bota">Femm — $351.000 / $371.000</option>
-      <option value="Suansi|341000|341000|bota">Suansi — $341.000</option>
-      <option value="Ercce|321000|321000|bota">Ercce — $321.000</option>
-      <option value="Hart|311000|321000|bota">Hart — $311.000 / $321.000</option>
-      <option value="Botín TS Chelsea|301000|301000|bota">Botín TS Chelsea — $301.000</option>
-      <option value="Magnate|299000|315000|bota">Magnate — $299.000 / $315.000</option>
-      <option value="Riat|291000|291000|bota">Riat — $291.000</option>
-      <option value="Rústico TS|291000|291000|bota">Rústico TS — $291.000</option>
-      <option value="Blakart|271000|291000|bota">Blakart — $271.000 / $291.000</option>
-      <option value="Ónix y demás botas|271000|291000|bota">Ónix y demás botas — $271.000 / $291.000</option>
-      <option value="Cotizas|121000|121000|cotiza">Cotizas — $121.000</option>
+      <option value="Ónix y demás botas|271000|291000|bota|onix">Ónix y demás botas — $271.000 / $291.000</option>
+      <option value="TS Horus|381000|381000|bota|general">TS Horus — $381.000</option>
+      <option value="Trevor|381000|381000|bota|general">Trevor — $381.000</option>
+      <option value="Triar|361000|361000|bota|general">Triar — $361.000</option>
+      <option value="Femm|351000|371000|bota|general">Femm — $351.000 / $371.000</option>
+      <option value="Suansi|341000|341000|bota|general">Suansi — $341.000</option>
+      <option value="Ercce|321000|321000|bota|general">Ercce — $321.000</option>
+      <option value="Hart|311000|321000|bota|general">Hart — $311.000 / $321.000</option>
+      <option value="Botín TS Chelsea|301000|301000|bota|general">Botín TS Chelsea — $301.000</option>
+      <option value="Magnate|299000|315000|bota|general">Magnate — $299.000 / $315.000</option>
+      <option value="Riat|291000|291000|bota|general">Riat — $291.000</option>
+      <option value="Rústico TS|291000|291000|bota|general">Rústico TS — $291.000</option>
+      <option value="Blakart|271000|291000|bota|general">Blakart — $271.000 / $291.000</option>
+      <option value="Cotizas|121000|121000|cotiza|general">Cotizas — $121.000</option>
     </select>
 
     <label id="tierLabel" for="tierSelect">Versión / acabado</label>
     <select id="tierSelect"></select>
+
+    <div id="onixStyleWrap">
+      <label for="onixStyleSelect">Referencia / foto Ónix</label>
+      <select id="onixStyleSelect">
+        <option value="La Cotiza (bordado dorado)|20E451D7-E8CE-42B4-9F4A-72817AF7A684.jpeg|Tabaco Envejecido">Ónix La Cotiza — Bordado dorado</option>
+        <option value="Arena / Miel limpia (sin bordado)|A77A76FC-AFD8-4708-8A9E-8D8F7DA67E36.jpeg|Avellana">Ónix Arena / Miel — Sin bordado</option>
+        <option value="Quiroga / EQ (bordado blanco)|18A8374F-1E21-4D71-AEF7-B29C6C7D58C7.jpeg|Tabaco Envejecido">Ónix Quiroga / EQ — Bordado blanco</option>
+        <option value="Ganadería El Palmar (con cierre)|77097D21-7143-4CD1-AC85-3C4683A92D27.jpeg|Tabaco Petrolizado">Ónix Ganadería El Palmar — Con cierre</option>
+        <option value="Castro (bordado dorado)|1C10156B-8A1B-492B-A54A-A81CD7A9E660.jpeg|Tabaco Petrolizado">Ónix Castro — Bordado dorado</option>
+        <option value="Floral Miel (con cierre)|49796284-AEC3-4C19-9F9C-2C350D3F51E0.jpeg|Avellana">Ónix Floral Miel — Con cierre</option>
+        <option value="Yoly y Fabi (con cierre)|D8F74EA6-2F29-4FB1-8A11-CECB6C888D56.jpeg|Bolañero Envejecido">Ónix Yoly y Fabi — Con cierre</option>
+      </select>
+    </div>
 
     <label>Color de cuero</label>
     <div class="colors" id="colorList"></div>
@@ -108,22 +121,6 @@
   </div>
 
   <script>
-    const photoMap = {
-      // "TS Horus|Tabaco Petrolizado": "",
-      // "Magnate|Coñac": "",
-      // "Botín TS Chelsea|Avellana": "",
-      // "Cotizas|Ladrillo": ""
-    };
-
-    const colorFallback = {
-      "Tabaco Petrolizado": "",
-      "Tabaco Envejecido": "",
-      "Coñac": "",
-      "Ladrillo": "",
-      "Bolañero Envejecido": "",
-      "Avellana": ""
-    };
-
     const colors = [
       { name: "Tabaco Petrolizado", hex: "#2f241d" },
       { name: "Tabaco Envejecido", hex: "#5a3b28" },
@@ -133,10 +130,22 @@
       { name: "Avellana", hex: "#7c5335" }
     ];
 
+    const photoMap = {};
+    const colorFallback = {
+      "Tabaco Petrolizado": "",
+      "Tabaco Envejecido": "",
+      "Coñac": "",
+      "Ladrillo": "",
+      "Bolañero Envejecido": "",
+      "Avellana": ""
+    };
+
     let selectedColor = colors[0];
     const colorList = document.getElementById("colorList");
     const modelSelect = document.getElementById("modelSelect");
     const tierSelect = document.getElementById("tierSelect");
+    const onixStyleWrap = document.getElementById("onixStyleWrap");
+    const onixStyleSelect = document.getElementById("onixStyleSelect");
     const customCheck = document.getElementById("customCheck");
     const payType = document.getElementById("payType");
     const tallaInput = document.getElementById("tallaInput");
@@ -146,9 +155,19 @@
 
     const fmt = (n) => "$" + n.toLocaleString("es-CO") + " COP";
 
+    function setActiveColorByName(name) {
+      const found = colors.find((c) => c.name === name);
+      if (!found) return;
+      selectedColor = found;
+      document.querySelectorAll(".color-btn").forEach((el) => {
+        el.classList.toggle("active", el.dataset.color === found.name);
+      });
+    }
+
     colors.forEach((c, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.dataset.color = c.name;
       btn.className = "color-btn" + (idx === 0 ? " active" : "");
       btn.innerHTML = `<span class="mini-dot" style="background:${c.hex}"></span><span>${c.name}</span>`;
       btn.onclick = () => {
@@ -161,10 +180,11 @@
     });
 
     function syncTiers() {
-      const [modelName, p1Str, p2Str] = modelSelect.value.split("|");
+      const [modelName, p1Str, p2Str, , group] = modelSelect.value.split("|");
       const p1 = Number(p1Str);
       const p2 = Number(p2Str);
       tierSelect.innerHTML = "";
+      onixStyleWrap.style.display = group === "onix" ? "block" : "none";
 
       if (p1 === p2) {
         const opt = document.createElement("option");
@@ -173,35 +193,44 @@
         tierSelect.appendChild(opt);
       } else {
         const opt1 = document.createElement("option");
-        opt1.value = `${p1}|Opción base (${fmt(p1)})`;
-        opt1.textContent = `Opción base — ${fmt(p1)}`;
+        opt1.value = `${p1}|Estándar (${fmt(p1)})`;
+        opt1.textContent = `Estándar — ${fmt(p1)}`;
         const opt2 = document.createElement("option");
-        opt2.value = `${p2}|Opción superior (${fmt(p2)})`;
-        opt2.textContent = `Opción superior — ${fmt(p2)}`;
+        opt2.value = `${p2}|Personalizada (${fmt(p2)})`;
+        opt2.textContent = `Personalizada — ${fmt(p2)}`;
         tierSelect.appendChild(opt1);
         tierSelect.appendChild(opt2);
       }
     }
 
-    function renderPhoto(modelName, colorName) {
-      const exactKey = `${modelName}|${colorName}`;
-      const imgUrl = (photoMap[exactKey] || colorFallback[colorName] || "").trim();
+    function renderPhoto(modelName, colorName, group) {
+      let imgUrl = "";
+      let caption = `${modelName} · ${colorName}`;
+
+      if (group === "onix") {
+        const [styleLabel, styleImg] = onixStyleSelect.value.split("|");
+        imgUrl = (styleImg || "").trim();
+        caption = `Ónix — ${styleLabel}`;
+      } else {
+        const exactKey = `${modelName}|${colorName}`;
+        imgUrl = (photoMap[exactKey] || colorFallback[colorName] || "").trim();
+      }
 
       if (imgUrl) {
-        photoSlot.innerHTML = `<img src="${imgUrl}" alt="${modelName} en ${colorName}" />`;
+        photoSlot.innerHTML = `<img src="${imgUrl}" alt="${caption}" />`;
       } else {
         photoSlot.innerHTML = `
           <div class="placeholder">
             <div class="placeholder-dot" style="background:${selectedColor.hex}"></div>
-            <div><strong>Espacio listo para foto real:</strong> ${modelName} · ${colorName}</div>
-            <div>Agrega la URL en <code>photoMap</code> o <code>colorFallback</code> dentro del código.</div>
+            <div><strong>Espacio listo para foto real:</strong> ${caption}</div>
+            <div>Sube la imagen en GitHub y vincula su ruta en el código.</div>
           </div>
         `;
       }
     }
 
     function updateUI() {
-      const [modelName, , , kind] = modelSelect.value.split("|");
+      const [modelName, , , kind, group] = modelSelect.value.split("|");
       const [priceStr, tierLabel] = tierSelect.value.split("|");
       const price = Number(priceStr);
       const isCustom = customCheck.value === "si";
@@ -221,7 +250,7 @@
       document.getElementById("previewExtra").textContent =
         `${greaseText}Envío por Inter Rapidísimo a cargo del comprador`;
 
-      renderPhoto(modelName, selectedColor.name);
+      renderPhoto(modelName, selectedColor.name, group);
 
       let depositText = "";
       if (payType.value === "contraentrega") {
@@ -231,9 +260,10 @@
         depositText = `Anticipo del 50%: ${fmt(Math.round(price * 0.5))}`;
       }
 
+      const styleNote = group === "onix" ? ` · Referencia: ${onixStyleSelect.value.split("|")[0]}` : "";
       const detail = tallaInput.value.trim() || "Por confirmar";
       summaryBox.innerHTML = `
-        <strong>Resumen:</strong> ${modelName} (${tierLabel}) en <strong>${selectedColor.name}</strong><br>
+        <strong>Resumen:</strong> ${modelName} (${tierLabel})${styleNote} en <strong>${selectedColor.name}</strong><br>
         <strong>Precio:</strong> ${fmt(price)} · <strong>Entrega:</strong> ${days}<br>
         <strong>Anticipo / pago:</strong> ${depositText}<br>
         <strong>Envío:</strong> Por Inter Rapidísimo a cargo del comprador${kind === "bota" ? " · Incluye Grasa Premium" : ""}<br>
@@ -242,7 +272,7 @@
 
       const msg = [
         "Hola Terra Sabana, quiero cotizar este pedido:",
-        `- Modelo: ${modelName} (${tierLabel})`,
+        `- Modelo: ${modelName} (${tierLabel})${styleNote}`,
         `- Color: ${selectedColor.name}`,
         `- Precio referencia: ${fmt(price)}`,
         `- Tipo: ${isCustom ? "Con personalización (10 días hábiles)" : "Estándar (8 días hábiles)"}`,
@@ -254,10 +284,17 @@
       waLink.href = `https://wa.me/573125962533?text=${encodeURIComponent(msg)}`;
     }
 
+    onixStyleSelect.addEventListener("change", () => {
+      const [, , suggestedColor] = onixStyleSelect.value.split("|");
+      if (suggestedColor) setActiveColorByName(suggestedColor);
+      updateUI();
+    });
+
     modelSelect.addEventListener("change", () => {
       syncTiers();
       updateUI();
     });
+
     [tierSelect, customCheck, payType, tallaInput].forEach((el) => {
       el.addEventListener("input", updateUI);
       el.addEventListener("change", updateUI);
