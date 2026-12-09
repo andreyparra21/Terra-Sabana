@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terra Sabana — Cotizador y Enlaces</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1e1b18;
+      --muted: #5c534a;
+      --accent: #2f5233;
+      --border: #dfd8ce;
+      --swatch: #2f241d;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .box { max-width: 500px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .preview { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #faf8f5; margin-bottom: 14px; }
+    .photo-slot { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; border: 1px dashed #c8bfb2; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; position: relative; }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .placeholder { padding: 14px; text-align: center; font-size: 12px; color: var(--muted); }
+    .placeholder-dot { width: 42px; height: 42px; border-radius: 50%; background: var(--swatch); margin: 0 auto 8px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--swatch); border: 1px solid rgba(0,0,0,0.2); }
+    .model-title { font-size: 18px; font-weight: 700; margin: 6px 0 2px; }
+    .price { font-size: 17px; font-weight: 700; color: var(--accent); }
+    .note-small { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+    select, input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: #fff; }
+    .colors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .color-btn { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; text-align: left; cursor: pointer; }
+    .color-btn.active { border-color: var(--accent); background: #eef4ef; font-weight: 700; }
+    .mini-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.2); }
+    .summary { background: #f6f3ee; border-radius: 10px; padding: 12px; margin-top: 14px; font-size: 13px; line-height: 1.5; }
+    .wa-btn { display: block; width: 100%; margin-top: 14px; padding: 13px; text-align: center; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700; border-radius: 12px; font-size: 15px; }
+    .secondary-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .sec-btn { display: block; padding: 10px 6px; text-align: center; text-decoration: none; background: #faf8f5; color: var(--text); border: 1px solid var(--border); font-weight: 600; border-radius: 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Terra Sabana</h1>
+    <p class="sub">Cuero genuino y durabilidad cosida a mano. Elige modelo y tono en la misma pantalla.</p>
+
+    <div class="preview">
+      <div class="photo-slot" id="photoSlot"></div>
+      <div class="badge">
+        <span class="dot" id="previewDot"></span>
+        <span id="previewColorName">Tabaco Petrolizado</span>
+      </div>
+      <div class="model-title" id="previewModelName">TS Horus</div>
+      <div class="price" id="previewPrice">$381.000 COP</div>
+      <div class="note-small" id="previewExtra">Incluye Grasa Premium · Envío por Inter Rapidísimo a cargo del comprador</div>
+    </div>
+
+    <label for="modelSelect">Modelo y precio</label>
+    <select id="modelSelect">
+      <option value="TS Horus|381000|381000|bota">TS Horus — $381.000</option>
+      <option value="Trevor|381000|381000|bota">Trevor — $381.000</option>
+      <option value="Triar|361000|361000|bota">Triar — $361.000</option>
+      <option value="Femm|351000|371000|bota">Femm — $351.000 / $371.000</option>
+      <option value="Suansi|341000|341000|bota">Suansi — $341.000</option>
+      <option value="Ercce|321000|321000|bota">Ercce — $321.000</option>
+      <option value="Hart|311000|321000|bota">Hart — $311.000 / $321.000</option>
+      <option value="Botín TS Chelsea|301000|301000|bota">Botín TS Chelsea — $301.000</option>
+      <option value="Magnate|299000|315000|bota">Magnate — $299.000 / $315.000</option>
+      <option value="Riat|291000|291000|bota">Riat — $291.000</option>
+      <option value="Rústico TS|291000|291000|bota">Rústico TS — $291.000</option>
+      <option value="Blakart|271000|291000|bota">Blakart — $271.000 / $291.000</option>
+      <option value="Ónix y demás botas|271000|291000|bota">Ónix y demás botas — $271.000 / $291.000</option>
+      <option value="Cotizas|121000|121000|cotiza">Cotizas — $121.000</option>
+    </select>
+
+    <label id="tierLabel" for="tierSelect">Versión / acabado</label>
+    <select id="tierSelect"></select>
+
+    <label>Color de cuero</label>
+    <div class="colors" id="colorList"></div>
+
+    <label for="customCheck">Personalización (bordado, hilo, grabado láser o ajuste)</label>
+    <select id="customCheck">
+      <option value="no">Estándar sin personalización (8 días hábiles)</option>
+      <option value="si">Con personalización (10 días hábiles)</option>
+    </select>
+
+    <label for="payType">Modalidad de pago</label>
+    <select id="payType">
+      <option value="contraentrega">Contraentrega (solo estándar sin personalización)</option>
+      <option value="fabrica">Fabricación / pedido (50% de anticipo)</option>
+    </select>
+
+    <label for="tallaInput">Talla, costura o nota adicional</label>
+    <input id="tallaInput" type="text" placeholder="Ej: Talla 41, horma justa al ancho" />
+
+    <div class="summary" id="summaryBox"></div>
+
+    <a class="wa-btn" id="waLink" target="_blank" rel="noopener">Enviar pedido a WhatsApp</a>
+
+    <div class="secondary-links">
+      <a class="sec-btn" href="https://wa.me/c/573125962533" target="_blank" rel="noopener">Catálogo WA</a>
+      <a class="sec-btn" href="https://whatsapp.com/channel/0029VbERtuf3gvWdXgbFPc1q" target="_blank" rel="noopener">Canal WA</a>
+      <a class="sec-btn" href="https://sites.google.com/view/terra-sabana/pagina-principal" target="_blank" rel="noopener">Sitio Web</a>
+    </div>
+  </div>
+
+  <script>
+    const photoMap = {
+      // "TS Horus|Tabaco Petrolizado": "",
+      // "Magnate|Coñac": "",
+      // "Botín TS Chelsea|Avellana": "",
+      // "Cotizas|Ladrillo": ""
+    };
+
+    const colorFallback = {
+      "Tabaco Petrolizado": "",
+      "Tabaco Envejecido": "",
+      "Coñac": "",
+      "Ladrillo": "",
+      "Bolañero Envejecido": "",
+      "Avellana": ""
+    };
+
+    const colors = [
+      { name: "Tabaco Petrolizado", hex: "#2f241d" },
+      { name: "Tabaco Envejecido", hex: "#5a3b28" },
+      { name: "Coñac", hex: "#9b5a2b" },
+      { name: "Ladrillo", hex: "#8e3b2e" },
+      { name: "Bolañero Envejecido", hex: "#4a3222" },
+      { name: "Avellana", hex: "#7c5335" }
+    ];
+
+    let selectedColor = colors[0];
+    const colorList = document.getElementById("colorList");
+    const modelSelect = document.getElementById("modelSelect");
+    const tierSelect = document.getElementById("tierSelect");
+    const customCheck = document.getElementById("customCheck");
+    const payType = document.getElementById("payType");
+    const tallaInput = document.getElementById("tallaInput");
+    const photoSlot = document.getElementById("photoSlot");
+    const summaryBox = document.getElementById("summaryBox");
+    const waLink = document.getElementById("waLink");
+
+    const fmt = (n) => "$" + n.toLocaleString("es-CO") + " COP";
+
+    colors.forEach((c, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "color-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<span class="mini-dot" style="background:${c.hex}"></span><span>${c.name}</span>`;
+      btn.onclick = () => {
+        selectedColor = c;
+        document.querySelectorAll(".color-btn").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        updateUI();
+      };
+      colorList.appendChild(btn);
+    });
+
+    function syncTiers() {
+      const [modelName, p1Str, p2Str] = modelSelect.value.split("|");
+      const p1 = Number(p1Str);
+      const p2 = Number(p2Str);
+      tierSelect.innerHTML = "";
+
+      if (p1 === p2) {
+        const opt = document.createElement("option");
+        opt.value = `${p1}|Referencia única`;
+        opt.textContent = `${modelName} — ${fmt(p1)}`;
+        tierSelect.appendChild(opt);
+      } else {
+        const opt1 = document.createElement("option");
+        opt1.value = `${p1}|Opción base (${fmt(p1)})`;
+        opt1.textContent = `Opción base — ${fmt(p1)}`;
+        const opt2 = document.createElement("option");
+        opt2.value = `${p2}|Opción superior (${fmt(p2)})`;
+        opt2.textContent = `Opción superior — ${fmt(p2)}`;
+        tierSelect.appendChild(opt1);
+        tierSelect.appendChild(opt2);
+      }
+    }
+
+    function renderPhoto(modelName, colorName) {
+      const exactKey = `${modelName}|${colorName}`;
+      const imgUrl = (photoMap[exactKey] || colorFallback[colorName] || "").trim();
+
+      if (imgUrl) {
+        photoSlot.innerHTML = `<img src="${imgUrl}" alt="${modelName} en ${colorName}" />`;
+      } else {
+        photoSlot.innerHTML = `
+          <div class="placeholder">
+            <div class="placeholder-dot" style="background:${selectedColor.hex}"></div>
+            <div><strong>Espacio listo para foto real:</strong> ${modelName} · ${colorName}</div>
+            <div>Agrega la URL en <code>photoMap</code> o <code>colorFallback</code> dentro del código.</div>
+          </div>
+        `;
+      }
+    }
+
+    function updateUI() {
+      const [modelName, , , kind] = modelSelect.value.split("|");
+      const [priceStr, tierLabel] = tierSelect.value.split("|");
+      const price = Number(priceStr);
+      const isCustom = customCheck.value === "si";
+      const days = isCustom ? "10 días hábiles" : "8 días hábiles";
+
+      if (isCustom && payType.value === "contraentrega") {
+        payType.value = "fabrica";
+      }
+
+      document.documentElement.style.setProperty("--swatch", selectedColor.hex);
+      document.getElementById("previewDot").style.background = selectedColor.hex;
+      document.getElementById("previewColorName").textContent = selectedColor.name;
+      document.getElementById("previewModelName").textContent = modelName;
+      document.getElementById("previewPrice").textContent = fmt(price);
+
+      const greaseText = kind === "bota" ? "Incluye Grasa Premium · " : "";
+      document.getElementById("previewExtra").textContent =
+        `${greaseText}Envío por Inter Rapidísimo a cargo del comprador`;
+
+      renderPhoto(modelName, selectedColor.name);
+
+      let depositText = "";
+      if (payType.value === "contraentrega") {
+        const refDeposit = price > 300000 ? 50000 : 40000;
+        depositText = `Contraentrega (estándar): anticipo de referencia ~${fmt(refDeposit)}`;
+      } else {
+        depositText = `Anticipo del 50%: ${fmt(Math.round(price * 0.5))}`;
+      }
+
+      const detail = tallaInput.value.trim() || "Por confirmar";
+      summaryBox.innerHTML = `
+        <strong>Resumen:</strong> ${modelName} (${tierLabel}) en <strong>${selectedColor.name}</strong><br>
+        <strong>Precio:</strong> ${fmt(price)} · <strong>Entrega:</strong> ${days}<br>
+        <strong>Anticipo / pago:</strong> ${depositText}<br>
+        <strong>Envío:</strong> Por Inter Rapidísimo a cargo del comprador${kind === "bota" ? " · Incluye Grasa Premium" : ""}<br>
+        <strong>Detalle:</strong> ${detail}
+      `;
+
+      const msg = [
+        "Hola Terra Sabana, quiero cotizar este pedido:",
+        `- Modelo: ${modelName} (${tierLabel})`,
+        `- Color: ${selectedColor.name}`,
+        `- Precio referencia: ${fmt(price)}`,
+        `- Tipo: ${isCustom ? "Con personalización (10 días hábiles)" : "Estándar (8 días hábiles)"}`,
+        `- Modalidad: ${payType.value === "contraentrega" ? "Contraentrega" : "50% anticipo"}`,
+        `- Envío: Inter Rapidísimo a cargo del comprador`,
+        `- Detalle / talla: ${detail}`
+      ].join("\n");
+
+      waLink.href = `https://wa.me/573125962533?text=${encodeURIComponent(msg)}`;
+    }
+
+    modelSelect.addEventListener("change", () => {
+      syncTiers();
+      updateUI();
+    });
+    [tierSelect, customCheck, payType, tallaInput].forEach((el) => {
+      el.addEventListener("input", updateUI);
+      el.addEventListener("change", updateUI);
+    });
+
+    syncTiers();
+    updateUI();
+  </script>
+</body>
+</html>
