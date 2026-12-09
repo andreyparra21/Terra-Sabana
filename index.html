@@ -6,35 +6,38 @@
   <title>Terra Sabana — Calzado Artesanal en Cuero Genuino</title>
   <style>
     :root {
-      --bg: #f3efe8;
+      --bg: #f4f0e8;
       --card: #ffffff;
       --surface: #faf7f2;
       --text: #1b1815;
       --muted: #5c5349;
       --accent: #244729;
-      --accent-2: #3b6941;
-      --accent-soft: #eaf2eb;
-      --gold: #8c6239;
+      --accent-2: #38663e;
+      --accent-soft: #ebf3ec;
       --border: #dfd7cb;
       --swatch: #5a3b28;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: linear-gradient(180deg, #ece6dc 0%, var(--bg) 220px);
+      background: linear-gradient(180deg, #e9e2d6 0%, var(--bg) 260px);
       color: var(--text);
-      padding: 14px 14px 96px;
+      padding: 14px 14px 40px;
     }
-    .box {
-      max-width: 520px;
+    .wrap {
+      max-width: 560px;
       margin: 0 auto;
+    }
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px 16px;
-      box-shadow: 0 10px 30px rgba(27, 24, 21, 0.07);
+      box-shadow: 0 10px 28px rgba(27, 24, 21, 0.06);
+      margin-bottom: 14px;
     }
-    .brand-bar {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -42,109 +45,145 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
-    .brand-left {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .emblem {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       background: var(--accent);
       color: #fff;
+      font-weight: 800;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.5px;
       flex-shrink: 0;
     }
-    h1 { margin: 0; font-size: 20px; letter-spacing: -0.3px; }
-    .origin { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #cfe0d1;
-      padding: 5px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+    h1 { margin: 0; font-size: 21px; letter-spacing: -0.3px; }
+    .sub-origin { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
-    .hero-copy {
-      margin: 10px 0 14px;
+    .nav-pill {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 999px;
+    }
+    .nav-pill.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      letter-spacing: -0.2px;
+    }
+    .section-desc {
+      margin: 0 0 12px;
       font-size: 13px;
       color: var(--muted);
       line-height: 1.45;
     }
-    .trust-row {
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 14px 0 6px;
+      line-height: 1.2;
+    }
+    .hero-text {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .cta-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
-    .trust-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 6px;
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.25;
-      color: var(--text);
-    }
-    .trust-chip strong {
+    .btn {
       display: block;
-      font-size: 11.5px;
-      color: var(--accent);
-      margin-bottom: 2px;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
+      color: #fff;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    .preview {
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px;
-      background: var(--surface);
-      margin-bottom: 14px;
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
     }
-    .photo-slot {
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .pillar strong {
+      display: block;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .pillar span {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+      display: block;
+    }
+
+    .showcase-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .main-photo {
       width: 100%;
       aspect-ratio: 4 / 3;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border);
       margin-bottom: 10px;
     }
-    .photo-slot img {
+    .main-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .placeholder {
-      padding: 16px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .placeholder-dot {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--swatch);
-      margin: 0 auto 8px;
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
-    }
-
-    .thumb-strip {
+    .thumbs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -152,606 +191,433 @@
       margin-bottom: 10px;
       scrollbar-width: none;
     }
-    .thumb-strip::-webkit-scrollbar { display: none; }
-    .thumb-btn {
-      flex: 0 0 68px;
-      height: 54px;
-      border-radius: 10px;
+    .thumbs::-webkit-scrollbar { display: none; }
+    .thumb {
+      flex: 0 0 66px;
+      height: 52px;
+      border-radius: 9px;
       border: 2px solid var(--border);
       padding: 0;
       overflow: hidden;
       background: #fff;
       cursor: pointer;
       opacity: 0.72;
-      transition: transform 0.12s ease, opacity 0.12s ease;
     }
-    .thumb-btn.active {
+    .thumb.active {
       border-color: var(--accent);
       opacity: 1;
-      transform: translateY(-1px);
       box-shadow: 0 0 0 2px var(--accent-soft);
     }
-    .thumb-btn img {
+    .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .meta-row {
+    .caption-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .badge {
+    .design-name { font-size: 15px; font-weight: 800; }
+    .tone-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-weight: 700;
-      font-size: 12.5px;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
       background: #fff;
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
-    .dot {
-      width: 12px;
-      height: 12px;
+    .tone-dot {
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: var(--swatch);
       border: 1px solid rgba(0, 0, 0, 0.2);
     }
-    .price { font-size: 19px; font-weight: 800; color: var(--accent); }
-    .model-title { font-size: 18px; font-weight: 800; margin: 8px 0 3px; }
-    .model-pitch { font-size: 12.5px; color: var(--text); line-height: 1.4; margin-bottom: 6px; }
-    .note-small { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
-
-    .step-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      margin: 15px 0 6px;
-    }
-    .step-hint {
-      font-size: 11px;
-      font-weight: 500;
+    .design-note {
+      font-size: 12px;
       color: var(--muted);
-    }
-    select, input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      background: #fff;
-      color: var(--text);
+      margin-top: 6px;
+      line-height: 1.4;
     }
 
-    .seg-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .seg-btn {
-      padding: 10px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      text-align: center;
-      cursor: pointer;
-      line-height: 1.3;
-    }
-    .seg-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .colors {
+    .swatches {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
+      margin-top: 10px;
     }
-    .color-btn {
+    .swatch-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 10px;
-      border-radius: 11px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: #fff;
-      font-size: 12.5px;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
     }
-    .color-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      font-weight: 700;
-    }
-    .mini-dot {
-      width: 13px;
-      height: 13px;
+    .swatch-circle {
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       flex-shrink: 0;
       border: 1px solid rgba(0, 0, 0, 0.2);
     }
 
-    .details-box {
-      margin-top: 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      overflow: hidden;
+    .catalog-list {
+      display: grid;
+      gap: 8px;
     }
-    .details-toggle {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      padding: 11px 12px;
+    .model-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .details-body {
-      display: none;
-      padding: 0 12px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .details-body.open { display: block; }
-
-    .summary {
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 13px;
-      margin-top: 14px;
+    }
+    .model-row strong {
+      display: block;
+      font-size: 13.5px;
+    }
+    .model-row small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .model-price {
       font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
       line-height: 1.6;
     }
+    .info-list strong { color: var(--text); }
 
-    .wa-btn {
-      display: block;
-      width: 100%;
-      margin-top: 14px;
-      padding: 14px 16px;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
-      color: #fff;
-      font-weight: 800;
-      border-radius: 13px;
-      font-size: 15px;
-      box-shadow: 0 6px 18px rgba(36, 71, 41, 0.22);
-    }
-
-    .secondary-links {
+    .footer-links {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
-    .sec-btn {
+    .foot-btn {
       display: block;
-      padding: 10px 6px;
       text-align: center;
       text-decoration: none;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 600;
+      padding: 10px 6px;
       border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-size: 12px;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="brand-bar">
-      <div class="brand-left">
-        <div class="emblem">TS</div>
-        <div>
-          <h1>Terra Sabana</h1>
-          <div class="origin">Fabricación artesanal · Tame, Arauca</div>
+  <div class="wrap">
+    <section class="card">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo-badge">TS</div>
+          <div>
+            <h1>Terra Sabana</h1>
+            <div class="sub-origin">Cuero genuino artesanal · Tame, Arauca</div>
+          </div>
         </div>
       </div>
-      <span class="pill">100% Cuero</span>
-    </div>
 
-    <p class="hero-copy">
-      Calzado hecho a mano con cuero legítimo y costura resistente para el trabajo diario y el campo. Elige tu modelo, tono y acabado y cotiza en segundos por WhatsApp.
-    </p>
+      <div class="hero-title">Botas y calzado hechos para durar en el camino y el diario.</div>
+      <p class="hero-text">
+        Confección artesanal en cuero legítimo con costura resistente, opción de personalización con bordado o grabado y atención directa desde nuestro taller.
+      </p>
 
-    <div class="trust-row">
-      <div class="trust-chip"><strong>Cosido a mano</strong>Mayor agarre y vida útil</div>
-      <div class="trust-chip"><strong>A tu medida</strong>Bordado, láser o ajuste</div>
-      <div class="trust-chip"><strong>Envío nacional</strong>Por Inter Rapidísimo</div>
-    </div>
-
-    <div class="preview">
-      <div class="photo-slot" id="photoSlot"></div>
-      <div class="thumb-strip" id="thumbStrip" aria-label="Galería de referencias"></div>
-      <div class="meta-row">
-        <span class="badge">
-          <span class="dot" id="previewDot"></span>
-          <span id="previewColorName">Tabaco Envejecido</span>
-        </span>
-        <span class="price" id="previewPrice">$271.000 COP</span>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/573125962533?text=Hola%20Terra%20Sabana%2C%20quiero%20informaci%C3%B3n%20sobre%20su%20cat%C3%A1logo%20de%20calzado." target="_blank" rel="noopener">Escribir a WhatsApp</a>
+        <a class="btn btn-outline" href="#catalogo">Ver precios</a>
       </div>
-      <div class="model-title" id="previewModelName">Ónix y demás botas</div>
-      <div class="model-pitch" id="previewPitch">Versátil, resistente y adaptable con o sin cierre lateral y bordados personalizados.</div>
-      <div class="note-small" id="previewExtra">Incluye Grasa Premium · Envío por Inter Rapidísimo a cargo del comprador</div>
-    </div>
 
-    <div class="step-label">
-      <span>1. Selecciona el modelo</span>
-      <span class="step-hint">Precios de referencia</span>
-    </div>
-    <select id="modelSelect">
-      <option value="Ónix y demás botas|271000|291000|bota|onix">Ónix y demás botas — $271.000 / $291.000</option>
-      <option value="TS Horus|381000|381000|bota|general">TS Horus — $381.000</option>
-      <option value="Trevor|381000|381000|bota|general">Trevor — $381.000</option>
-      <option value="Triar|361000|361000|bota|general">Triar — $361.000</option>
-      <option value="Femm|351000|371000|bota|general">Femm — $351.000 / $371.000</option>
-      <option value="Suansi|341000|341000|bota|general">Suansi — $341.000</option>
-      <option value="Ercce|321000|321000|bota|general">Ercce — $321.000</option>
-      <option value="Hart|311000|321000|bota|general">Hart — $311.000 / $321.000</option>
-      <option value="Botín TS Chelsea|301000|301000|bota|general">Botín TS Chelsea — $301.000</option>
-      <option value="Magnate|299000|315000|bota|general">Magnate — $299.000 / $315.000</option>
-      <option value="Riat|291000|291000|bota|general">Riat — $291.000</option>
-      <option value="Rústico TS|291000|291000|bota|general">Rústico TS — $291.000</option>
-      <option value="Blakart|271000|291000|bota|general">Blakart — $271.000 / $291.000</option>
-      <option value="Cotizas|121000|121000|cotiza|general">Cotizas — $121.000</option>
-    </select>
-
-    <div id="onixStyleWrap">
-      <div class="step-label">
-        <span>2. Elige la referencia Ónix</span>
-        <span class="step-hint">O toca una miniatura arriba</span>
+      <div class="nav-pills">
+        <a class="nav-pill primary" href="#galeria">Galería Ónix</a>
+        <a class="nav-pill" href="#catalogo">Modelos y precios</a>
+        <a class="nav-pill" href="#tonos">Tonos de cuero</a>
+        <a class="nav-pill" href="#condiciones">Envíos y pagos</a>
       </div>
-      <select id="onixStyleSelect">
-        <option value="La Cotiza (bordado dorado)|20E451D7-E8CE-42B4-9F4A-72817AF7A684.jpeg|Tabaco Envejecido">Ónix La Cotiza — Bordado dorado</option>
-        <option value="Arena / Miel limpia (sin bordado)|A77A76FC-AFD8-4708-8A9E-8D8F7DA67E36.jpeg|Avellana">Ónix Arena / Miel — Sin bordado</option>
-        <option value="Quiroga / EQ (bordado blanco)|18A8374F-1E21-4D71-AEF7-B29C6C7D58C7.jpeg|Tabaco Envejecido">Ónix Quiroga / EQ — Bordado blanco</option>
-        <option value="Ganadería El Palmar (con cierre)|77097D21-7143-4CD1-AC85-3C4683A92D27.jpeg|Tabaco Petrolizado">Ónix Ganadería El Palmar — Con cierre</option>
-        <option value="Castro (bordado dorado)|1C10156B-8A1B-492B-A54A-A81CD7A9E660.jpeg|Tabaco Petrolizado">Ónix Castro — Bordado dorado</option>
-        <option value="Floral Miel (con cierre)|49796284-AEC3-4C19-9F9C-2C350D3F51E0.jpeg|Avellana">Ónix Floral Miel — Con cierre</option>
-        <option value="Yoly y Fabi (con cierre)|D8F74EA6-2F29-4FB1-8A11-CECB6C888D56.jpeg|Bolañero Envejecido">Ónix Yoly y Fabi — Con cierre</option>
-      </select>
-    </div>
 
-    <div class="step-label">
-      <span>3. Acabado y tiempo de fabricación</span>
-      <span class="step-hint">Directo de taller</span>
-    </div>
-    <div class="seg-grid" id="customToggle">
-      <button type="button" class="seg-btn active" data-custom="no">Estándar<br><small>8 días hábiles</small></button>
-      <button type="button" class="seg-btn" data-custom="si">Personalizada<br><small>10 días hábiles</small></button>
-    </div>
-
-    <div class="step-label">
-      <span id="tierLabel">Versión / precio</span>
-      <span class="step-hint">Ajusta según referencia</span>
-    </div>
-    <select id="tierSelect"></select>
-
-    <div class="step-label">
-      <span>4. Color de cuero</span>
-      <span class="step-hint">Toca un tono</span>
-    </div>
-    <div class="colors" id="colorList"></div>
-
-    <div class="step-label">
-      <span>5. Modalidad de pago</span>
-      <span class="step-hint">Separa tu cupo en taller</span>
-    </div>
-    <select id="payType">
-      <option value="contraentrega">Contraentrega (solo estándar sin personalización)</option>
-      <option value="fabrica">Fabricación / pedido (50% de anticipo)</option>
-    </select>
-
-    <div class="step-label">
-      <span>6. Talla, horma o personalización</span>
-      <span class="step-hint">Opcional</span>
-    </div>
-    <input id="tallaInput" type="text" placeholder="Ej: Talla 41, horma justa al ancho, nombre o logo" />
-
-    <div class="details-box">
-      <button type="button" class="details-toggle" id="guideToggle">
-        <span>Guía rápida: horma, cuidado y envíos</span>
-        <span id="guideArrow">+</span>
-      </button>
-      <div class="details-body" id="guideBody">
-        • <strong>Horma y talla:</strong> si tienes empeine alto o pie ancho, indícalo para ajustar la horma en lugar de pedir una talla más grande.<br>
-        • <strong>Cuidado del cuero:</strong> las botas y botines incluyen Grasa Premium; límpialos con cepillo seco y aplícala con moderación.<br>
-        • <strong>Envíos y pagos:</strong> despachos por Inter Rapidísimo a cargo del comprador. Pedidos personalizados o en fabricación inician con 50% de anticipo; contraentrega aplica solo para referencia estándar sin personalización con anticipo de referencia.
+      <div class="pillars">
+        <div class="pillar">
+          <strong>Cosido a mano</strong>
+          <span>Estructura firme y buena duración</span>
+        </div>
+        <div class="pillar">
+          <strong>A tu medida</strong>
+          <span>Personalización y ajuste de horma</span>
+        </div>
+        <div class="pillar">
+          <strong>Todo el país</strong>
+          <span>Envíos por Inter Rapidísimo</span>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="summary" id="summaryBox"></div>
+    <section class="card" id="galeria">
+      <h2>Galería línea Ónix</h2>
+      <p class="section-desc">Toca cualquiera de las 7 referencias para ver la bota en detalle.</p>
 
-    <a class="wa-btn" id="waLink" target="_blank" rel="noopener">Cotizar y pedir por WhatsApp</a>
+      <div class="showcase-box">
+        <div class="main-photo">
+          <img id="mainOnixImg" src="20E451D7-E8CE-42B4-9F4A-72817AF7A684.jpeg" alt="Ónix La Cotiza" />
+        </div>
+        <div class="thumbs" id="onixThumbs"></div>
+        <div class="caption-line">
+          <span class="design-name" id="onixTitle">Ónix La Cotiza</span>
+          <span class="tone-chip">
+            <span class="tone-dot" id="onixDot"></span>
+            <span id="onixTone">Tabaco Envejecido</span>
+          </span>
+        </div>
+        <div class="design-note" id="onixDesc">Bota de cordones con bordado dorado y presencia clásica de campo.</div>
+      </div>
+    </section>
 
-    <div class="secondary-links">
-      <a class="sec-btn" href="https://wa.me/c/573125962533" target="_blank" rel="noopener">Catálogo WA</a>
-      <a class="sec-btn" href="https://whatsapp.com/channel/0029VbERtuf3gvWdXgbFPc1q" target="_blank" rel="noopener">Canal WA</a>
-      <a class="sec-btn" href="https://sites.google.com/view/terra-sabana/pagina-principal" target="_blank" rel="noopener">Sitio Web</a>
-    </div>
+    <section class="card" id="catalogo">
+      <h2>Modelos y precios de referencia</h2>
+      <p class="section-desc">Las botas y botines incluyen Grasa Premium. Envío por Inter Rapidísimo a cargo del comprador.</p>
+
+      <div class="catalog-list">
+        <div class="model-row">
+          <div>
+            <strong>TS Horus</strong>
+            <small>Diseño imponente en cuero genuino de alta presencia</small>
+          </div>
+          <div class="model-price">$381.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Trevor</strong>
+            <small>Carácter robusto y costuras reforzadas</small>
+          </div>
+          <div class="model-price">$381.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Triar</strong>
+            <small>Equilibrio entre porte, comodidad y acabados</small>
+          </div>
+          <div class="model-price">$361.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Femm</strong>
+            <small>Línea en cuero legítimo con calce definido</small>
+          </div>
+          <div class="model-price">$351.000 / $371.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Suansi</strong>
+            <small>Textura natural del cuero y confección artesanal</small>
+          </div>
+          <div class="model-price">$341.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Ercce</strong>
+            <small>Firmeza y comodidad para jornadas exigentes</small>
+          </div>
+          <div class="model-price">$321.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Hart</strong>
+            <small>Estilo clásico con opción de personalización</small>
+          </div>
+          <div class="model-price">$311.000 / $321.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Botín TS Chelsea</strong>
+            <small>Práctico y limpio para uso diario o casual</small>
+          </div>
+          <div class="model-price">$301.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Magnate</strong>
+            <small>Acabado distinguido en cuero genuino</small>
+          </div>
+          <div class="model-price">$299.000 / $315.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Riat</strong>
+            <small>Diseño funcional y resistente para uso activo</small>
+          </div>
+          <div class="model-price">$291.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Rústico TS</strong>
+            <small>Estética artesanal con textura marcada del cuero</small>
+          </div>
+          <div class="model-price">$291.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Blakart</strong>
+            <small>Modelo versátil en versiones estándar y personalizada</small>
+          </div>
+          <div class="model-price">$271.000 / $291.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Ónix y demás botas</strong>
+            <small>Con o sin cierre lateral y bordados a elección</small>
+          </div>
+          <div class="model-price">$271.000 / $291.000</div>
+        </div>
+        <div class="model-row">
+          <div>
+            <strong>Cotizas</strong>
+            <small>Tradición llanera ligera en cuero para el día a día</small>
+          </div>
+          <div class="model-price">$121.000</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="tonos">
+      <h2>Tonos de cuero disponibles</h2>
+      <p class="section-desc">Variedad de tonos en cuero genuino sujetos a disponibilidad de lote en taller.</p>
+      <div class="swatches">
+        <div class="swatch-item"><span class="swatch-circle" style="background:#2f241d"></span>Tabaco Petrolizado</div>
+        <div class="swatch-item"><span class="swatch-circle" style="background:#5a3b28"></span>Tabaco Envejecido</div>
+        <div class="swatch-item"><span class="swatch-circle" style="background:#9b5a2b"></span>Coñac</div>
+        <div class="swatch-item"><span class="swatch-circle" style="background:#8e3b2e"></span>Ladrillo</div>
+        <div class="swatch-item"><span class="swatch-circle" style="background:#4a3222"></span>Bolañero Envejecido</div>
+        <div class="swatch-item"><span class="swatch-circle" style="background:#7c5335"></span>Avellana</div>
+      </div>
+    </section>
+
+    <section class="card" id="condiciones">
+      <h2>Tiempos, pagos y envíos</h2>
+      <ul class="info-list">
+        <li><strong>Fabricación:</strong> 8 días hábiles en referencia estándar sin personalización; 10 días hábiles si lleva bordado, grabado, ajuste o personalización.</li>
+        <li><strong>Pagos:</strong> pedidos personalizados o en fabricación inician con 50% de anticipo; contraentrega disponible solo para estándar sin personalización con anticipo de referencia (~$40.000 hasta $300.000 o ~$50.000 si supera $300.000).</li>
+        <li><strong>Envío:</strong> por Inter Rapidísimo a cargo del comprador.</li>
+      </ul>
+
+      <div class="footer-links">
+        <a class="foot-btn" href="https://wa.me/c/573125962533" target="_blank" rel="noopener">Catálogo WA</a>
+        <a class="foot-btn" href="https://whatsapp.com/channel/0029VbERtuf3gvWdXgbFPc1q" target="_blank" rel="noopener">Canal WA</a>
+        <a class="foot-btn" href="https://sites.google.com/view/terra-sabana/pagina-principal" target="_blank" rel="noopener">Sitio Web</a>
+      </div>
+    </section>
   </div>
 
   <script>
-    const colors = [
-      { name: "Tabaco Petrolizado", hex: "#2f241d" },
-      { name: "Tabaco Envejecido", hex: "#5a3b28" },
-      { name: "Coñac", hex: "#9b5a2b" },
-      { name: "Ladrillo", hex: "#8e3b2e" },
-      { name: "Bolañero Envejecido", hex: "#4a3222" },
-      { name: "Avellana", hex: "#7c5335" }
+    const onixGallery = [
+      {
+        title: "Ónix La Cotiza",
+        tone: "Tabaco Envejecido",
+        hex: "#5a3b28",
+        img: "20E451D7-E8CE-42B4-9F4A-72817AF7A684.jpeg",
+        desc: "Bota de cordones con bordado dorado y detalle lateral característico."
+      },
+      {
+        title: "Ónix Arena / Miel",
+        tone: "Avellana",
+        hex: "#7c5335",
+        img: "A77A76FC-AFD8-4708-8A9E-8D8F7DA67E36.jpeg",
+        desc: "Acabado limpio sin bordados en tono cálido con cordones claros."
+      },
+      {
+        title: "Ónix Quiroga / EQ",
+        tone: "Tabaco Envejecido",
+        hex: "#5a3b28",
+        img: "18A8374F-1E21-4D71-AEF7-B29C6C7D58C7.jpeg",
+        desc: "Diseño con bordado en hilo blanco y contraste firme en el cuero."
+      },
+      {
+        title: "Ónix Ganadería El Palmar",
+        tone: "Tabaco Petrolizado",
+        hex: "#2f241d",
+        img: "77097D21-7143-4CD1-AC85-3C4683A92D27.jpeg",
+        desc: "Bota con cordones y cierre lateral, personalizada con emblema ganadero."
+      },
+      {
+        title: "Ónix Castro",
+        tone: "Tabaco Petrolizado",
+        hex: "#2f241d",
+        img: "1C10156B-8A1B-492B-A54A-A81CD7A9E660.jpeg",
+        desc: "Modelo en cuero oscuro con rotulado dorado en el lateral."
+      },
+      {
+        title: "Ónix Floral Miel",
+        tone: "Avellana",
+        hex: "#7c5335",
+        img: "49796284-AEC3-4C19-9F9C-2C350D3F51E0.jpeg",
+        desc: "Combina cierre lateral práctico, suela oscura y motivo floral."
+      },
+      {
+        title: "Ónix Yoly y Fabi",
+        tone: "Bolañero Envejecido",
+        hex: "#4a3222",
+        img: "D8F74EA6-2F29-4FB1-8A11-CECB6C888D56.jpeg",
+        desc: "Con cierre lateral y bordado dorado con identidad personalizada."
+      }
     ];
 
-    const pitches = {
-      "Ónix y demás botas": "Versátil, resistente y adaptable con o sin cierre lateral y bordados personalizados.",
-      "TS Horus": "Diseño imponente en cuero genuino con estructura firme y acabado artesanal superior.",
-      "Trevor": "Carácter robusto y elegancia de campo con costuras reforzadas de alta durabilidad.",
-      "Triar": "Equilibrio entre presencia, comodidad prolongada y acabados detallados en cuero.",
-      "Femm": "Línea pensada para un calce estilizado y firme en cuero legítimo.",
-      "Suansi": "Estilo definido con textura natural del cuero y confección artesanal.",
-      "Ercce": "Firmeza y comodidad en cada paso para uso exigente.",
-      "Hart": "Presencia clásica con acabados cuidados y opción de personalización.",
-      "Botín TS Chelsea": "Práctico, limpio y fácil de calzar para diario o salidas formales.",
-      "Magnate": "Imponencia y porte distinguido en cuero genuino de excelente presencia.",
-      "Riat": "Diseño funcional y resistente para jornadas activas.",
-      "Rústico TS": "Textura auténtica del cuero con estética artesanal marcada.",
-      "Blakart": "Modelo ágil y resistente con opciones estándar y personalizadas.",
-      "Cotizas": "Ligereza y tradición llanera en cuero para clima cálido y uso diario."
-    };
+    const thumbsEl = document.getElementById("onixThumbs");
+    const mainImg = document.getElementById("mainOnixImg");
+    const titleEl = document.getElementById("onixTitle");
+    const toneEl = document.getElementById("onixTone");
+    const dotEl = document.getElementById("onixDot");
+    const descEl = document.getElementById("onixDesc");
 
-    const photoMap = {};
-    const colorFallback = {
-      "Tabaco Petrolizado": "",
-      "Tabaco Envejecido": "",
-      "Coñac": "",
-      "Ladrillo": "",
-      "Bolañero Envejecido": "",
-      "Avellana": ""
-    };
+    function selectOnix(index) {
+      const item = onixGallery[index];
+      if (!item) return;
+      mainImg.src = item.img;
+      mainImg.alt = item.title;
+      titleEl.textContent = item.title;
+      toneEl.textContent = item.tone;
+      dotEl.style.background = item.hex;
+      descEl.textContent = item.desc;
+      document.documentElement.style.setProperty("--swatch", item.hex);
 
-    let selectedColor = colors[1];
-    let isCustom = false;
-
-    const colorList = document.getElementById("colorList");
-    const modelSelect = document.getElementById("modelSelect");
-    const tierSelect = document.getElementById("tierSelect");
-    const onixStyleWrap = document.getElementById("onixStyleWrap");
-    const onixStyleSelect = document.getElementById("onixStyleSelect");
-    const thumbStrip = document.getElementById("thumbStrip");
-    const payType = document.getElementById("payType");
-    const tallaInput = document.getElementById("tallaInput");
-    const photoSlot = document.getElementById("photoSlot");
-    const summaryBox = document.getElementById("summaryBox");
-    const waLink = document.getElementById("waLink");
-    const guideToggle = document.getElementById("guideToggle");
-    const guideBody = document.getElementById("guideBody");
-    const guideArrow = document.getElementById("guideArrow");
-
-    const fmt = (n) => "$" + n.toLocaleString("es-CO") + " COP";
-
-    guideToggle.onclick = () => {
-      const open = guideBody.classList.toggle("open");
-      guideArrow.textContent = open ? "−" : "+";
-    };
-
-    function syncColorButtons() {
-      document.querySelectorAll(".color-btn").forEach((el) => {
-        el.classList.toggle("active", el.dataset.color === selectedColor.name);
+      document.querySelectorAll(".thumb").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === index);
       });
     }
 
-    function setActiveColorByName(name) {
-      const found = colors.find((c) => c.name === name);
-      if (!found) return;
-      selectedColor = found;
-      syncColorButtons();
-    }
-
-    colors.forEach((c) => {
+    onixGallery.forEach((item, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.dataset.color = c.name;
-      btn.className = "color-btn" + (c.name === selectedColor.name ? " active" : "");
-      btn.innerHTML = `<span class="mini-dot" style="background:${c.hex}"></span><span>${c.name}</span>`;
-      btn.onclick = () => {
-        selectedColor = c;
-        syncColorButtons();
-        updateUI();
-      };
-      colorList.appendChild(btn);
+      btn.className = "thumb" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<img src="${item.img}" alt="${item.title}" />`;
+      btn.onclick = () => selectOnix(idx);
+      thumbsEl.appendChild(btn);
     });
-
-    function buildThumbnails(group) {
-      thumbStrip.innerHTML = "";
-      if (group !== "onix") {
-        thumbStrip.style.display = "none";
-        return;
-      }
-      thumbStrip.style.display = "flex";
-      Array.from(onixStyleSelect.options).forEach((opt, idx) => {
-        const [, imgFile, suggestedColor] = opt.value.split("|");
-        const tBtn = document.createElement("button");
-        tBtn.type = "button";
-        tBtn.className = "thumb-btn" + (onixStyleSelect.selectedIndex === idx ? " active" : "");
-        tBtn.title = opt.textContent;
-        tBtn.innerHTML = `<img src="${imgFile}" alt="${opt.textContent}" />`;
-        tBtn.onclick = () => {
-          onixStyleSelect.selectedIndex = idx;
-          if (suggestedColor) setActiveColorByName(suggestedColor);
-          if (idx > 0 && !isCustom) {
-            setCustomMode(true, false);
-          }
-          updateUI();
-        };
-        thumbStrip.appendChild(tBtn);
-      });
-    }
-
-    function setCustomMode(customVal, syncTierSelect = true) {
-      isCustom = customVal;
-      document.querySelectorAll("#customToggle .seg-btn").forEach((b) => {
-        b.classList.toggle("active", (b.dataset.custom === "si") === isCustom);
-      });
-      if (isCustom && payType.value === "contraentrega") {
-        payType.value = "fabrica";
-      }
-      if (syncTierSelect && tierSelect.options.length > 1) {
-        tierSelect.selectedIndex = isCustom ? 1 : 0;
-      }
-    }
-
-    document.querySelectorAll("#customToggle .seg-btn").forEach((btn) => {
-      btn.onclick = () => {
-        setCustomMode(btn.dataset.custom === "si", true);
-        updateUI();
-      };
-    });
-
-    function syncTiers() {
-      const [modelName, p1Str, p2Str, , group] = modelSelect.value.split("|");
-      const p1 = Number(p1Str);
-      const p2 = Number(p2Str);
-      tierSelect.innerHTML = "";
-      onixStyleWrap.style.display = group === "onix" ? "block" : "none";
-
-      if (p1 === p2) {
-        const opt = document.createElement("option");
-        opt.value = `${p1}|Referencia única`;
-        opt.textContent = `${modelName} — ${fmt(p1)}`;
-        tierSelect.appendChild(opt);
-      } else {
-        const opt1 = document.createElement("option");
-        opt1.value = `${p1}|Estándar (${fmt(p1)})`;
-        opt1.textContent = `Estándar — ${fmt(p1)}`;
-        const opt2 = document.createElement("option");
-        opt2.value = `${p2}|Personalizada (${fmt(p2)})`;
-        opt2.textContent = `Personalizada — ${fmt(p2)}`;
-        tierSelect.appendChild(opt1);
-        tierSelect.appendChild(opt2);
-        tierSelect.selectedIndex = isCustom ? 1 : 0;
-      }
-      buildThumbnails(group);
-    }
-
-    function renderPhoto(modelName, colorName, group) {
-      let imgUrl = "";
-      let caption = `${modelName} · ${colorName}`;
-
-      if (group === "onix") {
-        const [styleLabel, styleImg] = onixStyleSelect.value.split("|");
-        imgUrl = (styleImg || "").trim();
-        caption = `Ónix — ${styleLabel}`;
-      } else {
-        const exactKey = `${modelName}|${colorName}`;
-        imgUrl = (photoMap[exactKey] || colorFallback[colorName] || "").trim();
-      }
-
-      if (imgUrl) {
-        photoSlot.innerHTML = `<img src="${imgUrl}" alt="${caption}" />`;
-      } else {
-        photoSlot.innerHTML = `
-          <div class="placeholder">
-            <div class="placeholder-dot" style="background:${selectedColor.hex}"></div>
-            <div><strong>Espacio listo para foto real:</strong> ${caption}</div>
-            <div>Sube la imagen en GitHub y vincula su ruta en el código.</div>
-          </div>
-        `;
-      }
-    }
-
-    function updateUI() {
-      const [modelName, , , kind, group] = modelSelect.value.split("|");
-      const [priceStr, tierLabel] = tierSelect.value.split("|");
-      const price = Number(priceStr);
-      const days = isCustom ? "10 días hábiles" : "8 días hábiles";
-
-      document.documentElement.style.setProperty("--swatch", selectedColor.hex);
-      document.getElementById("previewDot").style.background = selectedColor.hex;
-      document.getElementById("previewColorName").textContent = selectedColor.name;
-      document.getElementById("previewModelName").textContent = modelName;
-      document.getElementById("previewPrice").textContent = fmt(price);
-      document.getElementById("previewPitch").textContent =
-        pitches[modelName] || "Calzado artesanal en cuero genuino fabricado en Terra Sabana.";
-
-      const greaseText = kind === "bota" ? "Incluye Grasa Premium · " : "";
-      document.getElementById("previewExtra").textContent =
-        `${greaseText}Envío por Inter Rapidísimo a cargo del comprador`;
-
-      buildThumbnails(group);
-      renderPhoto(modelName, selectedColor.name, group);
-
-      let depositText = "";
-      if (payType.value === "contraentrega") {
-        const refDeposit = price > 300000 ? 50000 : 40000;
-        depositText = `Contraentrega (estándar): anticipo de referencia ~${fmt(refDeposit)}`;
-      } else {
-        depositText = `Anticipo del 50%: ${fmt(Math.round(price * 0.5))}`;
-      }
-
-      const styleNote = group === "onix" ? ` · Referencia: ${onixStyleSelect.value.split("|")[0]}` : "";
-      const detail = tallaInput.value.trim() || "Por confirmar";
-      summaryBox.innerHTML = `
-        <strong>Resumen de cotización:</strong> ${modelName} (${tierLabel})${styleNote} en <strong>${selectedColor.name}</strong><br>
-        <strong>Precio de referencia:</strong> ${fmt(price)} · <strong>Entrega:</strong> ${days}<br>
-        <strong>Anticipo / pago:</strong> ${depositText}<br>
-        <strong>Envío:</strong> Por Inter Rapidísimo a cargo del comprador${kind === "bota" ? " · Incluye Grasa Premium" : ""}<br>
-        <strong>Talla / detalle:</strong> ${detail}
-      `;
-
-      const msg = [
-        "Hola Terra Sabana, quiero cotizar este pedido:",
-        `- Modelo: ${modelName} (${tierLabel})${styleNote}`,
-        `- Color de cuero: ${selectedColor.name}`,
-        `- Precio referencia: ${fmt(price)}`,
-        `- Acabado: ${isCustom ? "Personalizada (10 días hábiles)" : "Estándar (8 días hábiles)"}`,
-        `- Modalidad: ${payType.value === "contraentrega" ? "Contraentrega" : "50% anticipo"}`,
-        `- Envío: Inter Rapidísimo a cargo del comprador`,
-        `- Talla / detalle: ${detail}`
-      ].join("\n");
-
-      waLink.href = `https://wa.me/573125962533?text=${encodeURIComponent(msg)}`;
-    }
-
-    onixStyleSelect.addEventListener("change", () => {
-      const [, , suggestedColor] = onixStyleSelect.value.split("|");
-      if (suggestedColor) setActiveColorByName(suggestedColor);
-      updateUI();
-    });
-
-    modelSelect.addEventListener("change", () => {
-      syncTiers();
-      updateUI();
-    });
-
-    [tierSelect, payType, tallaInput].forEach((el) => {
-      el.addEventListener("input", updateUI);
-      el.addEventListener("change", updateUI);
-    });
-
-    syncTiers();
-    updateUI();
   </script>
 </body>
 </html>
