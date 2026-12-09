@@ -3,57 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terra Sabana — Catálogo y Pedidos</title>
+  <title>Terra Sabana — Calzado Artesanal en Cuero Genuino</title>
   <style>
     :root {
-      --bg: #f4f0ea;
+      --bg: #f3efe8;
       --card: #ffffff;
-      --text: #1c1917;
-      --muted: #5c534a;
-      --accent: #2f5233;
-      --accent-soft: #eef5ef;
-      --border: #dfd8ce;
+      --surface: #faf7f2;
+      --text: #1b1815;
+      --muted: #5c5349;
+      --accent: #244729;
+      --accent-2: #3b6941;
+      --accent-soft: #eaf2eb;
+      --gold: #8c6239;
+      --border: #dfd7cb;
       --swatch: #5a3b28;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
       margin: 0;
-      background: var(--bg);
+      background: linear-gradient(180deg, #ece6dc 0%, var(--bg) 220px);
       color: var(--text);
-      padding: 14px 14px 88px;
+      padding: 14px 14px 96px;
     }
     .box {
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.05);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 30px rgba(27, 24, 21, 0.07);
     }
-    .header-top {
+    .brand-bar {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    h1 { margin: 0; font-size: 21px; letter-spacing: -0.2px; }
-    .tag {
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -0.3px; }
+    .origin { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .pill {
       font-size: 11px;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 4px 8px;
+      border: 1px solid #cfe0d1;
+      padding: 5px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .sub { margin: 4px 0 14px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+    .hero-copy {
+      margin: 10px 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .trust-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .trust-chip strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
 
     .preview {
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 12px;
-      background: #faf8f5;
+      background: var(--surface);
       margin-bottom: 14px;
     }
     .photo-slot {
@@ -82,8 +135,8 @@
       color: var(--muted);
     }
     .placeholder-dot {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--swatch);
       margin: 0 auto 8px;
@@ -95,25 +148,27 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
       margin-bottom: 10px;
       scrollbar-width: none;
     }
     .thumb-strip::-webkit-scrollbar { display: none; }
     .thumb-btn {
-      flex: 0 0 64px;
-      height: 52px;
-      border-radius: 9px;
+      flex: 0 0 68px;
+      height: 54px;
+      border-radius: 10px;
       border: 2px solid var(--border);
       padding: 0;
       overflow: hidden;
       background: #fff;
       cursor: pointer;
       opacity: 0.72;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
     .thumb-btn.active {
       border-color: var(--accent);
       opacity: 1;
+      transform: translateY(-1px);
       box-shadow: 0 0 0 2px var(--accent-soft);
     }
     .thumb-btn img {
@@ -134,11 +189,11 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 12.5px;
       background: #fff;
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
     }
     .dot {
@@ -148,15 +203,23 @@
       background: var(--swatch);
       border: 1px solid rgba(0, 0, 0, 0.2);
     }
-    .price { font-size: 18px; font-weight: 800; color: var(--accent); }
-    .model-title { font-size: 17px; font-weight: 700; margin: 8px 0 2px; }
-    .note-small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .price { font-size: 19px; font-weight: 800; color: var(--accent); }
+    .model-title { font-size: 18px; font-weight: 800; margin: 8px 0 3px; }
+    .model-pitch { font-size: 12.5px; color: var(--text); line-height: 1.4; margin-bottom: 6px; }
+    .note-small { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 
-    label {
-      display: block;
+    .step-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 13px;
       font-weight: 700;
-      margin: 14px 0 6px;
+      margin: 15px 0 6px;
+    }
+    .step-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
     }
     select, input {
       width: 100%;
@@ -223,28 +286,58 @@
       border: 1px solid rgba(0, 0, 0, 0.2);
     }
 
-    .summary {
-      background: #faf8f5;
+    .details-box {
+      margin-top: 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .details-toggle {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .details-body {
+      display: none;
+      padding: 0 12px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .details-body.open { display: block; }
+
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
       margin-top: 14px;
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .wa-btn {
       display: block;
       width: 100%;
       margin-top: 14px;
-      padding: 14px;
+      padding: 14px 16px;
       text-align: center;
       text-decoration: none;
-      background: var(--accent);
+      background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
       color: #fff;
-      font-weight: 700;
-      border-radius: 12px;
+      font-weight: 800;
+      border-radius: 13px;
       font-size: 15px;
+      box-shadow: 0 6px 18px rgba(36, 71, 41, 0.22);
     }
 
     .secondary-links {
@@ -258,26 +351,41 @@
       padding: 10px 6px;
       text-align: center;
       text-decoration: none;
-      background: #faf8f5;
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       font-weight: 600;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 12px;
     }
   </style>
 </head>
 <body>
   <div class="box">
-    <div class="header-top">
-      <h1>Terra Sabana</h1>
-      <span class="tag">Cuero genuino</span>
+    <div class="brand-bar">
+      <div class="brand-left">
+        <div class="emblem">TS</div>
+        <div>
+          <h1>Terra Sabana</h1>
+          <div class="origin">Fabricación artesanal · Tame, Arauca</div>
+        </div>
+      </div>
+      <span class="pill">100% Cuero</span>
     </div>
-    <p class="sub">Toca una foto o elige modelo y tono, y envía tu pedido directo a WhatsApp.</p>
+
+    <p class="hero-copy">
+      Calzado hecho a mano con cuero legítimo y costura resistente para el trabajo diario y el campo. Elige tu modelo, tono y acabado y cotiza en segundos por WhatsApp.
+    </p>
+
+    <div class="trust-row">
+      <div class="trust-chip"><strong>Cosido a mano</strong>Mayor agarre y vida útil</div>
+      <div class="trust-chip"><strong>A tu medida</strong>Bordado, láser o ajuste</div>
+      <div class="trust-chip"><strong>Envío nacional</strong>Por Inter Rapidísimo</div>
+    </div>
 
     <div class="preview">
       <div class="photo-slot" id="photoSlot"></div>
-      <div class="thumb-strip" id="thumbStrip" aria-label="Miniaturas"></div>
+      <div class="thumb-strip" id="thumbStrip" aria-label="Galería de referencias"></div>
       <div class="meta-row">
         <span class="badge">
           <span class="dot" id="previewDot"></span>
@@ -286,10 +394,14 @@
         <span class="price" id="previewPrice">$271.000 COP</span>
       </div>
       <div class="model-title" id="previewModelName">Ónix y demás botas</div>
+      <div class="model-pitch" id="previewPitch">Versátil, resistente y adaptable con o sin cierre lateral y bordados personalizados.</div>
       <div class="note-small" id="previewExtra">Incluye Grasa Premium · Envío por Inter Rapidísimo a cargo del comprador</div>
     </div>
 
-    <label for="modelSelect">1. Modelo</label>
+    <div class="step-label">
+      <span>1. Selecciona el modelo</span>
+      <span class="step-hint">Precios de referencia</span>
+    </div>
     <select id="modelSelect">
       <option value="Ónix y demás botas|271000|291000|bota|onix">Ónix y demás botas — $271.000 / $291.000</option>
       <option value="TS Horus|381000|381000|bota|general">TS Horus — $381.000</option>
@@ -308,7 +420,10 @@
     </select>
 
     <div id="onixStyleWrap">
-      <label for="onixStyleSelect">2. Referencia Ónix</label>
+      <div class="step-label">
+        <span>2. Elige la referencia Ónix</span>
+        <span class="step-hint">O toca una miniatura arriba</span>
+      </div>
       <select id="onixStyleSelect">
         <option value="La Cotiza (bordado dorado)|20E451D7-E8CE-42B4-9F4A-72817AF7A684.jpeg|Tabaco Envejecido">Ónix La Cotiza — Bordado dorado</option>
         <option value="Arena / Miel limpia (sin bordado)|A77A76FC-AFD8-4708-8A9E-8D8F7DA67E36.jpeg|Avellana">Ónix Arena / Miel — Sin bordado</option>
@@ -320,30 +435,57 @@
       </select>
     </div>
 
-    <label>3. Acabado y tiempo de entrega</label>
+    <div class="step-label">
+      <span>3. Acabado y tiempo de fabricación</span>
+      <span class="step-hint">Directo de taller</span>
+    </div>
     <div class="seg-grid" id="customToggle">
       <button type="button" class="seg-btn active" data-custom="no">Estándar<br><small>8 días hábiles</small></button>
       <button type="button" class="seg-btn" data-custom="si">Personalizada<br><small>10 días hábiles</small></button>
     </div>
 
-    <label id="tierLabel" for="tierSelect">Precio según versión</label>
+    <div class="step-label">
+      <span id="tierLabel">Versión / precio</span>
+      <span class="step-hint">Ajusta según referencia</span>
+    </div>
     <select id="tierSelect"></select>
 
-    <label>4. Color de cuero</label>
+    <div class="step-label">
+      <span>4. Color de cuero</span>
+      <span class="step-hint">Toca un tono</span>
+    </div>
     <div class="colors" id="colorList"></div>
 
-    <label for="payType">5. Modalidad de pago</label>
+    <div class="step-label">
+      <span>5. Modalidad de pago</span>
+      <span class="step-hint">Separa tu cupo en taller</span>
+    </div>
     <select id="payType">
       <option value="contraentrega">Contraentrega (solo estándar sin personalización)</option>
       <option value="fabrica">Fabricación / pedido (50% de anticipo)</option>
     </select>
 
-    <label for="tallaInput">6. Talla o detalle adicional</label>
-    <input id="tallaInput" type="text" placeholder="Ej: Talla 41, horma justa al ancho" />
+    <div class="step-label">
+      <span>6. Talla, horma o personalización</span>
+      <span class="step-hint">Opcional</span>
+    </div>
+    <input id="tallaInput" type="text" placeholder="Ej: Talla 41, horma justa al ancho, nombre o logo" />
+
+    <div class="details-box">
+      <button type="button" class="details-toggle" id="guideToggle">
+        <span>Guía rápida: horma, cuidado y envíos</span>
+        <span id="guideArrow">+</span>
+      </button>
+      <div class="details-body" id="guideBody">
+        • <strong>Horma y talla:</strong> si tienes empeine alto o pie ancho, indícalo para ajustar la horma en lugar de pedir una talla más grande.<br>
+        • <strong>Cuidado del cuero:</strong> las botas y botines incluyen Grasa Premium; límpialos con cepillo seco y aplícala con moderación.<br>
+        • <strong>Envíos y pagos:</strong> despachos por Inter Rapidísimo a cargo del comprador. Pedidos personalizados o en fabricación inician con 50% de anticipo; contraentrega aplica solo para referencia estándar sin personalización con anticipo de referencia.
+      </div>
+    </div>
 
     <div class="summary" id="summaryBox"></div>
 
-    <a class="wa-btn" id="waLink" target="_blank" rel="noopener">Enviar pedido a WhatsApp</a>
+    <a class="wa-btn" id="waLink" target="_blank" rel="noopener">Cotizar y pedir por WhatsApp</a>
 
     <div class="secondary-links">
       <a class="sec-btn" href="https://wa.me/c/573125962533" target="_blank" rel="noopener">Catálogo WA</a>
@@ -361,6 +503,23 @@
       { name: "Bolañero Envejecido", hex: "#4a3222" },
       { name: "Avellana", hex: "#7c5335" }
     ];
+
+    const pitches = {
+      "Ónix y demás botas": "Versátil, resistente y adaptable con o sin cierre lateral y bordados personalizados.",
+      "TS Horus": "Diseño imponente en cuero genuino con estructura firme y acabado artesanal superior.",
+      "Trevor": "Carácter robusto y elegancia de campo con costuras reforzadas de alta durabilidad.",
+      "Triar": "Equilibrio entre presencia, comodidad prolongada y acabados detallados en cuero.",
+      "Femm": "Línea pensada para un calce estilizado y firme en cuero legítimo.",
+      "Suansi": "Estilo definido con textura natural del cuero y confección artesanal.",
+      "Ercce": "Firmeza y comodidad en cada paso para uso exigente.",
+      "Hart": "Presencia clásica con acabados cuidados y opción de personalización.",
+      "Botín TS Chelsea": "Práctico, limpio y fácil de calzar para diario o salidas formales.",
+      "Magnate": "Imponencia y porte distinguido en cuero genuino de excelente presencia.",
+      "Riat": "Diseño funcional y resistente para jornadas activas.",
+      "Rústico TS": "Textura auténtica del cuero con estética artesanal marcada.",
+      "Blakart": "Modelo ágil y resistente con opciones estándar y personalizadas.",
+      "Cotizas": "Ligereza y tradición llanera en cuero para clima cálido y uso diario."
+    };
 
     const photoMap = {};
     const colorFallback = {
@@ -386,8 +545,16 @@
     const photoSlot = document.getElementById("photoSlot");
     const summaryBox = document.getElementById("summaryBox");
     const waLink = document.getElementById("waLink");
+    const guideToggle = document.getElementById("guideToggle");
+    const guideBody = document.getElementById("guideBody");
+    const guideArrow = document.getElementById("guideArrow");
 
     const fmt = (n) => "$" + n.toLocaleString("es-CO") + " COP";
+
+    guideToggle.onclick = () => {
+      const open = guideBody.classList.toggle("open");
+      guideArrow.textContent = open ? "−" : "+";
+    };
 
     function syncColorButtons() {
       document.querySelectorAll(".color-btn").forEach((el) => {
@@ -525,6 +692,8 @@
       document.getElementById("previewColorName").textContent = selectedColor.name;
       document.getElementById("previewModelName").textContent = modelName;
       document.getElementById("previewPrice").textContent = fmt(price);
+      document.getElementById("previewPitch").textContent =
+        pitches[modelName] || "Calzado artesanal en cuero genuino fabricado en Terra Sabana.";
 
       const greaseText = kind === "bota" ? "Incluye Grasa Premium · " : "";
       document.getElementById("previewExtra").textContent =
@@ -544,22 +713,22 @@
       const styleNote = group === "onix" ? ` · Referencia: ${onixStyleSelect.value.split("|")[0]}` : "";
       const detail = tallaInput.value.trim() || "Por confirmar";
       summaryBox.innerHTML = `
-        <strong>Resumen:</strong> ${modelName} (${tierLabel})${styleNote} en <strong>${selectedColor.name}</strong><br>
-        <strong>Precio:</strong> ${fmt(price)} · <strong>Entrega:</strong> ${days}<br>
+        <strong>Resumen de cotización:</strong> ${modelName} (${tierLabel})${styleNote} en <strong>${selectedColor.name}</strong><br>
+        <strong>Precio de referencia:</strong> ${fmt(price)} · <strong>Entrega:</strong> ${days}<br>
         <strong>Anticipo / pago:</strong> ${depositText}<br>
         <strong>Envío:</strong> Por Inter Rapidísimo a cargo del comprador${kind === "bota" ? " · Incluye Grasa Premium" : ""}<br>
-        <strong>Detalle:</strong> ${detail}
+        <strong>Talla / detalle:</strong> ${detail}
       `;
 
       const msg = [
         "Hola Terra Sabana, quiero cotizar este pedido:",
         `- Modelo: ${modelName} (${tierLabel})${styleNote}`,
-        `- Color: ${selectedColor.name}`,
+        `- Color de cuero: ${selectedColor.name}`,
         `- Precio referencia: ${fmt(price)}`,
-        `- Tipo: ${isCustom ? "Con personalización (10 días hábiles)" : "Estándar (8 días hábiles)"}`,
+        `- Acabado: ${isCustom ? "Personalizada (10 días hábiles)" : "Estándar (8 días hábiles)"}`,
         `- Modalidad: ${payType.value === "contraentrega" ? "Contraentrega" : "50% anticipo"}`,
         `- Envío: Inter Rapidísimo a cargo del comprador`,
-        `- Detalle / talla: ${detail}`
+        `- Talla / detalle: ${detail}`
       ].join("\n");
 
       waLink.href = `https://wa.me/573125962533?text=${encodeURIComponent(msg)}`;
