@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terra Sabana — Álbumes y Pedidos</title>
+  <title>Terra Sabana — Calzado Artesanal en Cuero Genuino</title>
   <style>
     :root {
       --bg: #f4f0e8;
@@ -21,13 +21,44 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: linear-gradient(180deg, #e9e2d6 0%, var(--bg) 260px);
+      background: linear-gradient(180deg, #e9e2d6 0%, var(--bg) 280px);
       color: var(--text);
-      padding: 14px 14px 44px;
+      padding-bottom: 44px;
     }
+
+    /* Cintilla superior en movimiento */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    .ticker-item {
+      white-space: nowrap;
+      padding-right: 34px;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     .wrap {
       max-width: 560px;
       margin: 0 auto;
+      padding: 14px 14px 0;
     }
     .card {
       background: var(--card);
@@ -65,6 +96,16 @@
     }
     h1 { margin: 0; font-size: 21px; letter-spacing: -0.3px; }
     .sub-origin { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #cfe0d1;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
     .hero-text {
       margin: 12px 0 14px;
       font-size: 13.5px;
@@ -150,12 +191,25 @@
       background: #fff;
       border: 1px solid var(--border);
       margin-bottom: 10px;
+      position: relative;
     }
     .main-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+    .price-float {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(27, 24, 21, 0.88);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      backdrop-filter: blur(4px);
     }
     .thumbs {
       display: flex;
@@ -220,6 +274,12 @@
       margin-top: 6px;
       line-height: 1.4;
     }
+    .color-match-note {
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
     .media-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -232,6 +292,33 @@
       font-weight: 700;
       margin-top: 8px;
       min-height: 16px;
+    }
+
+    .live-price-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #cfe0d1;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+    }
+    .live-price-banner strong {
+      font-size: 14px;
+      color: var(--text);
+      display: block;
+    }
+    .live-price-banner small {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .live-price-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
     }
 
     label {
@@ -323,6 +410,7 @@
       font-weight: 800;
       border-radius: 13px;
       font-size: 15px;
+      box-shadow: 0 6px 18px rgba(36, 71, 41, 0.22);
     }
 
     .footer-links {
@@ -346,6 +434,20 @@
   </style>
 </head>
 <body>
+  <!-- Cintilla superior animada -->
+  <div class="ticker-wrap" aria-label="Información destacada Terra Sabana">
+    <div class="ticker-track">
+      <span class="ticker-item">🚚 Envíos a todo el país por Inter Rapidísimo</span>
+      <span class="ticker-item">🥾 100% Cuero genuino cosido a mano · Tame, Arauca</span>
+      <span class="ticker-item">✨ Botas y botines incluyen Grasa Premium</span>
+      <span class="ticker-item">📏 Tallas 18 a 44 · Personalización con bordado o láser</span>
+      <span class="ticker-item">🚚 Envíos a todo el país por Inter Rapidísimo</span>
+      <span class="ticker-item">🥾 100% Cuero genuino cosido a mano · Tame, Arauca</span>
+      <span class="ticker-item">✨ Botas y botines incluyen Grasa Premium</span>
+      <span class="ticker-item">📏 Tallas 18 a 44 · Personalización con bordado o láser</span>
+    </div>
+  </div>
+
   <div class="wrap">
     <section class="card">
       <div class="topbar">
@@ -353,30 +455,32 @@
           <div class="logo-badge">TS</div>
           <div>
             <h1>Terra Sabana</h1>
-            <div class="sub-origin">Álbumes y pedidos · Tame, Arauca</div>
+            <div class="sub-origin">Calzado artesanal · Tame, Arauca</div>
           </div>
         </div>
+        <span class="pill">Cuero legítimo</span>
       </div>
 
       <p class="hero-text">
-        Revisa los álbumes, comparte fotos o arma tu pedido eligiendo modelo, color, talla y acabado para enviarlo directo a WhatsApp.
+        Elige un álbum o color para ver la foto real al instante, revisa precios actualizados y envía tu pedido listo a WhatsApp.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="#pedido">Armar pedido</a>
+        <a class="btn btn-primary" href="#pedido">Configurar pedido</a>
         <a class="btn btn-outline" href="https://wa.me/c/573125962533" target="_blank" rel="noopener">Catálogo WA</a>
       </div>
     </section>
 
     <section class="card" id="galeria">
-      <h2>Álbumes de productos</h2>
-      <p class="section-desc" id="albumDesc">Selecciona un álbum y toca una miniatura para ver o compartir la foto.</p>
+      <h2>Álbumes y vista previa</h2>
+      <p class="section-desc" id="albumDesc">Toca un álbum, una miniatura o un color abajo para actualizar la imagen.</p>
 
       <div class="album-tabs" id="albumTabs"></div>
 
       <div class="showcase-box">
         <div class="main-photo">
           <img id="mainPhotoImg" src="" alt="" />
+          <span class="price-float" id="galleryPriceTag">$271.000 COP</span>
         </div>
         <div class="thumbs" id="photoThumbs"></div>
         <div class="caption-line">
@@ -387,57 +491,66 @@
           </span>
         </div>
         <div class="design-note" id="photoDesc"></div>
+        <div class="color-match-note" id="colorMatchNote"></div>
 
         <div class="media-actions">
           <button type="button" class="btn btn-primary" id="shareMediaBtn">Compartir foto</button>
-          <a class="btn btn-outline" href="#pedido" id="pickFromAlbumBtn">Pedir este modelo</a>
+          <a class="btn btn-outline" href="#pedido" id="pickFromAlbumBtn">Pedir esta referencia</a>
         </div>
         <div class="share-status" id="shareStatus"></div>
       </div>
     </section>
 
     <section class="card" id="pedido">
-      <h2>Configurar pedido o cotización</h2>
-      <p class="section-desc">Elige variantes y envía tu pedido listo a WhatsApp. Envío por Inter Rapidísimo a cargo del comprador.</p>
+      <h2>Personaliza tu pedido</h2>
+      <p class="section-desc">Al cambiar de modelo o color se actualizan la foto y el precio automáticamente.</p>
 
-      <label for="modelSelect">Modelo</label>
+      <div class="live-price-banner">
+        <div>
+          <strong id="bannerModelTitle">Ónix y demás botas</strong>
+          <small id="bannerTierSub">Estándar · 8 días hábiles</small>
+        </div>
+        <div class="live-price-value" id="bannerPriceValue">$271.000 COP</div>
+      </div>
+
+      <label for="modelSelect">1. Modelo</label>
       <select id="modelSelect">
-        <option value="Ónix y demás botas|271000|291000|bota|Ónix y demás botas">Ónix y demás botas — $271.000 / $291.000</option>
-        <option value="TS Horus|381000|381000|bota|TS Horus">TS Horus — $381.000</option>
-        <option value="Trevor|381000|381000|bota|Trevor">Trevor — $381.000</option>
-        <option value="Triar|361000|361000|bota|Triar">Triar — $361.000</option>
-        <option value="Femm|351000|371000|bota|Femm">Femm — $351.000 / $371.000</option>
-        <option value="Suansi|341000|341000|bota|Suansi">Suansi — $341.000</option>
-        <option value="Ercce|321000|321000|bota|Ercce">Ercce — $321.000</option>
+        <option value="Ónix y demás botas|271000|291000|bota|Ónix">Ónix y demás botas — $271.000 / $291.000</option>
+        <option value="TS Horus|381000|381000|bota|">TS Horus — $381.000</option>
+        <option value="Trevor|381000|381000|bota|">Trevor — $381.000</option>
+        <option value="Triar|361000|361000|bota|">Triar — $361.000</option>
+        <option value="Femm|351000|371000|bota|">Femm — $351.000 / $371.000</option>
+        <option value="Suansi|341000|341000|bota|">Suansi — $341.000</option>
+        <option value="Ercce|321000|321000|bota|">Ercce — $321.000</option>
         <option value="Hart|311000|321000|bota|Hart">Hart — $311.000 / $321.000</option>
         <option value="Botín TS Chelsea|301000|301000|bota|Chelsea TS">Botín TS Chelsea — $301.000</option>
         <option value="Magnate|299000|315000|bota|Magnate TS">Magnate — $299.000 / $315.000</option>
-        <option value="Riat|291000|291000|bota|Riat">Riat — $291.000</option>
-        <option value="Rústico TS|291000|291000|bota|Rústico TS">Rústico TS — $291.000</option>
-        <option value="Blakart|271000|291000|bota|Blakart">Blakart — $271.000 / $291.000</option>
-        <option value="Cotizas|121000|121000|cotiza|Cotizas">Cotizas — $121.000</option>
+        <option value="Riat|291000|291000|bota|">Riat — $291.000</option>
+        <option value="Rústico TS|291000|291000|bota|">Rústico TS — $291.000</option>
+        <option value="Blakart|271000|291000|bota|">Blakart — $271.000 / $291.000</option>
+        <option value="Cotizas|121000|121000|cotiza|">Cotizas — $121.000</option>
       </select>
 
-      <label>Acabado y entrega</label>
+      <label>2. Acabado y tiempo de fabricación</label>
       <div class="seg-grid" id="customToggle">
         <button type="button" class="seg-btn active" data-custom="no">Estándar<br><small>8 días hábiles</small></button>
         <button type="button" class="seg-btn" data-custom="si">Personalizada<br><small>10 días hábiles</small></button>
       </div>
 
-      <label for="tierSelect">Versión / precio</label>
+      <label for="tierSelect">3. Versión / precio</label>
       <select id="tierSelect"></select>
 
-      <label>Color de cuero</label>
+      <label>4. Color de cuero (cambia la foto arriba)</label>
       <div class="colors" id="colorList"></div>
 
-      <label for="payType">Modalidad de pago</label>
+      <label for="payType">5. Modalidad de pago</label>
       <select id="payType">
         <option value="contraentrega">Contraentrega (solo estándar sin personalización)</option>
         <option value="fabrica">Fabricación / pedido (50% de anticipo)</option>
       </select>
 
-      <label for="tallaInput">Talla y detalle adicional</label>
-      <input id="tallaInput" type="text" placeholder="Ej: Talla 41, horma justa, bordado o referencia" />
+      <label for="tallaInput">6. Talla (18 a 44) y detalle adicional</label>
+      <input id="tallaInput" type="text" placeholder="Ej: Talla 41, horma justa, bordado o cierre" />
 
       <div class="summary" id="summaryBox"></div>
 
@@ -463,6 +576,7 @@
           {
             title: "Ónix La Cotiza",
             tone: "Tabaco Envejecido",
+            colorKeys: ["Tabaco Envejecido"],
             hex: "#5a3b28",
             img: "20E451D7-E8CE-42B4-9F4A-72817AF7A684.jpeg",
             desc: "Bota de cordones con bordado dorado y detalle lateral característico."
@@ -470,6 +584,7 @@
           {
             title: "Ónix Arena / Miel",
             tone: "Avellana",
+            colorKeys: ["Avellana"],
             hex: "#7c5335",
             img: "A77A76FC-AFD8-4708-8A9E-8D8F7DA67E36.jpeg",
             desc: "Acabado limpio sin bordados en tono cálido con cordones claros."
@@ -477,6 +592,7 @@
           {
             title: "Ónix Quiroga / EQ",
             tone: "Tabaco Envejecido",
+            colorKeys: ["Tabaco Envejecido"],
             hex: "#5a3b28",
             img: "18A8374F-1E21-4D71-AEF7-B29C6C7D58C7.jpeg",
             desc: "Diseño con bordado en hilo blanco y contraste firme en el cuero."
@@ -484,6 +600,7 @@
           {
             title: "Ónix Ganadería El Palmar",
             tone: "Tabaco Petrolizado",
+            colorKeys: ["Tabaco Petrolizado"],
             hex: "#2f241d",
             img: "77097D21-7143-4CD1-AC85-3C4683A92D27.jpeg",
             desc: "Bota con cordones y cierre lateral, personalizada con emblema ganadero."
@@ -491,6 +608,7 @@
           {
             title: "Ónix Castro",
             tone: "Tabaco Petrolizado",
+            colorKeys: ["Tabaco Petrolizado"],
             hex: "#2f241d",
             img: "1C10156B-8A1B-492B-A54A-A81CD7A9E660.jpeg",
             desc: "Modelo en cuero oscuro con rotulado dorado en el lateral."
@@ -498,6 +616,7 @@
           {
             title: "Ónix Floral Miel",
             tone: "Avellana",
+            colorKeys: ["Avellana"],
             hex: "#7c5335",
             img: "49796284-AEC3-4C19-9F9C-2C350D3F51E0.jpeg",
             desc: "Combina cierre lateral práctico, suela oscura y motivo floral."
@@ -505,6 +624,7 @@
           {
             title: "Ónix Yoly y Fabi",
             tone: "Bolañero Envejecido",
+            colorKeys: ["Bolañero Envejecido"],
             hex: "#4a3222",
             img: "D8F74EA6-2F29-4FB1-8A11-CECB6C888D56.jpeg",
             desc: "Con cierre lateral y bordado dorado con identidad personalizada."
@@ -519,6 +639,7 @@
           {
             title: "Chelsea TS Clásico Armadillo",
             tone: "Avellana",
+            colorKeys: ["Avellana"],
             hex: "#7c5335",
             img: "D85503C4-2CF5-4183-B7C9-DC9E08888DAA.jpeg",
             desc: "Par con elástico lateral negro, pespunte decorativo y emblema del armadillo."
@@ -526,6 +647,7 @@
           {
             title: "Chelsea TS Negro Suela Miel",
             tone: "Negro / Suela Miel",
+            colorKeys: ["Negro"],
             hex: "#1f1d1b",
             img: "IMG_3643.jpeg",
             desc: "Perfil lateral en cuero negro con elástico y suela dentada en tono miel."
@@ -533,13 +655,15 @@
           {
             title: "Chelsea TS Corte en V Miel",
             tone: "Tabaco Envejecido",
+            colorKeys: ["Tabaco Envejecido"],
             hex: "#5a3b28",
             img: "IMG_3644.jpeg",
             desc: "Corte lateral en V con elástico oscuro y suela dentada caramelo/miel."
           },
           {
             title: "Chelsea TS Corte en V Oscura",
-            tone: "Tabaco Envejecido",
+            tone: "Bolañero Envejecido",
+            colorKeys: ["Bolañero Envejecido", "Tabaco Envejecido"],
             hex: "#4a3222",
             img: "IMG_3646.jpeg",
             desc: "Corte lateral en V con elástico oscuro y suela oscura de perfil limpio."
@@ -547,13 +671,15 @@
           {
             title: "Chelsea TS Cierre Frontal",
             tone: "Tabaco Petrolizado",
+            colorKeys: ["Tabaco Petrolizado"],
             hex: "#2f241d",
             img: "IMG_3647.jpeg",
             desc: "Diseño con cierre frontal diagonal, armadillo grabado y suela dentada miel."
           },
           {
             title: "Chelsea TS Bitono",
-            tone: "Tabaco / Negro",
+            tone: "Tabaco Envejecido / Negro",
+            colorKeys: ["Tabaco Envejecido", "Negro"],
             hex: "#3b2c22",
             img: "IMG_3675.heic",
             desc: "Combinación bitono con caña marrón, capellada oscura y suela oscura."
@@ -568,6 +694,7 @@
           {
             title: "Magnate TS Oscuro y Marrón",
             tone: "Tabaco Petrolizado / Marrón",
+            colorKeys: ["Tabaco Petrolizado"],
             hex: "#2f241d",
             img: "IMG_3525.jpeg",
             desc: "Cuerpo oscuro con ojalera, cuello, cordones y presilla lateral en marrón."
@@ -575,6 +702,7 @@
           {
             title: "Magnate TS Ladrillo y Marrón",
             tone: "Ladrillo / Marrón",
+            colorKeys: ["Ladrillo", "Coñac"],
             hex: "#8e3b2e",
             img: "IMG_3523.jpeg",
             desc: "Cuero tono ladrillo con contraste en cuello, ojalera, cordones y cierre lateral."
@@ -582,20 +710,23 @@
           {
             title: "Magnate TS Oscuro y Avellana",
             tone: "Tabaco Petrolizado / Avellana",
+            colorKeys: ["Tabaco Petrolizado", "Avellana"],
             hex: "#7c5335",
             img: "IMG_3527.jpeg",
             desc: "Combinación en tono oscuro con acentos en avellana en cuello, ojalera y talón."
           },
           {
             title: "Magnate TS Oscuro Total",
-            tone: "Tabaco Petrolizado",
+            tone: "Negro",
+            colorKeys: ["Negro"],
             hex: "#231e1b",
             img: "IMG_3524.jpeg",
             desc: "Versión sobria en tono oscuro uniforme con cordones, cierre y presilla a juego."
           },
           {
             title: "Magnate TS Avellana y Marrón",
-            tone: "Avellana / Marrón",
+            tone: "Avellana / Coñac",
+            colorKeys: ["Avellana", "Coñac"],
             hex: "#9b5a2b",
             img: "DD77970A-F875-4EB1-BB88-F4ED93AAF234.jpeg",
             desc: "Cuero avellana cálido con apliques, cordones y presilla en marrón oscuro."
@@ -608,15 +739,9 @@
         desc: "Álbum Hart: bota alta de cordones con suela dentada caramelo/miel y carta de tonos de cuero.",
         items: [
           {
-            title: "Hart Carta de Colores de Cuero",
-            tone: "Varios Tonos",
-            hex: "#5a3b28",
-            img: "CBC7E633-E29D-4F58-B8A2-CD4A6A4F6FC2.jpeg",
-            desc: "Comparativa de tonos de cuero con el emblema del armadillo y suela dentada miel."
-          },
-          {
             title: "Hart Clásica Cordón Dorado",
-            tone: "Tabaco Envejecido",
+            tone: "Coñac / Tabaco Envejecido",
+            colorKeys: ["Coñac", "Tabaco Envejecido"],
             hex: "#5a3b28",
             img: "IMG_3343.jpeg",
             desc: "Bota alta en cuero marrón oscuro con cordones dorados y suela dentada miel."
@@ -624,9 +749,18 @@
           {
             title: "Hart Personalizada TP",
             tone: "Tabaco Petrolizado",
+            colorKeys: ["Tabaco Petrolizado"],
             hex: "#2f241d",
             img: "3482009F-1E82-43F7-A2F1-CECFE64C3588.jpeg",
             desc: "Bota alta en cuero oscuro con emblema de corona y letras TP en la caña."
+          },
+          {
+            title: "Hart Carta de Colores de Cuero",
+            tone: "Todos los Tonos",
+            colorKeys: ["Tabaco Envejecido", "Coñac", "Tabaco Petrolizado", "Bolañero Envejecido", "Ladrillo", "Avellana", "Negro"],
+            hex: "#5a3b28",
+            img: "CBC7E633-E29D-4F58-B8A2-CD4A6A4F6FC2.jpeg",
+            desc: "Comparativa de tonos de cuero con el emblema del armadillo y suela dentada miel."
           }
         ]
       }
@@ -638,7 +772,8 @@
       { name: "Coñac", hex: "#9b5a2b" },
       { name: "Ladrillo", hex: "#8e3b2e" },
       { name: "Bolañero Envejecido", hex: "#4a3222" },
-      { name: "Avellana", hex: "#7c5335" }
+      { name: "Avellana", hex: "#7c5335" },
+      { name: "Negro", hex: "#1c1a18" }
     ];
 
     let currentAlbumIdx = 0;
@@ -654,6 +789,8 @@
     const toneEl = document.getElementById("photoTone");
     const dotEl = document.getElementById("photoDot");
     const descEl = document.getElementById("photoDesc");
+    const colorMatchNote = document.getElementById("colorMatchNote");
+    const galleryPriceTag = document.getElementById("galleryPriceTag");
     const shareBtn = document.getElementById("shareMediaBtn");
     const shareStatus = document.getElementById("shareStatus");
     const pickFromAlbumBtn = document.getElementById("pickFromAlbumBtn");
@@ -665,6 +802,9 @@
     const tallaInput = document.getElementById("tallaInput");
     const summaryBox = document.getElementById("summaryBox");
     const waOrderLink = document.getElementById("waOrderLink");
+    const bannerModelTitle = document.getElementById("bannerModelTitle");
+    const bannerTierSub = document.getElementById("bannerTierSub");
+    const bannerPriceValue = document.getElementById("bannerPriceValue");
 
     const fmt = (n) => "$" + n.toLocaleString("es-CO") + " COP";
 
@@ -675,10 +815,38 @@
     }
 
     function setActiveColorByName(name) {
-      const found = colors.find((c) => name && name.toLowerCase().includes(c.name.toLowerCase().split(" ")[0]));
+      if (!name) return;
+      const found = colors.find((c) => name.toLowerCase().includes(c.name.toLowerCase()));
       if (!found) return;
       selectedColor = found;
       syncColorButtons();
+    }
+
+    // Al tocar un color, cambia la foto de la galería a una referencia real en ese color
+    function applyColorToGallery(colorName) {
+      const currentAlb = albums[currentAlbumIdx];
+      const matchInCurrent = currentAlb.items.findIndex((it) => (it.colorKeys || []).includes(colorName));
+
+      if (matchInCurrent >= 0) {
+        selectPhoto(matchInCurrent);
+        colorMatchNote.textContent = `Vista actualizada en tono ${colorName} (${currentAlb.name}).`;
+        return;
+      }
+
+      // Si el álbum actual no tiene foto en ese tono, busca en los demás álbumes
+      for (let aIdx = 0; aIdx < albums.length; aIdx++) {
+        const pIdx = albums[aIdx].items.findIndex((it) => (it.colorKeys || []).includes(colorName));
+        if (pIdx >= 0) {
+          currentAlbumIdx = aIdx;
+          renderAlbumTabs();
+          renderThumbs();
+          selectPhoto(pIdx);
+          colorMatchNote.textContent = `Referencia visual en tono ${colorName} (Álbum ${albums[aIdx].name}).`;
+          return;
+        }
+      }
+
+      colorMatchNote.textContent = `Tono seleccionado: ${colorName} (disponible bajo pedido en este modelo).`;
     }
 
     colors.forEach((c) => {
@@ -690,6 +858,7 @@
       btn.onclick = () => {
         selectedColor = c;
         syncColorButtons();
+        applyColorToGallery(c.name);
         updateOrderSummary();
       };
       colorList.appendChild(btn);
@@ -746,6 +915,12 @@
       const days = isCustom ? "10 días hábiles" : "8 días hábiles";
       const detail = tallaInput.value.trim() || "Por confirmar";
 
+      // Actualiza precios visibles arriba y en el banner en vivo
+      galleryPriceTag.textContent = fmt(price);
+      bannerModelTitle.textContent = modelName;
+      bannerTierSub.textContent = `${isCustom ? "Personalizada" : "Estándar"} · ${days}`;
+      bannerPriceValue.textContent = fmt(price);
+
       let depositText = "";
       if (payType.value === "contraentrega") {
         const refDeposit = price > 300000 ? 50000 : 40000;
@@ -789,6 +964,14 @@
           renderAlbumTabs();
           renderThumbs();
           selectPhoto(0);
+
+          // Sincroniza el selector de modelo y precio con el álbum elegido
+          const optIdx = Array.from(modelSelect.options).findIndex((o) => o.value.split("|")[0] === alb.modelMatch);
+          if (optIdx >= 0) {
+            modelSelect.selectedIndex = optIdx;
+            syncTiers();
+            updateOrderSummary();
+          }
         };
         albumTabsEl.appendChild(tab);
       });
@@ -803,7 +986,13 @@
         btn.type = "button";
         btn.className = "thumb" + (idx === currentPhotoIdx ? " active" : "");
         btn.innerHTML = `<img src="${item.img}" alt="${item.title}" />`;
-        btn.onclick = () => selectPhoto(idx);
+        btn.onclick = () => {
+          selectPhoto(idx);
+          if (item.colorKeys && item.colorKeys[0]) {
+            setActiveColorByName(item.colorKeys[0]);
+            updateOrderSummary();
+          }
+        };
         thumbsEl.appendChild(btn);
       });
     }
@@ -820,6 +1009,7 @@
       toneEl.textContent = item.tone;
       dotEl.style.background = item.hex;
       descEl.textContent = item.desc;
+      colorMatchNote.textContent = "";
       shareStatus.textContent = "";
       document.documentElement.style.setProperty("--swatch", item.hex);
 
@@ -836,7 +1026,9 @@
         modelSelect.selectedIndex = optIdx;
         syncTiers();
       }
-      setActiveColorByName(item.tone);
+      if (item.colorKeys && item.colorKeys[0]) {
+        setActiveColorByName(item.colorKeys[0]);
+      }
       if (!tallaInput.value.trim()) {
         tallaInput.value = `Ref: ${item.title}`;
       }
@@ -872,12 +1064,30 @@
       shareStatus.textContent = photoUrl;
     };
 
+    // Al cambiar de modelo, cambia el álbum si tiene galería y actualiza el precio automáticamente
     modelSelect.addEventListener("change", () => {
+      const [modelName, , , , albumName] = modelSelect.value.split("|");
       syncTiers();
+      if (albumName) {
+        const albIdx = albums.findIndex((a) => a.name === albumName);
+        if (albIdx >= 0) {
+          currentAlbumIdx = albIdx;
+          currentPhotoIdx = 0;
+          renderAlbumTabs();
+          renderThumbs();
+          const matchInNew = albums[albIdx].items.findIndex((it) => (it.colorKeys || []).includes(selectedColor.name));
+          selectPhoto(matchInNew >= 0 ? matchInNew : 0);
+        }
+      }
       updateOrderSummary();
     });
 
-    [tierSelect, payType, tallaInput].forEach((el) => {
+    tierSelect.addEventListener("change", () => {
+      setCustomMode(tierSelect.selectedIndex === 1);
+      updateOrderSummary();
+    });
+
+    [payType, tallaInput].forEach((el) => {
       el.addEventListener("input", updateOrderSummary);
       el.addEventListener("change", updateOrderSummary);
     });
