@@ -87,7 +87,7 @@
     }
 
     /* ============================================================
-       PORTADA LLANERA DE ALTA GAMA (HERO PANORÁMICO ANIMADO)
+       PORTADA LLANERA CON FAUNA DEL LLANO Y ESTEROS ANIMADOS
        ============================================================ */
     .llano-hero {
       position: relative;
@@ -100,17 +100,16 @@
         inset 0 1px 0 rgba(255, 232, 184, 0.45);
       background: linear-gradient(
         180deg,
-        #1e120b 0%,
-        #4a2312 24%,
-        #8f431c 48%,
-        #c9732b 68%,
-        #2b1a10 86%,
-        #1a0f09 100%
+        #1a0f08 0%,
+        #4a2211 22%,
+        #96451b 46%,
+        #cf782a 66%,
+        #2b1a10 85%,
+        #180d07 100%
       );
       color: #fdf6e9;
     }
 
-    /* Marco de costura artesanal interior */
     .llano-hero::after {
       content: "";
       position: absolute;
@@ -121,64 +120,56 @@
       z-index: 8;
     }
 
-    /* Escenario visual del paisaje llanero */
     .llano-sky-stage {
       position: relative;
-      height: 248px;
+      height: 292px;
       width: 100%;
       overflow: hidden;
     }
 
-    /* Canvas de partículas doradas (cocuyos / brisa de sabana) */
     #llanoParticles {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 5;
+      z-index: 6;
     }
 
     /* Sol del atardecer llanero */
     .llano-sun {
       position: absolute;
-      bottom: 58px;
+      bottom: 84px;
       left: 50%;
-      width: 156px;
-      height: 156px;
+      width: 170px;
+      height: 170px;
       transform: translateX(-50%);
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        #fff7d6 0%,
-        #ffd479 34%,
-        rgba(235, 134, 44, 0.65) 66%,
+        #fff9dc 0%,
+        #ffd479 35%,
+        rgba(235, 134, 44, 0.65) 68%,
         rgba(235, 134, 44, 0) 100%
       );
       animation: sunBreathing 6.5s ease-in-out infinite;
       z-index: 1;
     }
     @keyframes sunBreathing {
-      0%, 100% {
-        transform: translateX(-50%) scale(1);
-        opacity: 0.92;
-      }
-      50% {
-        transform: translateX(-50%) scale(1.09);
-        opacity: 1;
-      }
+      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.92; }
+      50% { transform: translateX(-50%) scale(1.09); opacity: 1; }
     }
 
-    /* Nubes cálidas desplazándose */
+    /* Nubes cálidas */
     .llano-clouds {
       position: absolute;
-      top: 18px;
+      top: 16px;
       left: -20%;
       width: 140%;
-      height: 75px;
+      height: 85px;
       background:
-        radial-gradient(ellipse at 25% 50%, rgba(255, 214, 153, 0.16), transparent 60%),
-        radial-gradient(ellipse at 72% 40%, rgba(255, 184, 108, 0.14), transparent 55%);
+        radial-gradient(ellipse at 25% 50%, rgba(255, 214, 153, 0.2), transparent 60%),
+        radial-gradient(ellipse at 72% 40%, rgba(255, 184, 108, 0.16), transparent 55%);
       animation: cloudDrift 22s ease-in-out infinite alternate;
       z-index: 2;
       pointer-events: none;
@@ -188,61 +179,152 @@
       100% { transform: translateX(4%); }
     }
 
-    /* Garzas / Corocoras volando en el horizonte */
+    /* Bandada de garzas blancas volando */
     .heron-flock {
       position: absolute;
-      top: 36px;
-      left: -18%;
-      width: 110px;
-      height: 36px;
-      opacity: 0.78;
-      animation: heronFly 24s linear infinite;
+      top: 38px;
+      left: -26%;
+      width: 155px;
+      height: 48px;
+      animation: heronFly 22s linear infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+    /* Bandada de corocoras rojas (icónicas del Llano araucano) */
+    .corocora-flock {
+      position: absolute;
+      top: 66px;
+      left: -38%;
+      width: 125px;
+      height: 40px;
+      animation: heronFly 28s linear infinite;
+      animation-delay: 7s;
       z-index: 3;
       pointer-events: none;
     }
     @keyframes heronFly {
       0% { transform: translateX(0) translateY(0); opacity: 0; }
-      10% { opacity: 0.85; }
-      50% { transform: translateX(340px) translateY(-10px); }
-      90% { opacity: 0.85; }
-      100% { transform: translateX(720px) translateY(4px); opacity: 0; }
+      8% { opacity: 0.95; }
+      50% { transform: translateX(360px) translateY(-12px); }
+      92% { opacity: 0.95; }
+      100% { transform: translateX(780px) translateY(4px); opacity: 0; }
     }
 
-    /* Siluetas SVG de sabana, estero y palmas de moriche */
+    /* Ecosistema completo de la sabana y el estero */
     .llano-horizon-svg {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 155px;
+      height: 205px;
       z-index: 4;
       display: block;
     }
+
     .palm-sway-left {
-      transform-origin: 68px 135px;
+      transform-origin: 48px 162px;
       animation: palmBreeze 5.8s ease-in-out infinite;
     }
     .palm-sway-right {
-      transform-origin: 532px 135px;
+      transform-origin: 552px 162px;
       animation: palmBreeze 6.6s ease-in-out infinite reverse;
     }
+    .reeds-sway {
+      transform-origin: 175px 150px;
+      animation: reedWind 4.2s ease-in-out infinite alternate;
+    }
+    .reeds-sway-right {
+      transform-origin: 442px 148px;
+      animation: reedWind 4.8s ease-in-out infinite alternate-reverse;
+    }
     @keyframes palmBreeze {
-      0%, 100% { transform: rotate(-1.8deg); }
-      50% { transform: rotate(2.4deg); }
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.6deg); }
+    }
+    @keyframes reedWind {
+      0% { transform: skewX(-3.2deg); }
+      100% { transform: skewX(3.6deg); }
     }
 
     .water-glint {
-      animation: waterShimmer 3.8s ease-in-out infinite alternate;
+      animation: waterShimmer 3.4s ease-in-out infinite alternate;
     }
     @keyframes waterShimmer {
-      0% { opacity: 0.45; transform: scaleX(0.96); }
-      100% { opacity: 0.9; transform: scaleX(1.04); }
+      0% { opacity: 0.42; transform: scaleX(0.94); }
+      100% { opacity: 0.94; transform: scaleX(1.06); }
     }
 
-    /* Etiqueta superior flotante dentro de la portada */
+    /* Garza real blanca parada en el estero */
+    .wading-heron-neck {
+      transform-origin: 406px 134px;
+      animation: heronLook 5s ease-in-out infinite;
+    }
+    @keyframes heronLook {
+      0%, 100% { transform: rotate(0deg); }
+      42% { transform: rotate(-8deg); }
+      72% { transform: rotate(5deg); }
+    }
+
+    /* Familia de capibaras / chigüiros junto y dentro del estero */
+    .capybara-group {
+      transform-origin: 135px 148px;
+      animation: capybaraBreathe 4.4s ease-in-out infinite;
+    }
+    .capybara-ear {
+      transform-origin: 147px 131px;
+      animation: earTwitch 3.8s ease-in-out infinite;
+    }
+    @keyframes capybaraBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-1.4px); }
+    }
+    @keyframes earTwitch {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(-16deg); }
+      94% { transform: rotate(8deg); }
+    }
+
+    /* Babilla / caimán asomándose en el estero */
+    .babilla-float {
+      animation: babillaGlide 7s ease-in-out infinite alternate;
+    }
+    @keyframes babillaGlide {
+      0% { transform: translateX(-8px) translateY(0); }
+      100% { transform: translateX(10px) translateY(-1px); }
+    }
+
+    /* Jinete llanero a caballo */
+    .horseman-ride {
+      animation: horsemanWalk 38s linear infinite;
+    }
+    @keyframes horsemanWalk {
+      0% { transform: translateX(-45px); }
+      100% { transform: translateX(135px); }
+    }
+
+    /* Armadillos (cachicamos) caminando por la sabana */
+    .walking-armadillo {
+      animation: armadilloWalk 25s linear infinite;
+    }
+    .walking-armadillo-baby {
+      animation: armadilloWalk 25s linear infinite;
+      animation-delay: -1.1s;
+    }
+    .armadillo-body-bob {
+      animation: armadilloBob 0.52s ease-in-out infinite alternate;
+    }
+    @keyframes armadilloWalk {
+      0% { transform: translateX(-70px); }
+      100% { transform: translateX(660px); }
+    }
+    @keyframes armadilloBob {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-1.5px); }
+    }
+
     .hero-top-bar {
       position: absolute;
-      top: 14px;
+      top: 13px;
       left: 14px;
       right: 14px;
       display: flex;
@@ -260,7 +342,7 @@
       font-weight: 800;
       letter-spacing: 0.4px;
       color: #ffefc9;
-      background: rgba(29, 16, 8, 0.56);
+      background: rgba(29, 16, 8, 0.58);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(242, 203, 125, 0.45);
@@ -278,11 +360,11 @@
       50% { opacity: 1; transform: scale(1.25); }
     }
 
-    /* Medallón central del Armadillo Oficial (IMG_2889.jpeg) */
+    /* Medallón central del Armadillo Oficial */
     .medallion-wrap {
       position: relative;
       z-index: 7;
-      margin-top: -64px;
+      margin-top: -56px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -291,8 +373,8 @@
     }
 
     .armadillo-medallion {
-      width: 118px;
-      height: 118px;
+      width: 114px;
+      height: 114px;
       border-radius: 50%;
       padding: 6px;
       background: conic-gradient(
@@ -328,7 +410,6 @@
       position: relative;
     }
 
-    /* Destello de luz recorriendo el medallón */
     .medallion-inner::after {
       content: "";
       position: absolute;
@@ -361,7 +442,7 @@
     }
 
     .hero-kicker {
-      margin-top: 12px;
+      margin-top: 11px;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 2.2px;
@@ -449,7 +530,6 @@
       width: 100%;
     }
 
-    /* Botones con destello sutil */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -494,7 +574,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Tarjetas generales y animación de aparición al hacer scroll */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -617,7 +696,8 @@
     .photo-frame img#mainPhotoImg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #ffffff;
       display: block;
       transition: opacity 0.22s ease, transform 0.35s ease;
     }
@@ -695,7 +775,6 @@
       z-index: 6;
     }
 
-    /* Modal para abrir y deslizar la imagen grande (botas o cueros) */
     .photo-modal {
       display: none;
       position: fixed;
@@ -1414,7 +1493,6 @@
       font-weight: 800;
     }
 
-    /* Sello final con logotipo oficial del armadillo */
     .footer-brand-seal {
       margin-top: 16px;
       padding-top: 14px;
@@ -1469,7 +1547,7 @@
   </div>
 
   <div class="container">
-    <!-- PORTADA LLANERA DE ALTA GAMA CON LOGOTIPO OFICIAL -->
+    <!-- PORTADA LLANERA CON ARMADILLOS, GARZAS, COROCORAS, CAPIBARAS, ESTERO Y MORICHALES -->
     <header class="llano-hero">
       <div class="llano-sky-stage">
         <canvas id="llanoParticles"></canvas>
@@ -1485,60 +1563,172 @@
         <div class="llano-sun"></div>
         <div class="llano-clouds"></div>
 
-        <!-- Bandada de garzas llaneras cruzando el atardecer -->
-        <svg class="heron-flock" viewBox="0 0 120 40" fill="none" aria-hidden="true">
-          <path d="M12 22c5-6 11-6 16 0-5-2-11-2-16 0z" fill="#2c160b"/>
-          <path d="M44 12c6-7 13-7 19 0-6-3-13-3-19 0z" fill="#2c160b"/>
-          <path d="M78 25c5-6 11-6 16 0-5-2-11-2-16 0z" fill="#2c160b"/>
+        <!-- Bandada de garzas blancas llaneras cruzando el atardecer -->
+        <svg class="heron-flock" viewBox="0 0 160 48" fill="none" aria-hidden="true">
+          <path d="M12 25c7-8 15-8 22 0-7-3-15-3-22 0z" fill="#fff7e2"/>
+          <path d="M48 13c8-9 17-9 25 0-8-3.5-17-3.5-25 0z" fill="#fff7e2"/>
+          <path d="M90 22c7-8 15-8 22 0-7-3-15-3-22 0z" fill="#fff7e2"/>
+          <path d="M124 32c6-7 13-7 19 0-6-2.5-13-2.5-19 0z" fill="#fff7e2"/>
         </svg>
 
-        <!-- Paisaje de sabana, estero y palmas de moriche -->
-        <svg class="llano-horizon-svg" viewBox="0 0 600 155" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Bandada de corocoras rojas araucanas -->
+        <svg class="corocora-flock" viewBox="0 0 130 40" fill="none" aria-hidden="true">
+          <path d="M10 19c6-6 12-6 18 0-6-2.4-12-2.4-18 0z" fill="#e04332"/>
+          <path d="M46 10c6-7 13-7 19 0-6-2.5-13-2.5-19 0z" fill="#e04332"/>
+          <path d="M84 21c6-6 12-6 18 0-6-2.4-12-2.4-18 0z" fill="#e04332"/>
+        </svg>
+
+        <!-- Ecosistema vivo de la sabana y el estero llanero -->
+        <svg class="llano-horizon-svg" viewBox="0 0 600 205" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#5c2d16" stop-opacity="0.72"/>
-              <stop offset="100%" stop-color="#2c160b" stop-opacity="0.96"/>
+              <stop offset="0%" stop-color="#5e2d15" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#2b150a" stop-opacity="0.98"/>
+            </linearGradient>
+            <linearGradient id="esteroWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c1910"/>
+              <stop offset="45%" stop-color="#6e3e1e"/>
+              <stop offset="100%" stop-color="#1f1008"/>
             </linearGradient>
             <linearGradient id="nearPlain" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#23130a"/>
-              <stop offset="100%" stop-color="#170c06"/>
+              <stop offset="0%" stop-color="#211209"/>
+              <stop offset="100%" stop-color="#130904"/>
             </linearGradient>
             <linearGradient id="riverGlow" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="rgba(255,212,121,0)"/>
-              <stop offset="50%" stop-color="rgba(255,212,121,0.55)"/>
+              <stop offset="50%" stop-color="rgba(255,224,148,0.72)"/>
               <stop offset="100%" stop-color="rgba(255,212,121,0)"/>
             </linearGradient>
           </defs>
 
           <!-- Horizonte lejano de la sabana -->
-          <path d="M0 95 Q160 80 310 92 T600 88 L600 155 L0 155 Z" fill="url(#farHill)"/>
+          <path d="M0 112 Q160 96 310 109 T600 104 L600 205 L0 205 Z" fill="url(#farHill)"/>
 
-          <!-- Reflejo dorado del sol en el estero llanero -->
-          <ellipse class="water-glint" cx="300" cy="108" rx="95" ry="4.5" fill="url(#riverGlow)"/>
-          <ellipse class="water-glint" cx="300" cy="117" rx="64" ry="3" fill="url(#riverGlow)"/>
+          <!-- Árbol de samán en la loma lejana -->
+          <g fill="#221108" opacity="0.88">
+            <path d="M225 103 L228 93 L231 103 Z"/>
+            <ellipse cx="228" cy="91" rx="18" ry="5.5"/>
+          </g>
+
+          <!-- Ganado llanero pastando a lo lejos -->
+          <g fill="#1c0e06" opacity="0.85">
+            <path d="M254 103 c0-3 3-5 7-5 h4 l2-2 1 2 v5 h-1.5 v-2.5 h-6 v2.5 h-1.5 v-2.5 c-2 0-5-0.5-5-2.5 z"/>
+            <path d="M272 104 c0-2.5 2.5-4 6-4 h3.5 l1.5-1.5 1 1.5 v4 h-1.2 v-2 h-5 v2 h-1.2 v-2 c-1.8 0-4.6-0.4-4.6-2 z"/>
+          </g>
+
+          <!-- Jinete llanero a caballo con sombrero pelo e' guama -->
+          <g class="horseman-ride" opacity="0.88">
+            <path d="M442 103 c3-3.5 7-3.5 10-1 l4.5-5.5 2 4.5 c2 1 3 3 2 5 l-2 6.5 -1 6.5 h-2 l1-6.5 -4.2 1 -2 5.5 h-2 l1-6.5 -5.2-1 -2 6.5 h-2 l1-6.5 -2-4 z" fill="#1b0d06"/>
+            <path d="M447.5 94.5 c0-2.2 3.2-2.2 3.2 0 v4.5 h-3.2 z" fill="#1b0d06"/>
+            <ellipse cx="449" cy="93" rx="4.6" ry="1.2" fill="#1b0d06"/>
+          </g>
+
+          <!-- Estero llanero (laguna amplia de sabana) -->
+          <path d="M98 128 Q300 117 502 128 Q455 158 300 160 Q145 158 98 128 Z" fill="url(#esteroWater)"/>
+          <!-- Reflejos dorados del atardecer en el estero -->
+          <ellipse class="water-glint" cx="300" cy="133" rx="126" ry="5" fill="url(#riverGlow)"/>
+          <ellipse class="water-glint" cx="292" cy="142" rx="88" ry="3.4" fill="url(#riverGlow)"/>
+          <ellipse class="water-glint" cx="312" cy="150" rx="54" ry="2.4" fill="url(#riverGlow)"/>
+
+          <!-- Hojas de bora / lirio de agua flotando en el estero -->
+          <g fill="#2b4524" opacity="0.85">
+            <ellipse cx="238" cy="144" rx="7" ry="2"/>
+            <ellipse cx="248" cy="146" rx="5" ry="1.6"/>
+            <ellipse cx="348" cy="143" rx="6.5" ry="1.9"/>
+          </g>
+
+          <!-- Babilla / caimán llanero asomándose en el estero -->
+          <g class="babilla-float" fill="#160b05">
+            <ellipse cx="268" cy="135" rx="9" ry="1.8"/>
+            <circle cx="274" cy="133.5" r="1.4"/>
+            <path d="M254 135.5 Q261 134 268 135.5" stroke="#c8913b" stroke-width="0.6" opacity="0.55" fill="none"/>
+          </g>
+
+          <!-- Juncos y pajonal de estero izquierda -->
+          <g class="reeds-sway" stroke="#180c06" stroke-width="1.9" stroke-linecap="round">
+            <path d="M170 150 Q167 134 164 123"/>
+            <path d="M175 150 Q175 132 174 119"/>
+            <path d="M180 150 Q183 135 187 125"/>
+            <path d="M185 151 Q189 138 193 130"/>
+          </g>
+
+          <!-- Juncos y pajonal de estero derecha -->
+          <g class="reeds-sway-right" stroke="#180c06" stroke-width="1.9" stroke-linecap="round">
+            <path d="M435 149 Q432 135 429 124"/>
+            <path d="M441 149 Q442 130 443 118"/>
+            <path d="M446 149 Q450 135 453 125"/>
+          </g>
+
+          <!-- Familia de capibaras / chigüiros en la orilla del estero -->
+          <g class="capybara-group" fill="#180c06">
+            <!-- Capibara adulto en la orilla -->
+            <path d="M116 146 c0-8 7-12.5 17-12.5 h10 c4.5 0 8 2.2 9 5.5 l2.2 3.3 c1.1 2.2 0 4.4-2.2 4.4 h-3.3 v5.5 h-3.3 v-5.5 h-13 v5.5 h-3.3 v-5.5 c-4.5 0-13.1-1.2-13.1-3.2 z"/>
+            <ellipse class="capybara-ear" cx="147" cy="133" rx="1.8" ry="2.6"/>
+            <!-- Cría de chigüiro -->
+            <path d="M156 147 c0-5 4.5-7.8 10-7.8 h5.5 c2.8 0 5 1.6 5.5 3.8 l1.2 2.2 c0.6 1.4 0 2.8-1.6 2.8 h-2.2 v3.3 h-2.2 v-3.3 h-7.8 v3.3 h-2.2 v-3.3 c-2.8 0-6.2-0.6-6.2-1 z"/>
+            <!-- Capibara chapoteando dentro del borde del estero -->
+            <path d="M196 141 c0-5.5 5-8.5 11.5-8.5 h6.5 c3 0 5.5 1.6 6.2 4 l1.4 2.2 c0.7 1.4 0 2.8-1.4 2.8 H196 z"/>
+            <ellipse cx="211" cy="141.5" rx="16" ry="1.8" stroke="#f2cb7d" stroke-width="0.7" opacity="0.5" fill="none"/>
+          </g>
+
+          <!-- Garza real blanca parada en el agua poco profunda del estero -->
+          <g>
+            <path d="M409 135 L408 151 M414 135 L415 151" stroke="#180c06" stroke-width="1.6"/>
+            <ellipse cx="411.5" cy="132" rx="7.5" ry="4.5" transform="rotate(-14 411.5 132)" fill="#fff8e7"/>
+            <g class="wading-heron-neck">
+              <path d="M406 130 Q401 120 406 113 Q408 109 404 107" stroke="#fff8e7" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M404 107 L395 108.8 L404 110 Z" fill="#e59a38"/>
+            </g>
+          </g>
 
           <!-- Palma de moriche izquierda -->
           <g class="palm-sway-left">
-            <path d="M68 135 Q64 92 70 52" stroke="#180c06" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-            <path d="M70 52 C54 44, 42 50, 35 60 C46 54, 57 52, 70 52 Z" fill="#180c06"/>
-            <path d="M70 52 C56 34, 42 34, 32 41 C45 39, 57 43, 70 52 Z" fill="#180c06"/>
-            <path d="M70 52 C70 30, 62 22, 54 22 C61 29, 66 39, 70 52 Z" fill="#180c06"/>
-            <path d="M70 52 C82 32, 95 32, 105 39 C93 38, 81 42, 70 52 Z" fill="#180c06"/>
-            <path d="M70 52 C86 44, 98 50, 106 60 C95 54, 83 52, 70 52 Z" fill="#180c06"/>
+            <path d="M48 162 Q44 110 50 62" stroke="#180c06" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M50 62 C33 53, 20 60, 13 70 C24 64, 36 62, 50 62 Z" fill="#180c06"/>
+            <path d="M50 62 C35 42, 20 42, 10 50 C24 47, 36 52, 50 62 Z" fill="#180c06"/>
+            <path d="M50 62 C50 38, 41 29, 33 29 C40 37, 46 48, 50 62 Z" fill="#180c06"/>
+            <path d="M50 62 C63 40, 77 40, 88 48 C75 46, 62 51, 50 62 Z" fill="#180c06"/>
+            <path d="M50 62 C67 53, 80 60, 89 70 C77 64, 64 62, 50 62 Z" fill="#180c06"/>
           </g>
 
           <!-- Palma de moriche derecha -->
           <g class="palm-sway-right">
-            <path d="M532 135 Q536 96 530 58" stroke="#180c06" stroke-width="4.2" stroke-linecap="round" fill="none"/>
-            <path d="M530 58 C515 50, 504 55, 497 65 C507 59, 518 58, 530 58 Z" fill="#180c06"/>
-            <path d="M530 58 C517 41, 504 41, 495 48 C507 46, 518 50, 530 58 Z" fill="#180c06"/>
-            <path d="M530 58 C530 37, 538 30, 545 30 C539 36, 534 46, 530 58 Z" fill="#180c06"/>
-            <path d="M530 58 C543 40, 555 40, 564 47 C553 46, 542 50, 530 58 Z" fill="#180c06"/>
-            <path d="M530 58 C545 50, 556 55, 563 65 C553 59, 542 58, 530 58 Z" fill="#180c06"/>
+            <path d="M552 162 Q556 114 550 68" stroke="#180c06" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+            <path d="M550 68 C534 59, 522 65, 515 75 C525 69, 537 68, 550 68 Z" fill="#180c06"/>
+            <path d="M550 68 C536 49, 522 49, 513 57 C525 55, 537 59, 550 68 Z" fill="#180c06"/>
+            <path d="M550 68 C550 45, 559 37, 566 37 C560 44, 554 55, 550 68 Z" fill="#180c06"/>
+            <path d="M550 68 C564 48, 577 48, 586 56 C575 55, 563 59, 550 68 Z" fill="#180c06"/>
+            <path d="M550 68 C566 59, 578 65, 585 75 C575 69, 563 68, 550 68 Z" fill="#180c06"/>
           </g>
 
-          <!-- Primer plano de tierra llana -->
-          <path d="M0 116 Q190 106 360 116 T600 112 L600 155 L0 155 Z" fill="url(#nearPlain)"/>
+          <!-- Primer plano de sabana -->
+          <path d="M0 152 Q190 143 360 153 T600 149 L600 205 L0 205 Z" fill="url(#nearPlain)"/>
+
+          <!-- Armadillo llanero adulto (cachicamo) caminando por la sabana -->
+          <g class="walking-armadillo">
+            <g class="armadillo-body-bob" fill="#110804" stroke="#422614" stroke-width="0.7">
+              <path d="M12 161 C12 148, 38 148, 40 161 Z"/>
+              <path d="M22 150 v11 M27 150 v11 M32 151 v10" stroke="#e2a84b" stroke-width="1.1" opacity="0.8"/>
+              <path d="M39 157.5 L50 160.5 L39 162 Z"/>
+              <path d="M39 156 L36.5 150 L41.5 155 Z"/>
+              <path d="M12 160 L1 163 L12 161.8 Z"/>
+              <rect x="17" y="160.5" width="2.8" height="4.6" rx="1"/>
+              <rect x="32" y="160.5" width="2.8" height="4.6" rx="1"/>
+            </g>
+          </g>
+
+          <!-- Cría de armadillo siguiendo detrás -->
+          <g class="walking-armadillo-baby">
+            <g class="armadillo-body-bob" transform="translate(0, 4) scale(0.72)" fill="#110804" stroke="#422614" stroke-width="0.7">
+              <path d="M12 161 C12 148, 38 148, 40 161 Z"/>
+              <path d="M22 150 v11 M27 150 v11 M32 151 v10" stroke="#e2a84b" stroke-width="1.1" opacity="0.8"/>
+              <path d="M39 157.5 L50 160.5 L39 162 Z"/>
+              <path d="M39 156 L36.5 150 L41.5 155 Z"/>
+              <path d="M12 160 L1 163 L12 161.8 Z"/>
+              <rect x="17" y="160.5" width="2.8" height="4.6" rx="1"/>
+              <rect x="32" y="160.5" width="2.8" height="4.6" rx="1"/>
+            </g>
+          </g>
         </svg>
       </div>
 
@@ -1564,7 +1754,7 @@
         </div>
 
         <p class="llano-hero-copy">
-          Botas, botines y cotizas forjados en cuero 100% genuino para la faena, el camino y la ciudad. Explora los álbumes del taller, elige tu tono de cuero y personaliza cada detalle.
+          Botas, botines y cotizas forjados en cuero 100% genuino para la faena, el coleo, el camino y la ciudad. Explora los álbumes del taller, elige tu tono de cuero y personaliza cada detalle.
         </p>
 
         <div class="hero-trust-glass">
@@ -1676,17 +1866,17 @@
       <select id="modelSelect">
         <option value="Ónix y demás botas|271000|291000|bota|Ónix">Ónix y demás botas — $271.000 / $291.000</option>
         <option value="TS Horus|381000|381000|bota|">TS Horus — $381.000</option>
-        <option value="Trevor|381000|381000|bota|">Trevor — $381.000</option>
+        <option value="TS Trevor Puro Coleo|381000|381000|bota|TS Trevor Puro Coleo">TS Trevor Puro Coleo — $381.000</option>
         <option value="Triar|361000|361000|bota|">Triar — $361.000</option>
-        <option value="Femm|351000|371000|bota|">Femm — $351.000 / $371.000</option>
-        <option value="Suansi|341000|341000|bota|">Suansi — $341.000</option>
-        <option value="Ercce|321000|321000|bota|">Ercce — $321.000</option>
+        <option value="Femm|351000|371000|bota|Femm">Femm — $351.000 / $371.000</option>
+        <option value="Suansi|341000|341000|bota|Suansi">Suansi — $341.000</option>
+        <option value="Ercce|321000|321000|bota|Ercce">Ercce — $321.000</option>
         <option value="Hart|311000|321000|bota|Hart">Hart — $311.000 / $321.000</option>
         <option value="Botín TS Chelsea|301000|301000|bota|Chelsea TS">Botín TS Chelsea — $301.000</option>
         <option value="Magnate|299000|315000|bota|Magnate TS">Magnate — $299.000 / $315.000</option>
-        <option value="Riat|291000|291000|bota|">Riat — $291.000</option>
-        <option value="Rústico TS|291000|291000|bota|">Rústico TS — $291.000</option>
-        <option value="Blakart|271000|291000|bota|">Blakart — $271.000 / $291.000</option>
+        <option value="Riat|291000|291000|bota|Riat">Riat — $291.000</option>
+        <option value="Rústico TS|291000|291000|bota|Rústico TS">Rústico TS — $291.000</option>
+        <option value="Blakart|271000|291000|bota|Blakart">Blakart — $271.000 / $291.000</option>
         <option value="Cotizas|121000|121000|cotiza|">Cotizas llaneras — $121.000</option>
       </select>
 
@@ -1945,8 +2135,39 @@
     const baseUrl = "https://andreyparra21.github.io/Terra-Sabana/";
     const waPhone = "573125962533";
 
+    function applyImgFallbackList(imgEl, candidates) {
+      if (!imgEl || !candidates || candidates.length === 0) return;
+      let attemptIdx = 0;
+      imgEl.onerror = function() {
+        attemptIdx += 1;
+        if (attemptIdx < candidates.length) {
+          this.src = candidates[attemptIdx];
+        } else {
+          this.onerror = null;
+        }
+      };
+      imgEl.src = candidates[0];
+    }
+
+    function getImgCandidates(item) {
+      const list = [item.img];
+      if (Array.isArray(item.fallbacks)) {
+        item.fallbacks.forEach((f) => {
+          if (!list.includes(f)) list.push(f);
+        });
+      }
+      if (/\.jpg$/i.test(item.img)) {
+        const alt = item.img.replace(/\.jpg$/i, ".jpeg");
+        if (!list.includes(alt)) list.push(alt);
+      } else if (/\.jpeg$/i.test(item.img)) {
+        const alt = item.img.replace(/\.jpeg$/i, ".jpg");
+        if (!list.includes(alt)) list.push(alt);
+      }
+      return list;
+    }
+
     /* ============================================================
-       ANIMACIÓN DE PARTÍCULAS DORADAS DE SABANA (CANVAS 60 FPS)
+       ANIMACIÓN DE COCUYOS Y POLVILLO DORADO DE SABANA (CANVAS 60 FPS)
        ============================================================ */
     (function initLlanoParticles() {
       const canvas = document.getElementById("llanoParticles");
@@ -1955,12 +2176,12 @@
       let width = 0;
       let height = 0;
       const particles = [];
-      const count = 26;
+      const count = 30;
 
       function resizeCanvas() {
         const rect = canvas.parentElement.getBoundingClientRect();
         width = canvas.width = Math.max(300, Math.floor(rect.width));
-        height = canvas.height = Math.max(200, Math.floor(rect.height));
+        height = canvas.height = Math.max(240, Math.floor(rect.height));
       }
 
       resizeCanvas();
@@ -2024,7 +2245,7 @@
     })();
 
     /* ============================================================
-       CATÁLOGO DE CUEROS, ÁLBUMES Y COTIZADOR
+       CATÁLOGO DE CUEROS, ÁLBUMES DE MODELOS Y COTIZADOR
        ============================================================ */
     const leatherOptions = [
       {
@@ -2130,6 +2351,136 @@
             hex: "#6d5644",
             img: "D8F74EA6-2F29-4FB1-8A11-CECB6C888D56.jpeg",
             desc: "Con cierre lateral y bordado dorado con identidad personalizada."
+          }
+        ]
+      },
+      {
+        name: "Ercce",
+        modelMatch: "Ercce",
+        desc: "Álbum Ercce: vistas en cuero marrón envejecido con pespuntes en empeine, orejas laterales y cierre interno opcional.",
+        items: [
+          {
+            title: "Ercce Perfil Externo",
+            tone: "Cuero Tabaco Claro",
+            colorKeys: ["Cuero Tabaco Claro", "Tabaco Envejecido"],
+            hex: "#6d5644",
+            img: "image6.jpeg",
+            fallbacks: ["image6 - copia.jpeg", "image6.jpg"],
+            desc: "Perfil limpio con oreja lateral reforzada, pespunte en empeine y suela dentada."
+          },
+          {
+            title: "Ercce Multiángulo con Cierre",
+            tone: "Cuero Tabaco Claro",
+            colorKeys: ["Cuero Tabaco Claro", "Tabaco Envejecido"],
+            hex: "#6d5644",
+            img: "image8.jpeg",
+            fallbacks: ["image8 - copia.jpeg", "image8.jpg"],
+            desc: "Tres vistas: cierre lateral interno con tirador en cuero, perfil externo y tres cuartos."
+          }
+        ]
+      },
+      {
+        name: "TS Trevor Puro Coleo",
+        modelMatch: "TS Trevor Puro Coleo",
+        desc: "Álbum TS Trevor Puro Coleo: bota de alta resistencia diseñada para el coleo, la faena y personalización en caña y talón.",
+        items: [
+          {
+            title: "TS Trevor Puro Coleo Ed. Especial",
+            tone: "Cuero Tabaco Claro",
+            colorKeys: ["Cuero Tabaco Claro", "Tabaco Envejecido"],
+            hex: "#6d5644",
+            img: "image2.jpg",
+            fallbacks: ["image2 - copia.jpg", "image2.jpeg"],
+            desc: "Bota de cordones con emblema COLEO bordado en lengüeta y talón, doble vira y suela dentada."
+          },
+          {
+            title: "TS Trevor Puro Coleo Personalizada NS",
+            tone: "Cuero Tabaco Claro",
+            colorKeys: ["Cuero Tabaco Claro", "Tabaco Envejecido"],
+            hex: "#6d5644",
+            img: "image4.jpg",
+            fallbacks: ["image4 - copia.jpg", "image4.jpeg"],
+            desc: "Vista multiángulo con cordones bicolor, flecos en empeine y grabado NS en el talón."
+          }
+        ]
+      },
+      {
+        name: "Femm",
+        modelMatch: "Femm",
+        desc: "Álbum Femm: diseño femenino artesanal con bordados personalizados y detalles en el empeine.",
+        items: [
+          {
+            title: "Femm Bordado Caballo & Nombre",
+            tone: "Cuero Tabaco Claro / Coñac",
+            colorKeys: ["Cuero Tabaco Claro", "Cuero Coñac"],
+            hex: "#6e3c2c",
+            img: "image3.jpg",
+            fallbacks: ["image3 - copia.jpg", "image3.jpeg"],
+            desc: "Bota de cordones con pespunte y bordado ecuestre personalizado en la caña y flecos frontales."
+          }
+        ]
+      },
+      {
+        name: "Blakart",
+        modelMatch: "Blakart",
+        desc: "Álbum Blakart: bota versátil de cordones con cortes anatómicos y puntera reforzada.",
+        items: [
+          {
+            title: "Blakart Tabaco Oscuro Multiángulo",
+            tone: "Cuero Tabaco Petrolizado",
+            colorKeys: ["Cuero Tabaco Petrolizado", "Tabaco Petrolizado"],
+            hex: "#332922",
+            img: "capture_261210_185908.png",
+            fallbacks: ["capture_261210_185908 - copia.png", "capture_261210_185908.jpg"],
+            desc: "Tres ángulos en cuero marrón oscuro con puntera cosida, ojaletes metálicos y suela dentada."
+          }
+        ]
+      },
+      {
+        name: "Suansi",
+        modelMatch: "Suansi",
+        desc: "Álbum Suansi: bota alta de cordones con textura suave y acabado natural en cuero miel.",
+        items: [
+          {
+            title: "Suansi Cuero Miel Multiángulo",
+            tone: "Cuero Miel",
+            colorKeys: ["Cuero Miel", "Avellana"],
+            hex: "#8c6343",
+            img: "IMG_3757.jpg",
+            fallbacks: ["IMG_3757_2.jpg", "IMG_3757.jpeg"],
+            desc: "Vista lateral, tres cuartos y frontal en cuero miel cálido con costuras reforzadas y suela dentada."
+          }
+        ]
+      },
+      {
+        name: "Riat",
+        modelMatch: "Riat",
+        desc: "Álbum Riat: diseño bitono miel y negro con cierre interno práctico y puntera cosida.",
+        items: [
+          {
+            title: "Riat Bitono Miel & Negro",
+            tone: "Cuero Miel / Negro",
+            colorKeys: ["Cuero Miel", "Cuero Negro"],
+            hex: "#8c6343",
+            img: "IMG_3755.jpg",
+            fallbacks: ["IMG_3755_2.jpg", "IMG_3755.jpeg"],
+            desc: "Cuerpo en cuero miel con ojalera y refuerzo trasero en negro, cierre interno y suela robusta."
+          }
+        ]
+      },
+      {
+        name: "Rústico TS",
+        modelMatch: "Rústico TS",
+        desc: "Álbum Rústico TS: bota todoterreno en cuero grueso con cuello acolchado, ojaletes metálicos y suela dentada.",
+        items: [
+          {
+            title: "Rústico TS Tabaco Oscuro",
+            tone: "Cuero Tabaco Petrolizado",
+            colorKeys: ["Cuero Tabaco Petrolizado", "Tabaco Petrolizado"],
+            hex: "#332922",
+            img: "IMG_3756.jpg",
+            fallbacks: ["IMG_3756_2.jpg", "IMG_3756.jpeg"],
+            desc: "Bota artesanal de cordones con cuello acolchado, refuerzo en talón, ojaletes metálicos y suela todoterreno."
           }
         ]
       },
@@ -2271,17 +2622,17 @@
     const catalogModels = [
       { name: "Ónix y demás botas", p1: 271000, p2: 291000, kind: "bota", album: "Ónix", note: "Con o sin cierre y bordados" },
       { name: "TS Horus", p1: 381000, p2: 381000, kind: "bota", album: "", note: "Cuero genuino de alta presencia" },
-      { name: "Trevor", p1: 381000, p2: 381000, kind: "bota", album: "", note: "Costuras reforzadas y porte firme" },
+      { name: "TS Trevor Puro Coleo", p1: 381000, p2: 381000, kind: "bota", album: "TS Trevor Puro Coleo", note: "Costuras reforzadas y porte llanero de coleo" },
       { name: "Triar", p1: 361000, p2: 361000, kind: "bota", album: "", note: "Equilibrio entre estilo y comodidad" },
-      { name: "Femm", p1: 351000, p2: 371000, kind: "bota", album: "", note: "Confección en cuero legítimo" },
-      { name: "Suansi", p1: 341000, p2: 341000, kind: "bota", album: "", note: "Textura natural del cuero" },
-      { name: "Ercce", p1: 321000, p2: 321000, kind: "bota", album: "", note: "Resistencia para uso exigente" },
+      { name: "Femm", p1: 351000, p2: 371000, kind: "bota", album: "Femm", note: "Confección femenina en cuero legítimo" },
+      { name: "Suansi", p1: 341000, p2: 341000, kind: "bota", album: "Suansi", note: "Textura natural del cuero" },
+      { name: "Ercce", p1: 321000, p2: 321000, kind: "bota", album: "Ercce", note: "Resistencia vaquera para uso exigente" },
       { name: "Hart", p1: 311000, p2: 321000, kind: "bota", album: "Hart", note: "Bota alta clásica con personalización" },
       { name: "Botín TS Chelsea", p1: 301000, p2: 301000, kind: "bota", album: "Chelsea TS", note: "Práctico y limpio para diario" },
       { name: "Magnate", p1: 299000, p2: 315000, kind: "bota", album: "Magnate TS", note: "Acabado distinguido en cuero" },
-      { name: "Riat", p1: 291000, p2: 291000, kind: "bota", album: "", note: "Diseño funcional para uso activo" },
-      { name: "Rústico TS", p1: 291000, p2: 291000, kind: "bota", album: "", note: "Estética artesanal en cuero" },
-      { name: "Blakart", p1: 271000, p2: 291000, kind: "bota", album: "", note: "Estándar y personalizada" },
+      { name: "Riat", p1: 291000, p2: 291000, kind: "bota", album: "Riat", note: "Diseño funcional bitono con cierre" },
+      { name: "Rústico TS", p1: 291000, p2: 291000, kind: "bota", album: "Rústico TS", note: "Bota todoterreno con cuello acolchado y suela dentada" },
+      { name: "Blakart", p1: 271000, p2: 291000, kind: "bota", album: "Blakart", note: "Estándar y personalizada" },
       { name: "Cotizas", p1: 121000, p2: 121000, kind: "cotiza", album: "", note: "Tradición llanera ligera en cuero" }
     ];
 
@@ -2380,8 +2731,7 @@
       if (modalMode === "leather") {
         const leather = leatherOptions[selectedLeatherIdx];
         modalPhotoTitle.textContent = `${leather.name} (${selectedLeatherIdx + 1}/${leatherOptions.length} · Cueros TS)`;
-        modalPhotoImg.dataset.altSrc = leather.imgAlt;
-        modalPhotoImg.src = leather.imgPrimary;
+        applyImgFallbackList(modalPhotoImg, [leather.imgPrimary, leather.imgAlt]);
         modalPhotoImg.alt = leather.name;
         openNewTabBtn.href = baseUrl + leather.imgPrimary;
         return;
@@ -2391,18 +2741,10 @@
       const item = alb.items[currentPhotoIdx];
       if (!item) return;
       modalPhotoTitle.textContent = `${item.title} (${currentPhotoIdx + 1}/${alb.items.length} · ${alb.name})`;
-      modalPhotoImg.dataset.altSrc = "";
-      modalPhotoImg.src = item.img;
+      applyImgFallbackList(modalPhotoImg, getImgCandidates(item));
       modalPhotoImg.alt = item.title;
       openNewTabBtn.href = baseUrl + item.img;
     }
-
-    modalPhotoImg.onerror = function() {
-      if (this.dataset.altSrc && this.src.indexOf(this.dataset.altSrc) === -1) {
-        this.src = this.dataset.altSrc;
-        this.dataset.altSrc = "";
-      }
-    };
 
     function openBigPhotoModal(mode = "boot") {
       modalMode = mode;
@@ -2602,8 +2944,7 @@
     }
 
     function syncLeatherShowcaseCard() {
-      leatherSwatchImg.dataset.altSrc = selectedLeather.imgAlt;
-      leatherSwatchImg.src = selectedLeather.imgPrimary;
+      applyImgFallbackList(leatherSwatchImg, [selectedLeather.imgPrimary, selectedLeather.imgAlt]);
       leatherSwatchImg.alt = `Ficha ${selectedLeather.name} — Terra Sabana`;
       selectedLeatherTitle.textContent = `✓ ${selectedLeather.name}`;
       selectedLeatherTagline.textContent = selectedLeather.shortLabel;
@@ -3082,7 +3423,10 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "thumb-btn" + (idx === currentPhotoIdx ? " active" : "");
-        btn.innerHTML = `<img src="${item.img}" alt="${item.title}" />`;
+        const thumbImg = document.createElement("img");
+        thumbImg.alt = item.title;
+        applyImgFallbackList(thumbImg, getImgCandidates(item));
+        btn.appendChild(thumbImg);
         btn.onclick = () => {
           selectPhoto(idx);
           if (item.colorKeys && item.colorKeys[0]) {
@@ -3100,7 +3444,7 @@
       const item = alb.items[index];
       if (!item) return;
 
-      mainImg.src = item.img;
+      applyImgFallbackList(mainImg, getImgCandidates(item));
       mainImg.alt = item.title;
       titleEl.textContent = item.title;
       toneEl.textContent = item.tone;
