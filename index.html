@@ -7,25 +7,24 @@
   <meta name="description" content="Catálogo interactivo y cotizador oficial de Terra Sabana. Botas, botines y cotizas llaneras en cuero genuino cosidas a mano en Tame, Arauca." />
   <style>
     :root {
-      --bg: #ede3d2;
-      --bg-top: #d6c3a5;
-      --card: #fcf8f0;
-      --surface: #f4ece0;
-      --text: #21150e;
-      --muted: #5d4a3a;
-      --leather: #462a18;
-      --leather-2: #653d23;
-      --leather-deep: #1d1008;
-      --morichal: #1d3a22;
-      --morichal-2: #2b5432;
-      --gold: #c48d38;
-      --gold-bright: #e8c274;
-      --gold-soft: #f5ead4;
-      --border: #d2bf9f;
-      --stitch: #b39976;
+      --bg: #f3eadb;
+      --bg-top: #e7dac4;
+      --card: #fffdf9;
+      --surface: #f7efe2;
+      --text: #24160d;
+      --muted: #5f4b3b;
+      --leather: #4a2c18;
+      --leather-2: #683f23;
+      --morichal: #1e4225;
+      --morichal-2: #2c5c35;
+      --gold: #c28a34;
+      --gold-dark: #946219;
+      --gold-soft: #f7ecd6;
+      --border: #d8c6a8;
+      --stitch: #bfa682;
       --swatch: #6d5644;
       --radius: 18px;
-      --shadow: 0 14px 34px rgba(33, 21, 14, 0.12);
+      --shadow: 0 12px 30px rgba(36, 22, 13, 0.08);
     }
 
     * {
@@ -38,19 +37,19 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at top right, rgba(196, 141, 56, 0.12), transparent 48%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 420px);
+        radial-gradient(circle at top right, rgba(194, 138, 52, 0.12), transparent 50%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 380px);
       color: var(--text);
       padding-bottom: 58px;
       overflow-x: hidden;
     }
 
-    /* Barra superior continua */
+    /* Barra superior informativa */
     .ticker-bar {
       width: 100%;
       overflow: hidden;
-      background: linear-gradient(90deg, #190e07 0%, #362012 50%, #190e07 100%);
-      color: #f8ecd6;
+      background: #3d2414;
+      color: #fdf5e6;
       padding: 9px 0;
       font-size: 12px;
       font-weight: 700;
@@ -59,12 +58,12 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 3px 12px rgba(36, 22, 13, 0.16);
     }
     .ticker-track {
       display: flex;
       width: max-content;
-      animation: tickerMove 34s linear infinite;
+      animation: tickerMove 36s linear infinite;
     }
     .ticker-bar:hover .ticker-track { animation-play-state: paused; }
     .ticker-item {
@@ -86,153 +85,45 @@
     }
 
     /* ============================================================
-       PORTADA LLANERA SOBRIA Y DEFINIDA (TALABARTERÍA ADULTA)
+       PORTADA CLARA, LUMINOSA Y EDITORIAL (SIN FONDO OSCURO)
        ============================================================ */
-    .llano-hero {
+    .brand-hero {
       position: relative;
       border-radius: 22px;
       overflow: hidden;
       margin-bottom: 16px;
-      border: 1.5px solid #966a2a;
+      border: 1.5px solid #cfa96e;
       box-shadow:
-        0 20px 46px rgba(24, 14, 7, 0.34),
-        inset 0 1px 0 rgba(255, 242, 208, 0.45);
-      background: #1b0f08;
-      color: #fdf6e9;
+        0 14px 34px rgba(58, 36, 20, 0.10),
+        inset 0 1px 0 #ffffff;
+      background:
+        radial-gradient(circle at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 62%),
+        linear-gradient(180deg, #fffdf9 0%, #f8efe0 56%, #efe0c6 100%);
+      color: var(--text);
+      padding: 16px 18px 20px;
+      text-align: center;
     }
 
-    .llano-hero::after {
+    .brand-hero::after {
       content: "";
       position: absolute;
       inset: 7px;
-      border: 1px dashed rgba(232, 194, 116, 0.42);
+      border: 1px dashed rgba(184, 142, 82, 0.55);
       border-radius: 16px;
       pointer-events: none;
-      z-index: 8;
-    }
-
-    .llano-sky-stage {
-      position: relative;
-      height: 295px;
-      width: 100%;
-      overflow: hidden;
-      background: linear-gradient(
-        180deg,
-        #1c110a 0%,
-        #362113 38%,
-        #663f21 72%,
-        #9e6830 100%
-      );
-    }
-
-    /* Resplandor solar sobrio de atardecer llanero */
-    .horizon-glow {
-      position: absolute;
-      top: 44px;
-      right: 46px;
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(246, 208, 134, 0.85) 0%,
-        rgba(212, 146, 62, 0.35) 52%,
-        rgba(212, 146, 62, 0) 100%
-      );
-      animation: emberPulse 6s ease-in-out infinite;
-      z-index: 1;
-    }
-    @keyframes emberPulse {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
-
-    /* Corocoras estilizadas en vuelo */
-    .corocora-flock {
-      position: absolute;
-      top: 48px;
-      left: -30%;
-      width: 165px;
-      height: 44px;
-      animation: birdCruise 24s linear infinite;
-      z-index: 3;
-      pointer-events: none;
-    }
-    @keyframes birdCruise {
-      0% { transform: translateX(0) translateY(0); opacity: 0; }
-      8% { opacity: 0.92; }
-      50% { transform: translateX(380px) translateY(-8px); }
-      92% { opacity: 0.92; }
-      100% { transform: translateX(780px) translateY(3px); opacity: 0; }
-    }
-
-    .llano-scene-svg {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 280px;
-      z-index: 4;
-      display: block;
-    }
-
-    .palm-breeze-left {
-      transform-origin: 44px 168px;
-      animation: palmSway 6.5s ease-in-out infinite;
-    }
-    .palm-breeze-right {
-      transform-origin: 556px 166px;
-      animation: palmSway 7.2s ease-in-out infinite reverse;
-    }
-    @keyframes palmSway {
-      0%, 100% { transform: rotate(-1.4deg); }
-      50% { transform: rotate(1.8deg); }
-    }
-
-    .water-shimmer {
-      animation: rippleCalm 4s ease-in-out infinite alternate;
-    }
-    @keyframes rippleCalm {
-      0% { opacity: 0.35; transform: translateX(-3px); }
-      100% { opacity: 0.78; transform: translateX(4px); }
-    }
-
-    .arauco-head-anim {
-      transform-origin: 104px 175px;
-      animation: birdPoise 5.5s ease-in-out infinite;
-    }
-    @keyframes birdPoise {
-      0%, 100% { transform: rotate(0deg); }
-      45% { transform: rotate(4deg); }
-      80% { transform: rotate(-3deg); }
-    }
-
-    .armadillo-walk-anim {
-      animation: armadilloStride 28s linear infinite;
-    }
-    .armadillo-bob {
-      animation: armadilloStep 0.6s ease-in-out infinite alternate;
-    }
-    @keyframes armadilloStride {
-      0% { transform: translateX(-95px); }
-      100% { transform: translateX(660px); }
-    }
-    @keyframes armadilloStep {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-1.2px); }
+      z-index: 2;
     }
 
     .hero-top-bar {
-      position: absolute;
-      top: 13px;
-      left: 14px;
-      right: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 7;
+      gap: 8px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 3;
     }
-    .origin-badge-glass {
+    .origin-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -240,64 +131,47 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #faefd9;
-      background: rgba(24, 14, 7, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(232, 194, 116, 0.45);
+      letter-spacing: 0.3px;
+      color: var(--leather);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #d9c096;
+      box-shadow: 0 2px 6px rgba(36, 22, 13, 0.05);
     }
-    .live-dot {
+    .origin-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #e8c274;
-      box-shadow: 0 0 8px #e8c274;
+      background: var(--morichal);
     }
 
-    .medallion-wrap {
-      position: relative;
-      z-index: 7;
-      margin-top: -42px;
+    .hero-emblem-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      padding: 0 18px 20px;
-      background: linear-gradient(180deg, rgba(27, 15, 8, 0) 0%, #211209 36px, #180d06 100%);
+      position: relative;
+      z-index: 3;
     }
 
     .armadillo-medallion {
-      width: 106px;
-      height: 106px;
+      width: 102px;
+      height: 102px;
       border-radius: 50%;
-      padding: 5px;
-      background: conic-gradient(
-        from 140deg,
-        #7c5019,
-        #edd089,
-        #8e5e21,
-        #f7df9f,
-        #6d4412,
-        #7c5019
-      );
-      box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.55),
-        0 0 22px rgba(232, 194, 116, 0.25);
-      position: relative;
+      padding: 4px;
+      background: linear-gradient(145deg, #e5be73, #b57d28, #edd08c);
+      box-shadow: 0 10px 24px rgba(74, 44, 24, 0.16);
+      margin-bottom: 11px;
     }
 
     .medallion-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f3e4c8 78%, #e0cba4 100%);
-      border: 2px solid #462a18;
+      background: #ffffff;
+      border: 1.5px solid #dec398;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      position: relative;
     }
 
     .medallion-inner img {
@@ -305,36 +179,31 @@
       height: 82%;
       object-fit: contain;
       mix-blend-mode: multiply;
-      filter: contrast(1.14);
-      transform: translateY(1px);
+      filter: contrast(1.12);
     }
 
     .hero-kicker {
-      margin-top: 10px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 2.2px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--gold-bright);
+      color: var(--gold-dark);
     }
 
     .hero-brand-title {
-      margin: 4px 0 2px;
+      margin: 4px 0 3px;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 31px;
       font-weight: 700;
       letter-spacing: 1.2px;
-      line-height: 1.05;
-      background: linear-gradient(180deg, #fffaf0 0%, #f0cf89 55%, #c48a34 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      line-height: 1.06;
+      color: #2c170b;
     }
 
     .hero-subtitle {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: #e4d0b2;
-      letter-spacing: 0.4px;
+      color: #634935;
     }
 
     .hero-ornament {
@@ -343,48 +212,49 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      max-width: 260px;
-      margin: 9px auto 8px;
-      color: var(--gold-bright);
+      max-width: 240px;
+      margin: 10px auto 9px;
+      color: var(--gold);
       font-size: 11px;
     }
     .hero-ornament span {
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(232, 194, 116, 0.7), transparent);
+      background: linear-gradient(90deg, transparent, #c79546, transparent);
     }
 
-    .llano-hero-copy {
+    .hero-copy {
       margin: 0 0 14px;
       font-size: 13.5px;
-      color: #efe1ca;
-      line-height: 1.54;
+      color: #463222;
+      line-height: 1.52;
       max-width: 470px;
     }
 
-    .hero-trust-glass {
+    .hero-trust-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 7px;
       width: 100%;
       margin-bottom: 14px;
     }
-    .hero-glass-box {
-      background: rgba(255, 246, 229, 0.07);
-      border: 1px solid rgba(232, 194, 116, 0.25);
+    .hero-trust-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #dcc7a4;
       border-radius: 12px;
       padding: 9px 6px;
       text-align: center;
+      box-shadow: 0 2px 8px rgba(36, 22, 13, 0.04);
     }
-    .hero-glass-box strong {
+    .hero-trust-box strong {
       display: block;
       font-size: 12px;
-      color: #f8de9f;
+      color: var(--leather);
     }
-    .hero-glass-box span {
+    .hero-trust-box span {
       display: block;
       font-size: 10.5px;
-      color: #d8c3a3;
+      color: var(--muted);
       margin-top: 2px;
     }
 
@@ -411,30 +281,30 @@
       border: 0;
       position: relative;
       overflow: hidden;
-      z-index: 2;
+      z-index: 3;
       transition: transform 0.12s ease, box-shadow 0.2s ease;
     }
     .btn:active { transform: scale(0.985); }
     .btn-primary {
       background: linear-gradient(180deg, var(--morichal-2) 0%, var(--morichal) 100%);
       color: #ffffff;
-      border: 1px solid #3c7045;
-      box-shadow: 0 6px 18px rgba(18, 43, 22, 0.35);
+      border: 1px solid #234d2b;
+      box-shadow: 0 5px 14px rgba(30, 66, 37, 0.22);
     }
     .btn-gold {
-      background: linear-gradient(180deg, #e0ae56 0%, #b17724 100%);
-      color: #1c0f06;
-      border: 1px solid #f7d996;
+      background: linear-gradient(180deg, #e5b762 0%, #bd822c 100%);
+      color: #211207;
+      border: 1px solid #c9923a;
       font-weight: 800;
-      box-shadow: 0 6px 18px rgba(177, 119, 36, 0.32);
+      box-shadow: 0 5px 14px rgba(189, 130, 44, 0.22);
     }
     .btn-leather {
       background: linear-gradient(180deg, var(--leather-2) 0%, var(--leather) 100%);
       color: #fdf6e9;
-      border: 1px solid #331e11;
+      border: 1px solid #382011;
     }
     .btn-outline {
-      background: var(--surface);
+      background: #ffffff;
       color: var(--leather);
       border: 1px solid var(--border);
     }
@@ -452,15 +322,15 @@
       content: "";
       position: absolute;
       inset: 5px;
-      border: 1px dashed rgba(179, 153, 118, 0.55);
+      border: 1px dashed rgba(191, 166, 130, 0.55);
       border-radius: 13px;
       pointer-events: none;
     }
 
     .reveal-section {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-section.is-visible {
       opacity: 1;
@@ -486,7 +356,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: #96641d;
+      color: var(--gold-dark);
     }
     .sec-desc {
       margin: 0 0 12px;
@@ -500,8 +370,8 @@
       margin: 14px 0;
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(169, 116, 43, 0.35),
-        rgba(169, 116, 43, 0.35) 5px,
+        rgba(184, 130, 50, 0.32),
+        rgba(184, 130, 50, 0.32) 5px,
         transparent 5px,
         transparent 10px
       );
@@ -540,8 +410,8 @@
     }
     .onix-split-btn.active {
       border-color: var(--leather);
-      background: linear-gradient(180deg, #fffdf8 0%, var(--gold-soft) 100%);
-      box-shadow: 0 4px 12px rgba(70, 42, 24, 0.14);
+      background: linear-gradient(180deg, #fffdf9 0%, var(--gold-soft) 100%);
+      box-shadow: 0 4px 12px rgba(74, 44, 24, 0.11);
     }
 
     .album-tabs {
@@ -571,7 +441,7 @@
       background: var(--leather);
       color: #fdf6e9;
       border-color: var(--leather);
-      box-shadow: 0 3px 10px rgba(70, 42, 24, 0.25);
+      box-shadow: 0 3px 10px rgba(74, 44, 24, 0.2);
     }
 
     .gallery-stage {
@@ -622,12 +492,12 @@
       user-select: none;
       padding: 5px;
       border-radius: 10px;
-      border: 1.5px dashed rgba(196, 141, 56, 0.85);
+      border: 1.5px dashed rgba(194, 138, 52, 0.88);
       background: transparent;
     }
     .draggable-brand-overlay:active {
       cursor: grabbing;
-      border-color: #1d3a22;
+      border-color: var(--morichal);
     }
     .draggable-brand-overlay img {
       width: 78px;
@@ -652,7 +522,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(29, 58, 34, 0.92);
+      background: rgba(30, 66, 37, 0.94);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 4px 9px;
@@ -697,8 +567,8 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(38, 22, 13, 0.9);
-      color: #f9eed9;
+      background: rgba(74, 44, 24, 0.92);
+      color: #fdf6e9;
       border: 1px solid var(--gold);
       padding: 4px 10px;
       border-radius: 999px;
@@ -710,7 +580,7 @@
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(29, 58, 34, 0.94);
+      background: rgba(30, 66, 37, 0.95);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 6px 12px;
@@ -724,7 +594,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(20, 12, 7, 0.92);
+      background: rgba(28, 17, 10, 0.88);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -878,7 +748,7 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--gold-soft);
-      border: 1px solid #d4b072;
+      border: 1px solid #d9b87c;
       border-radius: 12px;
       padding: 12px 13px;
       margin-bottom: 12px;
@@ -943,7 +813,7 @@
       border-radius: 11px;
       overflow: hidden;
       margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(33, 21, 14, 0.05);
+      box-shadow: 0 4px 12px rgba(36, 22, 13, 0.04);
     }
     .guide-banner-wrap img {
       width: 100%;
@@ -970,7 +840,7 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 11px;
-      background: linear-gradient(180deg, #fffdf8 0%, var(--gold-soft) 100%);
+      background: linear-gradient(180deg, #fffdf9 0%, var(--gold-soft) 100%);
       border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--leather);
@@ -1009,8 +879,8 @@
     }
     .visual-check-card.active {
       border-color: var(--leather);
-      background: linear-gradient(180deg, #fffdf8 0%, var(--gold-soft) 100%);
-      box-shadow: 0 4px 12px rgba(70, 42, 24, 0.12);
+      background: linear-gradient(180deg, #fffdf9 0%, var(--gold-soft) 100%);
+      box-shadow: 0 4px 12px rgba(74, 44, 24, 0.10);
     }
     .check-square {
       width: 20px;
@@ -1091,11 +961,11 @@
     .upload-hint {
       font-size: 11.5px;
       color: var(--muted);
-      margin-top: 7px;
+      margin-top: 8px;
       text-align: center;
     }
 
-    /* 5 Hilos: Negro, Dorado, Rojo, Azul, Gris */
+    /* Paleta de 15 colores de hilo */
     .thread-selector-label {
       font-size: 11.5px;
       font-weight: 800;
@@ -1114,27 +984,29 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 7px 3px;
+      padding: 6px 2px;
       border-radius: 9px;
       border: 1.5px solid var(--border);
       background: #ffffff;
       color: var(--text);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
+      line-height: 1.1;
     }
     .finish-btn .thread-dot {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
     }
     .finish-btn.active {
       background: var(--leather);
       color: #fdf6e9;
       border-color: var(--leather);
-      box-shadow: 0 3px 8px rgba(70, 42, 24, 0.22);
+      box-shadow: 0 3px 8px rgba(74, 44, 24, 0.22);
     }
 
     .live-boot-stage {
@@ -1168,13 +1040,13 @@
       z-index: 6;
     }
     .stage-pill {
-      background: rgba(29, 16, 8, 0.88);
+      background: rgba(74, 44, 24, 0.9);
       color: #fdf6e9;
       font-size: 10.5px;
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(232, 194, 116, 0.5);
+      border: 1px solid rgba(226, 170, 54, 0.65);
     }
 
     .leather-studio {
@@ -1269,10 +1141,10 @@
     .color-btn.full-span { grid-column: 1 / -1; }
     .color-btn.active {
       border-color: var(--leather);
-      background: linear-gradient(180deg, #fffdf8 0%, var(--gold-soft) 100%);
+      background: linear-gradient(180deg, #fffdf9 0%, var(--gold-soft) 100%);
       color: var(--leather);
       font-weight: 800;
-      box-shadow: 0 3px 10px rgba(70, 42, 24, 0.12);
+      box-shadow: 0 3px 10px rgba(74, 44, 24, 0.10);
     }
     .color-btn-info {
       display: flex;
@@ -1443,13 +1315,13 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: #fffdf8;
+      background: #ffffff;
       border: 1.5px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 6px;
-      box-shadow: 0 4px 12px rgba(33, 21, 14, 0.12);
+      box-shadow: 0 4px 12px rgba(36, 22, 13, 0.08);
     }
     .footer-logo-chip img {
       width: 100%;
@@ -1470,150 +1342,34 @@
       <span class="ticker-item">🌾 De Tame, Arauca para toda Colombia · Envíos por Inter Rapidísimo</span>
       <span class="ticker-item">🥾 Cuero 100% genuino cosido a mano · Tradición de la Orinoquía</span>
       <span class="ticker-item">✨ Botas y botines incluyen Grasa Premium para el cuero</span>
-      <span class="ticker-item">🐎 En Ónix Sin Personalizar prueba tu logo en hilo Negro, Dorado, Rojo, Azul o Gris</span>
+      <span class="ticker-item">🧵 En Ónix Sin Personalizar prueba tu logo en 15 colores de hilo</span>
       <span class="ticker-item">📏 Tallas 18 a 44 · Contraentrega estándar o 50% fabricación</span>
       <span class="ticker-item">🌾 De Tame, Arauca para toda Colombia · Envíos por Inter Rapidísimo</span>
       <span class="ticker-item">🥾 Cuero 100% genuino cosido a mano · Tradición de la Orinoquía</span>
       <span class="ticker-item">✨ Botas y botines incluyen Grasa Premium para el cuero</span>
-      <span class="ticker-item">🐎 En Ónix Sin Personalizar prueba tu logo en hilo Negro, Dorado, Rojo, Azul o Gris</span>
+      <span class="ticker-item">🧵 En Ónix Sin Personalizar prueba tu logo en 15 colores de hilo</span>
       <span class="ticker-item">📏 Tallas 18 a 44 · Contraentrega estándar o 50% fabricación</span>
     </div>
   </div>
 
   <div class="container">
-    <!-- PORTADA LLANERA SOBRIA, DEFINIDA Y ADULTA -->
-    <header class="llano-hero">
-      <div class="llano-sky-stage">
-        <div class="hero-top-bar">
-          <span class="origin-badge-glass">
-            <span class="live-dot"></span>
-            Tame, Arauca · Colombia
-          </span>
-          <span class="origin-badge-glass">Talabartería · 100% Cuero</span>
-        </div>
-
-        <div class="horizon-glow"></div>
-
-        <!-- Bandada de corocoras estilizadas en vuelo -->
-        <svg class="corocora-flock" viewBox="0 0 170 46" fill="none" aria-hidden="true">
-          <g fill="#c94a38" opacity="0.88">
-            <path d="M10 24 C19 14, 28 14, 37 24 C28 20, 19 20, 10 24 Z"/>
-            <path d="M54 13 C64 2, 74 2, 84 13 C74 8.5, 64 8.5, 54 13 Z"/>
-            <path d="M102 22 C111 12, 120 12, 129 22 C120 18, 111 18, 102 22 Z"/>
-            <path d="M140 31 C148 22, 156 22, 164 31 C156 27.5, 148 27.5, 140 31 Z"/>
-          </g>
-        </svg>
-
-        <!-- Escena ilustrada definida y sobria de la sabana araucana -->
-        <svg class="llano-scene-svg" viewBox="0 0 600 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="piedemonteGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#4e311b"/>
-              <stop offset="100%" stop-color="#2b190d"/>
-            </linearGradient>
-            <linearGradient id="savannaPlain" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#374224"/>
-              <stop offset="100%" stop-color="#212915"/>
-            </linearGradient>
-            <linearGradient id="riverDusk" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3b2f27"/>
-              <stop offset="45%" stop-color="#222a2b"/>
-              <stop offset="100%" stop-color="#141a1b"/>
-            </linearGradient>
-            <linearGradient id="earthBank" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2a1c11"/>
-              <stop offset="65%" stop-color="#1c120a"/>
-              <stop offset="100%" stop-color="#140c06"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Piedemonte / horizonte lejano -->
-          <path d="M0 105 Q130 82 260 98 T490 88 L600 96 L600 145 L0 145 Z" fill="url(#piedemonteGrad)" opacity="0.88"/>
-
-          <!-- Sabana de monte adulto -->
-          <path d="M0 118 Q190 108 380 117 T600 112 L600 155 L0 155 Z" fill="url(#savannaPlain)"/>
-
-          <!-- Cauce sereno con reflejo cálido -->
-          <path d="M0 134 Q210 126 420 135 T600 132 L600 196 Q360 205 180 194 T0 198 Z" fill="url(#riverDusk)"/>
-          <g class="water-shimmer" stroke="#d9a557" stroke-linecap="round">
-            <path d="M90 148 Q145 145 200 148" stroke-width="1.4" opacity="0.5"/>
-            <path d="M265 143 Q335 140 405 143" stroke-width="1.6" opacity="0.6"/>
-            <path d="M440 150 Q500 147 555 150" stroke-width="1.3" opacity="0.45"/>
-            <path d="M180 172 Q255 169 330 172" stroke-width="1.5" opacity="0.4"/>
-          </g>
-
-          <!-- Orilla firme en primer plano -->
-          <path d="M0 186 Q175 176 355 188 T600 184 L600 280 L0 280 Z" fill="url(#earthBank)"/>
-          <path d="M0 186 Q175 176 355 188 T600 184" stroke="#7c5429" stroke-width="1.4" fill="none" opacity="0.7"/>
-
-          <!-- Palmas de Moriche definidas (izquierda) -->
-          <g class="palm-breeze-left">
-            <path d="M38 198 Q34 134 42 76" stroke="#24150c" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-            <path d="M42 76 C18 65, 4 74, -4 87 C11 79, 26 77, 42 76 Z" fill="#25361b" stroke="#15210f" stroke-width="0.9"/>
-            <path d="M42 76 C21 51, 4 51, -7 62 C10 58, 25 64, 42 76 Z" fill="#2f4422" stroke="#15210f" stroke-width="0.9"/>
-            <path d="M42 76 C42 45, 31 33, 20 33 C29 44, 37 59, 42 76 Z" fill="#3a522a" stroke="#15210f" stroke-width="0.9"/>
-            <path d="M42 76 C60 48, 77 48, 90 59 C74 56, 58 63, 42 76 Z" fill="#25361b" stroke="#15210f" stroke-width="0.9"/>
-            <path d="M42 76 C65 65, 80 74, 91 87 C76 79, 60 77, 42 76 Z" fill="#2f4422" stroke="#15210f" stroke-width="0.9"/>
-          </g>
-
-          <!-- Palmas de Moriche definidas (derecha) -->
-          <g class="palm-breeze-right">
-            <path d="M562 196 Q566 136 558 80" stroke="#24150c" stroke-width="6" stroke-linecap="round" fill="none"/>
-            <path d="M558 80 C536 69, 522 77, 514 89 C527 82, 542 80, 558 80 Z" fill="#25361b" stroke="#15210f" stroke-width="0.9"/>
-            <path d="M558 80 C539 55, 523 55, 512 66 C527 62, 542 68, 558 80 Z" fill="#2f4422" stroke="#15210f" stroke-width="0.9"/>
-            <path d="M558 80 C558 50, 569 39, 578 39 C570 49, 563 63, 558 80 Z" fill="#3a522a" stroke="#15210f" stroke-width="0.9"/>
-            <path d="M558 80 C576 54, 592 54, 604 65 C589 62, 574 68, 558 80 Z" fill="#25361b" stroke="#15210f" stroke-width="0.9"/>
-            <path d="M558 80 C579 69, 593 77, 602 89 C588 82, 574 80, 558 80 Z" fill="#2f4422" stroke="#15210f" stroke-width="0.9"/>
-          </g>
-
-          <!-- Ave Arauco adulta estilizada y definida (sin rasgos infantiles) -->
-          <g>
-            <path d="M92 184 L90 206 M100 184 L102 206" stroke="#5a493c" stroke-width="2.1" stroke-linecap="round"/>
-            <path d="M86 206 L94 206 M98 206 L106 206" stroke="#5a493c" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M68 176 L54 185 L72 183 Z" fill="#181b1c"/>
-            <ellipse cx="92" cy="175" rx="22" ry="12" transform="rotate(-10 92 175)" fill="#2a3235" stroke="#c89b54" stroke-width="0.9"/>
-            <path d="M78 171 Q94 163 108 173 Q95 179 78 171 Z" fill="#1f2c24" stroke="#8f7248" stroke-width="0.7"/>
-            <g class="arauco-head-anim">
-              <path d="M105 168 Q109 154 107 143" stroke="#364044" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-              <ellipse cx="109" cy="141" rx="5.2" ry="4" fill="#364044" stroke="#c89b54" stroke-width="0.7"/>
-              <path d="M113 140 L122 142 L113 143.5 Z" fill="#161819"/>
-              <path d="M110 137 Q115 124 123 121" stroke="#e8c274" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-            </g>
-          </g>
-
-          <!-- Chigüiro adulto definido en grabado editorial -->
-          <g>
-            <path d="M448 196 c0-12 10-18 24-18 h15 c7 0 12 3.5 14 8.5 l3.5 5 c1.5 3.2 0 6.5-3.2 6.5 h-5 v9 h-4.5 v-9 h-19 v9 h-4.5 v-9 c-6.5 0-18.3-1.8-18.3-5.5 z" fill="#4a311e" stroke="#b58547" stroke-width="1"/>
-            <path d="M455 186 Q475 180 493 185" stroke="#7d5634" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-            <ellipse cx="493" cy="177" rx="2.4" ry="3.5" fill="#3b2515" stroke="#b58547" stroke-width="0.7"/>
-            <line x1="497" y1="183" x2="500" y2="183" stroke="#e8c274" stroke-width="1.2" stroke-linecap="round"/>
-          </g>
-
-          <!-- Armadillo llanero adulto (Cachicamo) con placas definidas -->
-          <g class="armadillo-walk-anim">
-            <g class="armadillo-bob">
-              <path d="M10 222 L-10 228 L11 225 Z" fill="#6b5442" stroke="#c89b54" stroke-width="0.8"/>
-              <rect x="17" y="223" width="4.2" height="7.5" rx="1.5" fill="#4d3b2e" stroke="#a67c42" stroke-width="0.7"/>
-              <rect x="39" y="223" width="4.2" height="7.5" rx="1.5" fill="#4d3b2e" stroke="#a67c42" stroke-width="0.7"/>
-              <path d="M9 224 C9 205, 48 205, 51 224 Z" fill="#5c4636" stroke="#d4a459" stroke-width="1.1"/>
-              <path d="M23 208 v16 M28.5 207 v17 M34 208 v16" stroke="#d4a459" stroke-width="1.3"/>
-              <path d="M23 208 v16 M28.5 207 v17 M34 208 v16" stroke="#2b1d14" stroke-width="0.8" stroke-dasharray="2.2 2"/>
-              <path d="M50 218 L66 222.5 L50 225 Z" fill="#6b5442" stroke="#d4a459" stroke-width="0.9"/>
-              <path d="M50 216 L47 207 L53 215 Z" fill="#5c4636" stroke="#d4a459" stroke-width="0.8"/>
-              <path d="M53 216 L52 207 L56 215 Z" fill="#6b5442" stroke="#d4a459" stroke-width="0.8"/>
-              <line x1="54" y1="220" x2="57" y2="220" stroke="#f2cf84" stroke-width="1.1" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>
+    <!-- PORTADA CLARA, SERIA Y LUMINOSA (SIN FONDO OSCURO NI DIBUJOS DE ANIMALES) -->
+    <header class="brand-hero">
+      <div class="hero-top-bar">
+        <span class="origin-pill">
+          <span class="origin-dot"></span>
+          Tame, Arauca · Colombia
+        </span>
+        <span class="origin-pill">Cuero 100% Genuino</span>
       </div>
 
-      <div class="medallion-wrap">
+      <div class="hero-emblem-wrap">
         <div class="armadillo-medallion" aria-label="Logotipo oficial Terra Sabana">
           <div class="medallion-inner">
             <img
               src="IMG_2889.jpeg"
               data-alt-src="IMG_2889.jpg"
-              alt="Armadillo oficial Terra Sabana"
+              alt="Logotipo oficial Terra Sabana"
               onerror="if(this.dataset.altSrc && this.src.indexOf(this.dataset.altSrc)===-1){this.src=this.dataset.altSrc;this.dataset.altSrc='';}"
             />
           </div>
@@ -1621,26 +1377,26 @@
 
         <div class="hero-kicker">Fábrica de Calzado & Talabartería</div>
         <h1 class="hero-brand-title">TERRA SABANA</h1>
-        <div class="hero-subtitle">Calzado artesanal en cuero legítimo · Llanos Orientales</div>
+        <div class="hero-subtitle">Calzado artesanal cosido a mano en los Llanos Orientales</div>
 
         <div class="hero-ornament" aria-hidden="true">
           <span></span>◆<span></span>
         </div>
 
-        <p class="llano-hero-copy">
-          Botas, botines y cotizas forjados en cuero 100% genuino para el trabajo, el coleo y el uso diario. Selecciona tu referencia, prueba tu logo sin fondo en el color de hilo que prefieras y envía tu pedido directo a nuestro WhatsApp.
+        <p class="hero-copy">
+          Botas, botines y cotizas fabricados en cuero legítimo para el trabajo, el coleo y el uso diario. Selecciona tu modelo, prueba tu logo sin fondo en 15 colores de hilo y envía tu pedido directo a nuestro WhatsApp.
         </p>
 
-        <div class="hero-trust-glass">
-          <div class="hero-glass-box">
+        <div class="hero-trust-grid">
+          <div class="hero-trust-box">
             <strong>Tallas 18–44</strong>
             <span>Horma a medida</span>
           </div>
-          <div class="hero-glass-box">
+          <div class="hero-trust-box">
             <strong>8 a 10 días</strong>
             <span>Hábiles de taller</span>
           </div>
-          <div class="hero-glass-box">
+          <div class="hero-trust-box">
             <strong>Todo el país</strong>
             <span>Inter Rapidísimo</span>
           </div>
@@ -1648,7 +1404,7 @@
 
         <div class="hero-actions">
           <a class="btn btn-gold" href="#cotizador">Cotizar mi calzado</a>
-          <a class="btn btn-primary" href="#vitrina">Ver referencias</a>
+          <a class="btn btn-leather" href="#vitrina">Ver referencias</a>
         </div>
       </div>
     </header>
@@ -1781,7 +1537,7 @@
       <label class="field-label" for="tierSelect">Versión / tarifa aplicada</label>
       <select id="tierSelect"></select>
 
-      <!-- EXCLUSIVO DE Ónix Sin Personalizar: Sube logo (elimina fondo automático) + 5 Hilos + Arrastrar -->
+      <!-- EXCLUSIVO DE Ónix Sin Personalizar: Sube logo (elimina fondo automático) + 15 Hilos + Arrastrar -->
       <div id="customStudioWrapper">
         <label class="field-label" for="customNameInput">Prueba tu Sello, Logo o Nombre (Solo Ónix Sin Personalizar)</label>
         <div class="logo-upload-box" id="logoUploadBox">
@@ -1801,24 +1557,66 @@
 
           <span class="thread-selector-label">Elige el color del hilo (elimina el fondo y aplica el color):</span>
           <div class="finish-pills" id="finishPills">
-            <button type="button" class="finish-btn" data-finish="negro">
-              <span class="thread-dot" style="background:#181818;"></span>
-              Negro
-            </button>
             <button type="button" class="finish-btn active" data-finish="dorado">
               <span class="thread-dot" style="background:#d4a238;"></span>
               Dorado
             </button>
+            <button type="button" class="finish-btn" data-finish="blanco">
+              <span class="thread-dot" style="background:#ffffff;"></span>
+              Blanco
+            </button>
+            <button type="button" class="finish-btn" data-finish="negro">
+              <span class="thread-dot" style="background:#181818;"></span>
+              Negro
+            </button>
+            <button type="button" class="finish-btn" data-finish="rosa">
+              <span class="thread-dot" style="background:#f48fb1;"></span>
+              Rosa
+            </button>
+            <button type="button" class="finish-btn" data-finish="fucsia">
+              <span class="thread-dot" style="background:#e91e63;"></span>
+              Fucsia
+            </button>
+
             <button type="button" class="finish-btn" data-finish="rojo">
               <span class="thread-dot" style="background:#c62828;"></span>
               Rojo
             </button>
+            <button type="button" class="finish-btn" data-finish="vinotinto">
+              <span class="thread-dot" style="background:#731626;"></span>
+              Vinotinto
+            </button>
             <button type="button" class="finish-btn" data-finish="azul">
               <span class="thread-dot" style="background:#1565c0;"></span>
-              Azul
+              Azul Rey
+            </button>
+            <button type="button" class="finish-btn" data-finish="celeste">
+              <span class="thread-dot" style="background:#38bdf8;"></span>
+              Celeste
+            </button>
+            <button type="button" class="finish-btn" data-finish="verde">
+              <span class="thread-dot" style="background:#1b7a3d;"></span>
+              Verde
+            </button>
+
+            <button type="button" class="finish-btn" data-finish="amarillo">
+              <span class="thread-dot" style="background:#facc15;"></span>
+              Amarillo
+            </button>
+            <button type="button" class="finish-btn" data-finish="naranja">
+              <span class="thread-dot" style="background:#ea580c;"></span>
+              Naranja
+            </button>
+            <button type="button" class="finish-btn" data-finish="morado">
+              <span class="thread-dot" style="background:#7e22ce;"></span>
+              Morado
+            </button>
+            <button type="button" class="finish-btn" data-finish="beige">
+              <span class="thread-dot" style="background:#e7d3b0;"></span>
+              Beige
             </button>
             <button type="button" class="finish-btn" data-finish="gris">
-              <span class="thread-dot" style="background:#8d949e;"></span>
+              <span class="thread-dot" style="background:#9ca3af;"></span>
               Gris
             </button>
           </div>
@@ -1872,7 +1670,7 @@
         <!-- Aviso mostrado únicamente cuando NO está en Ónix Sin Personalizar -->
         <div class="locked-custom-notice" id="lockedCustomNotice">
           <strong>Ajuste de sello, logo y nombre exclusivo de Ónix Sin Personalizar</strong>
-          <span id="lockedNoticeText">En este apartado se muestran referencias ya terminadas del taller. Si deseas subir tu logo, quitarle el fondo y probarlo en hilo Negro, Dorado, Rojo, Azul o Gris, pasa a Ónix Sin Personalizar.</span>
+          <span id="lockedNoticeText">En este apartado se muestran referencias ya terminadas del taller. Si deseas subir tu logo, quitarle el fondo y probarlo en 15 colores de hilo, pasa a Ónix Sin Personalizar.</span>
           <button type="button" class="btn btn-leather" id="switchToCleanOnixBtn" style="margin-top:9px; padding:9px 12px; font-size:12px;">
             Ir a Ónix Sin Personalizar para probar mi logo
           </button>
@@ -2193,7 +1991,7 @@
       {
         name: "Ónix Sin Personalizar",
         modelMatch: "Ónix Sin Personalizar",
-        desc: "Apartado Ónix Sin Personalizar: bota limpia sin bordados previos. Úsala estándar o prueba tu logo sin fondo en hilo Negro, Dorado, Rojo, Azul o Gris.",
+        desc: "Apartado Ónix Sin Personalizar: bota limpia sin bordados previos. Úsala estándar o prueba tu logo sin fondo en 15 colores de hilo.",
         items: [
           {
             title: "Ónix Limpia Sin Personalizar",
@@ -2526,7 +2324,7 @@
     ];
 
     const catalogModels = [
-      { name: "Ónix Sin Personalizar", p1: 271000, p2: 291000, kind: "bota", album: "Ónix Sin Personalizar", note: "Bota limpia o para probar tu logo en 5 hilos" },
+      { name: "Ónix Sin Personalizar", p1: 271000, p2: 291000, kind: "bota", album: "Ónix Sin Personalizar", note: "Bota limpia o para probar tu logo en 15 hilos" },
       { name: "Ónix Personalizadas", p1: 291000, p2: 291000, kind: "bota", album: "Ónix Personalizadas", note: "Referencias con bordados del taller" },
       { name: "TS Horus", p1: 381000, p2: 381000, kind: "bota", album: "", note: "Cuero genuino de alta presencia" },
       { name: "TS Trevor Puro Coleo", p1: 381000, p2: 381000, kind: "bota", album: "TS Trevor Puro Coleo", note: "Costuras reforzadas y porte llanero de coleo" },
@@ -2543,13 +2341,23 @@
       { name: "Cotizas", p1: 121000, p2: 121000, kind: "cotiza", album: "", note: "Tradición llanera ligera en cuero" }
     ];
 
-    /* 5 Hilos: Negro, Dorado, Rojo, Azul, Gris */
+    /* 15 Colores de Hilo (incluyendo Dorado, Blanco, Negro, Rosa, Fucsia y más) */
     const threadConfigs = {
-      negro:  { label: "Hilo Negro",  rgb: { r: 22,  g: 22,  b: 24 },  hex: "#181818", textShadow: "0 1px 2px rgba(255,255,255,0.65)" },
-      dorado: { label: "Hilo Dorado", rgb: { r: 222, g: 168, b: 54 },  hex: "#e2aa36", textShadow: "0 1px 2px rgba(20,10,4,0.95)" },
-      rojo:   { label: "Hilo Rojo",   rgb: { r: 204, g: 34,  b: 34 },  hex: "#cc2222", textShadow: "0 1px 2px rgba(20,10,4,0.9)" },
-      azul:   { label: "Hilo Azul",   rgb: { r: 26,  g: 102, b: 204 }, hex: "#1a66cc", textShadow: "0 1px 2px rgba(20,10,4,0.9)" },
-      gris:   { label: "Hilo Gris",   rgb: { r: 162, g: 170, b: 180 }, hex: "#a2aab4", textShadow: "0 1px 2px rgba(20,10,4,0.95)" }
+      dorado:    { label: "Hilo Dorado",          rgb: { r: 224, g: 170, b: 54 },  hex: "#e2aa36", lightThread: false },
+      blanco:    { label: "Hilo Blanco",          rgb: { r: 250, g: 250, b: 250 }, hex: "#ffffff", lightThread: true  },
+      negro:     { label: "Hilo Negro",           rgb: { r: 20,  g: 20,  b: 22 },  hex: "#181818", lightThread: false },
+      rosa:      { label: "Hilo Rosa",            rgb: { r: 244, g: 143, b: 177 }, hex: "#f48fb1", lightThread: true  },
+      fucsia:    { label: "Hilo Fucsia",          rgb: { r: 233, g: 30,  b: 99 },  hex: "#e91e63", lightThread: false },
+      rojo:      { label: "Hilo Rojo",            rgb: { r: 208, g: 34,  b: 34 },  hex: "#d02222", lightThread: false },
+      vinotinto: { label: "Hilo Vinotinto",       rgb: { r: 120, g: 22,  b: 40 },  hex: "#781628", lightThread: false },
+      azul:      { label: "Hilo Azul Rey",        rgb: { r: 24,  g: 102, b: 208 }, hex: "#1866d0", lightThread: false },
+      celeste:   { label: "Hilo Azul Celeste",    rgb: { r: 56,  g: 189, b: 248 }, hex: "#38bdf8", lightThread: true  },
+      verde:     { label: "Hilo Verde Esmeralda", rgb: { r: 27,  g: 128, b: 64 },  hex: "#1b8040", lightThread: false },
+      amarillo:  { label: "Hilo Amarillo",        rgb: { r: 250, g: 204, b: 21 },  hex: "#facc15", lightThread: true  },
+      naranja:   { label: "Hilo Naranja",         rgb: { r: 236, g: 92,  b: 16 },  hex: "#ec5c10", lightThread: false },
+      morado:    { label: "Hilo Morado",          rgb: { r: 132, g: 38,  b: 212 }, hex: "#8426d4", lightThread: false },
+      beige:     { label: "Hilo Beige / Crema",   rgb: { r: 234, g: 214, b: 180 }, hex: "#ead6b4", lightThread: true  },
+      gris:      { label: "Hilo Gris Plata",      rgb: { r: 164, g: 172, b: 182 }, hex: "#a4acb6", lightThread: true  }
     };
 
     let currentAlbumIdx = 0;
@@ -2665,7 +2473,7 @@
       return Boolean(processedLogoDataUrl || customEmbroideryName.trim().length > 0);
     }
 
-    /* Elimina automáticamente el fondo (blanco, claro o sólido de esquina) y tiñe el logo al hilo elegido */
+    /* Elimina automáticamente el fondo y tiñe el logo al color de hilo elegido */
     function processLogoRemoveBgAndColor(dataUrl, threadKey, callback) {
       if (!dataUrl) {
         callback("");
@@ -2685,7 +2493,6 @@
         const w = c.width;
         const h = c.height;
 
-        // Muestrear las 4 esquinas para detectar el color del fondo
         const sampleCoords = [
           [1, 1],
           [Math.max(0, w - 2), 1],
@@ -2736,7 +2543,6 @@
               alphaFactor = (distCorner - 48) / 24;
             }
           } else {
-            // Eliminar fondo blanco/claro o color de fondo detectado en esquinas
             if (distCorner < 56 || (lum > 224 && sat < 34)) {
               alphaFactor = 0;
             } else if (distCorner < 80) {
@@ -2752,9 +2558,8 @@
             continue;
           }
 
-          // Conservar matices internos del diseño en el color del hilo seleccionado
           const detailNorm = isDarkBg ? (lum / 255) : (1 - lum / 255);
-          const shade = 0.78 + 0.32 * Math.max(0, Math.min(1, detailNorm));
+          const shade = 0.88 + 0.14 * Math.max(0, Math.min(1, detailNorm));
 
           d[i] = Math.min(255, Math.round(tCfg.rgb.r * shade));
           d[i + 1] = Math.min(255, Math.round(tCfg.rgb.g * shade));
@@ -2796,7 +2601,7 @@
         logoUploadBox.style.display = "none";
         lockedCustomNotice.style.display = "block";
         lockedNoticeText.textContent = modelName === "Ónix Personalizadas"
-          ? "Estás en el apartado Ónix Personalizadas (muestras ya bordadas del taller). Para subir tu logo, quitarle el fondo y probarlo en hilo Negro, Dorado, Rojo, Azul o Gris, pasa a Ónix Sin Personalizar."
+          ? "Estás en el apartado Ónix Personalizadas (muestras ya bordadas del taller). Para subir tu logo, quitarle el fondo y probarlo en 15 colores de hilo, pasa a Ónix Sin Personalizar."
           : `Estás cotizando ${modelName}. El probador de logo sin fondo y colores de hilo es exclusivo del apartado Ónix Sin Personalizar.`;
       }
 
@@ -2810,6 +2615,9 @@
       const hasText = cleanName.length > 0;
       const active = allowed && (hasImg || hasText);
       const tCfg = threadConfigs[currentThread] || threadConfigs.dorado;
+      const textShadowVal = tCfg.lightThread
+        ? "0 1px 3px rgba(24, 12, 4, 0.95), 0 0 1px #000000"
+        : "0 1px 2px rgba(255, 255, 255, 0.55)";
 
       leatherStudio.style.display = active ? "block" : "none";
       logoFileName.textContent = `✓ Fondo eliminado · ${tCfg.label}`;
@@ -2840,7 +2648,7 @@
           txt.style.display = "block";
           txt.textContent = cleanName;
           txt.style.color = tCfg.hex;
-          txt.style.textShadow = tCfg.textShadow;
+          txt.style.textShadow = textShadowVal;
           txt.style.fontSize = `${Math.max(11, Math.round(brandScalePx * 0.22))}px`;
         } else {
           txt.style.display = "none";
@@ -3251,7 +3059,7 @@
       updateQuote();
     };
 
-    /* Al elegir Negro, Dorado, Rojo, Azul o Gris: elimina el fondo y colorea el logo al instante */
+    /* Al elegir cualquiera de los 15 hilos: elimina el fondo y colorea el logo al instante */
     document.querySelectorAll("#finishPills .finish-btn").forEach((btn) => {
       btn.onclick = () => {
         currentThread = btn.dataset.finish;
@@ -3307,7 +3115,7 @@
               const ratio = Math.min(targetSize / logoImageObj.naturalWidth, targetSize / logoImageObj.naturalHeight);
               const w = logoImageObj.naturalWidth * ratio;
               const h = logoImageObj.naturalHeight * ratio;
-              ctx.shadowColor = "rgba(0,0,0,0.45)";
+              ctx.shadowColor = "rgba(0,0,0,0.5)";
               ctx.shadowBlur = 3;
               ctx.drawImage(logoImageObj, -w / 2, -h / 2, w, h);
               ctx.shadowBlur = 0;
@@ -3320,13 +3128,13 @@
               ctx.textAlign = "center";
               ctx.textBaseline = "middle";
               ctx.fillStyle = tCfg.hex;
-              ctx.shadowColor = currentThread === "negro" ? "rgba(255,255,255,0.65)" : "rgba(0,0,0,0.8)";
+              ctx.shadowColor = tCfg.lightThread ? "rgba(0,0,0,0.85)" : "rgba(255,255,255,0.6)";
               ctx.shadowBlur = 3;
               ctx.fillText(cleanText, 0, offsetY);
             }
             ctx.restore();
 
-            ctx.fillStyle = "#462a18";
+            ctx.fillStyle = "#4a2c18";
             ctx.font = "bold 18px Georgia, serif";
             ctx.fillText(`Terra Sabana · ${selectedLeather.name} · ${tCfg.label}`, 24, canvas.height - 22);
 
@@ -3383,7 +3191,6 @@
         } catch (_) {}
       }
 
-      // Respaldo automático: descarga la imagen compuesta y abre directo el chat de WhatsApp
       const dlLink = document.createElement("a");
       dlLink.href = URL.createObjectURL(mockupFile);
       dlLink.download = mockupFile.name;
