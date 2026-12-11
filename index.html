@@ -7,26 +7,25 @@
   <meta name="description" content="Catálogo interactivo y cotizador oficial de Terra Sabana. Botas, botines y cotizas llaneras en cuero genuino cosidas a mano en Tame, Arauca." />
   <style>
     :root {
-      --bg: #efe5d3;
-      --bg-top: #d9c7aa;
+      --bg: #ede3d2;
+      --bg-top: #d6c3a5;
       --card: #fcf8f0;
-      --surface: #f5ede0;
-      --surface-dark: #ebe0ce;
-      --text: #231710;
-      --muted: #614d3d;
-      --leather: #4b2e1b;
-      --leather-2: #6b4226;
-      --leather-deep: #24130a;
-      --morichal: #1f3d24;
-      --morichal-2: #2f5936;
-      --gold: #c8913b;
-      --gold-bright: #f2cb7d;
-      --gold-soft: #f6ebd6;
-      --border: #d5c3a8;
-      --stitch: #b89f7d;
+      --surface: #f4ece0;
+      --text: #21150e;
+      --muted: #5d4a3a;
+      --leather: #462a18;
+      --leather-2: #653d23;
+      --leather-deep: #1d1008;
+      --morichal: #1d3a22;
+      --morichal-2: #2b5432;
+      --gold: #c48d38;
+      --gold-bright: #e8c274;
+      --gold-soft: #f5ead4;
+      --border: #d2bf9f;
+      --stitch: #b39976;
       --swatch: #6d5644;
       --radius: 18px;
-      --shadow: 0 14px 34px rgba(35, 23, 16, 0.11);
+      --shadow: 0 14px 34px rgba(33, 21, 14, 0.12);
     }
 
     * {
@@ -39,7 +38,7 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at top right, rgba(200, 145, 59, 0.14), transparent 48%),
+        radial-gradient(circle at top right, rgba(196, 141, 56, 0.12), transparent 48%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 420px);
       color: var(--text);
       padding-bottom: 58px;
@@ -50,8 +49,8 @@
     .ticker-bar {
       width: 100%;
       overflow: hidden;
-      background: linear-gradient(90deg, #1d1008 0%, #3d2414 50%, #1d1008 100%);
-      color: #faefd9;
+      background: linear-gradient(90deg, #190e07 0%, #362012 50%, #190e07 100%);
+      color: #f8ecd6;
       padding: 9px 0;
       font-size: 12px;
       font-weight: 700;
@@ -60,7 +59,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
     .ticker-track {
       display: flex;
@@ -87,25 +86,18 @@
     }
 
     /* ============================================================
-       PORTADA LLANERA DE MEDIODÍA: RÍO CRISTALINO Y FAUNA DETALLADA
+       PORTADA LLANERA SOBRIA Y DEFINIDA (TALABARTERÍA ADULTA)
        ============================================================ */
     .llano-hero {
       position: relative;
       border-radius: 22px;
       overflow: hidden;
       margin-bottom: 16px;
-      border: 1.5px solid #9d6f2c;
+      border: 1.5px solid #966a2a;
       box-shadow:
-        0 20px 46px rgba(28, 16, 8, 0.30),
-        inset 0 1px 0 rgba(255, 245, 214, 0.65);
-      background: linear-gradient(
-        180deg,
-        #1e88e5 0%,
-        #4fc3f7 32%,
-        #b3e5fc 54%,
-        #2b180c 72%,
-        #1c0f07 100%
-      );
+        0 20px 46px rgba(24, 14, 7, 0.34),
+        inset 0 1px 0 rgba(255, 242, 208, 0.45);
+      background: #1b0f08;
       color: #fdf6e9;
     }
 
@@ -113,7 +105,7 @@
       content: "";
       position: absolute;
       inset: 7px;
-      border: 1px dashed rgba(242, 203, 125, 0.48);
+      border: 1px dashed rgba(232, 194, 116, 0.42);
       border-radius: 16px;
       pointer-events: none;
       z-index: 8;
@@ -121,66 +113,57 @@
 
     .llano-sky-stage {
       position: relative;
-      height: 335px;
+      height: 295px;
       width: 100%;
       overflow: hidden;
-      background: linear-gradient(180deg, #1b7fd6 0%, #58bff8 52%, #bfeaff 100%);
+      background: linear-gradient(
+        180deg,
+        #1c110a 0%,
+        #362113 38%,
+        #663f21 72%,
+        #9e6830 100%
+      );
     }
 
-    .midday-sun {
+    /* Resplandor solar sobrio de atardecer llanero */
+    .horizon-glow {
       position: absolute;
-      top: 18px;
-      right: 34px;
-      width: 74px;
-      height: 74px;
+      top: 44px;
+      right: 46px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        #ffffff 0%,
-        #fff59d 38%,
-        rgba(255, 224, 130, 0.55) 70%,
-        rgba(255, 224, 130, 0) 100%
+        rgba(246, 208, 134, 0.85) 0%,
+        rgba(212, 146, 62, 0.35) 52%,
+        rgba(212, 146, 62, 0) 100%
       );
-      box-shadow: 0 0 42px rgba(255, 245, 157, 0.85);
-      animation: sunPulse 5.5s ease-in-out infinite;
+      animation: emberPulse 6s ease-in-out infinite;
       z-index: 1;
     }
-    @keyframes sunPulse {
-      0%, 100% { transform: scale(1); opacity: 0.94; }
-      50% { transform: scale(1.08); opacity: 1; }
+    @keyframes emberPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.06); opacity: 1; }
     }
 
-    .midday-clouds {
-      position: absolute;
-      top: 22px;
-      left: -10%;
-      width: 125%;
-      height: 78px;
-      z-index: 2;
-      pointer-events: none;
-      animation: cloudFloat 26s ease-in-out infinite alternate;
-    }
-    @keyframes cloudFloat {
-      0% { transform: translateX(-3%); }
-      100% { transform: translateX(3%); }
-    }
-
+    /* Corocoras estilizadas en vuelo */
     .corocora-flock {
       position: absolute;
       top: 48px;
-      left: -32%;
-      width: 155px;
-      height: 46px;
+      left: -30%;
+      width: 165px;
+      height: 44px;
       animation: birdCruise 24s linear infinite;
       z-index: 3;
       pointer-events: none;
     }
     @keyframes birdCruise {
       0% { transform: translateX(0) translateY(0); opacity: 0; }
-      7% { opacity: 1; }
-      50% { transform: translateX(380px) translateY(-10px); }
-      93% { opacity: 1; }
-      100% { transform: translateX(790px) translateY(3px); opacity: 0; }
+      8% { opacity: 0.92; }
+      50% { transform: translateX(380px) translateY(-8px); }
+      92% { opacity: 0.92; }
+      100% { transform: translateX(780px) translateY(3px); opacity: 0; }
     }
 
     .llano-scene-svg {
@@ -188,105 +171,55 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 315px;
+      height: 280px;
       z-index: 4;
       display: block;
     }
 
     .palm-breeze-left {
-      transform-origin: 42px 175px;
-      animation: palmSway 6s ease-in-out infinite;
+      transform-origin: 44px 168px;
+      animation: palmSway 6.5s ease-in-out infinite;
     }
     .palm-breeze-right {
-      transform-origin: 558px 172px;
-      animation: palmSway 6.8s ease-in-out infinite reverse;
+      transform-origin: 556px 166px;
+      animation: palmSway 7.2s ease-in-out infinite reverse;
     }
     @keyframes palmSway {
-      0%, 100% { transform: rotate(-1.8deg); }
-      50% { transform: rotate(2.2deg); }
+      0%, 100% { transform: rotate(-1.4deg); }
+      50% { transform: rotate(1.8deg); }
     }
 
-    .river-sparkle {
-      animation: rippleFlow 3.2s ease-in-out infinite alternate;
+    .water-shimmer {
+      animation: rippleCalm 4s ease-in-out infinite alternate;
     }
-    @keyframes rippleFlow {
-      0% { opacity: 0.45; transform: translateX(-4px); }
-      100% { opacity: 0.95; transform: translateX(5px); }
-    }
-
-    .fish-school-1 {
-      animation: fishSwimRight 13s linear infinite;
-    }
-    .fish-school-2 {
-      animation: fishSwimLeft 16s linear infinite;
-    }
-    @keyframes fishSwimRight {
-      0% { transform: translateX(-60px); }
-      100% { transform: translateX(220px); }
-    }
-    @keyframes fishSwimLeft {
-      0% { transform: translateX(90px); }
-      100% { transform: translateX(-180px); }
-    }
-
-    .caiman-anim {
-      animation: caimanFloat 6.5s ease-in-out infinite alternate;
-    }
-    @keyframes caimanFloat {
-      0% { transform: translateX(-4px) translateY(0); }
-      100% { transform: translateX(5px) translateY(-1.5px); }
-    }
-
-    .anaconda-head-anim {
-      transform-origin: 506px 232px;
-      animation: snakeBreathe 4.2s ease-in-out infinite;
-    }
-    @keyframes snakeBreathe {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(-2.5deg) translateY(-1.5px); }
+    @keyframes rippleCalm {
+      0% { opacity: 0.35; transform: translateX(-3px); }
+      100% { opacity: 0.78; transform: translateX(4px); }
     }
 
     .arauco-head-anim {
-      transform-origin: 108px 190px;
-      animation: araucoLook 4.8s ease-in-out infinite;
+      transform-origin: 104px 175px;
+      animation: birdPoise 5.5s ease-in-out infinite;
     }
-    @keyframes araucoLook {
+    @keyframes birdPoise {
       0%, 100% { transform: rotate(0deg); }
-      40% { transform: rotate(6deg); }
-      75% { transform: rotate(-5deg); }
-    }
-
-    .heron-head-anim {
-      transform-origin: 418px 164px;
-      animation: heronStrike 5.4s ease-in-out infinite;
-    }
-    @keyframes heronStrike {
-      0%, 100% { transform: rotate(0deg); }
-      48% { transform: rotate(-7deg); }
-      78% { transform: rotate(4deg); }
-    }
-
-    .capy-anim {
-      animation: capyBreathe 4.5s ease-in-out infinite;
-    }
-    @keyframes capyBreathe {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-1.5px); }
+      45% { transform: rotate(4deg); }
+      80% { transform: rotate(-3deg); }
     }
 
     .armadillo-walk-anim {
-      animation: armadilloStroll 26s linear infinite;
+      animation: armadilloStride 28s linear infinite;
     }
     .armadillo-bob {
-      animation: armadilloStep 0.55s ease-in-out infinite alternate;
+      animation: armadilloStep 0.6s ease-in-out infinite alternate;
     }
-    @keyframes armadilloStroll {
-      0% { transform: translateX(-85px); }
-      100% { transform: translateX(650px); }
+    @keyframes armadilloStride {
+      0% { transform: translateX(-95px); }
+      100% { transform: translateX(660px); }
     }
     @keyframes armadilloStep {
       0% { transform: translateY(0); }
-      100% { transform: translateY(-1.6px); }
+      100% { transform: translateY(-1.2px); }
     }
 
     .hero-top-bar {
@@ -308,23 +241,18 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.4px;
-      color: #fffaf0;
-      background: rgba(32, 18, 9, 0.62);
+      color: #faefd9;
+      background: rgba(24, 14, 7, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(242, 203, 125, 0.55);
+      border: 1px solid rgba(232, 194, 116, 0.45);
     }
     .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #f2cb7d;
-      box-shadow: 0 0 8px #f2cb7d;
-      animation: dotPulse 2s ease-in-out infinite;
-    }
-    @keyframes dotPulse {
-      0%, 100% { opacity: 0.6; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.25); }
+      background: #e8c274;
+      box-shadow: 0 0 8px #e8c274;
     }
 
     .medallion-wrap {
@@ -336,40 +264,35 @@
       align-items: center;
       text-align: center;
       padding: 0 18px 20px;
-      background: linear-gradient(180deg, rgba(35, 20, 10, 0) 0%, #24140a 36px, #1a0e07 100%);
+      background: linear-gradient(180deg, rgba(27, 15, 8, 0) 0%, #211209 36px, #180d06 100%);
     }
 
     .armadillo-medallion {
-      width: 108px;
-      height: 108px;
+      width: 106px;
+      height: 106px;
       border-radius: 50%;
-      padding: 6px;
+      padding: 5px;
       background: conic-gradient(
         from 140deg,
-        #8a5a1e,
-        #f5d388,
-        #9c6825,
-        #ffe3a3,
-        #784b14,
-        #8a5a1e
+        #7c5019,
+        #edd089,
+        #8e5e21,
+        #f7df9f,
+        #6d4412,
+        #7c5019
       );
       box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.52),
-        0 0 24px rgba(242, 203, 125, 0.35);
-      animation: medallionFloat 5s ease-in-out infinite;
+        0 14px 30px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(232, 194, 116, 0.25);
       position: relative;
-    }
-    @keyframes medallionFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
     }
 
     .medallion-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f4e6cc 78%, #e3cea8 100%);
-      border: 2px solid #4b2e1b;
+      background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f3e4c8 78%, #e0cba4 100%);
+      border: 2px solid #462a18;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -377,34 +300,12 @@
       position: relative;
     }
 
-    .medallion-inner::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -80%;
-      width: 55%;
-      height: 200%;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.65) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      transform: rotate(24deg);
-      animation: goldSweep 5.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes goldSweep {
-      0%, 55% { left: -80%; }
-      100% { left: 150%; }
-    }
-
     .medallion-inner img {
       width: 82%;
       height: 82%;
       object-fit: contain;
       mix-blend-mode: multiply;
-      filter: contrast(1.12);
+      filter: contrast(1.14);
       transform: translateY(1px);
     }
 
@@ -424,16 +325,15 @@
       font-weight: 700;
       letter-spacing: 1.2px;
       line-height: 1.05;
-      background: linear-gradient(180deg, #fffaf0 0%, #f4d38e 55%, #c98f38 100%);
+      background: linear-gradient(180deg, #fffaf0 0%, #f0cf89 55%, #c48a34 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
     .hero-subtitle {
       font-size: 12.5px;
       font-weight: 600;
-      color: #e8d5b7;
+      color: #e4d0b2;
       letter-spacing: 0.4px;
     }
 
@@ -451,13 +351,13 @@
     .hero-ornament span {
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(242, 203, 125, 0.75), transparent);
+      background: linear-gradient(90deg, transparent, rgba(232, 194, 116, 0.7), transparent);
     }
 
     .llano-hero-copy {
       margin: 0 0 14px;
       font-size: 13.5px;
-      color: #f3e6d0;
+      color: #efe1ca;
       line-height: 1.54;
       max-width: 470px;
     }
@@ -470,10 +370,8 @@
       margin-bottom: 14px;
     }
     .hero-glass-box {
-      background: rgba(255, 246, 229, 0.08);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(242, 203, 125, 0.28);
+      background: rgba(255, 246, 229, 0.07);
+      border: 1px solid rgba(232, 194, 116, 0.25);
       border-radius: 12px;
       padding: 9px 6px;
       text-align: center;
@@ -481,12 +379,12 @@
     .hero-glass-box strong {
       display: block;
       font-size: 12px;
-      color: #ffe4a8;
+      color: #f8de9f;
     }
     .hero-glass-box span {
       display: block;
       font-size: 10.5px;
-      color: #dec9aa;
+      color: #d8c3a3;
       margin-top: 2px;
     }
 
@@ -524,11 +422,11 @@
       box-shadow: 0 6px 18px rgba(18, 43, 22, 0.35);
     }
     .btn-gold {
-      background: linear-gradient(180deg, #e5b35c 0%, #b57c28 100%);
-      color: #1f1107;
-      border: 1px solid #ffe09e;
+      background: linear-gradient(180deg, #e0ae56 0%, #b17724 100%);
+      color: #1c0f06;
+      border: 1px solid #f7d996;
       font-weight: 800;
-      box-shadow: 0 6px 18px rgba(181, 124, 40, 0.32);
+      box-shadow: 0 6px 18px rgba(177, 119, 36, 0.32);
     }
     .btn-leather {
       background: linear-gradient(180deg, var(--leather-2) 0%, var(--leather) 100%);
@@ -554,7 +452,7 @@
       content: "";
       position: absolute;
       inset: 5px;
-      border: 1px dashed rgba(184, 159, 125, 0.55);
+      border: 1px dashed rgba(179, 153, 118, 0.55);
       border-radius: 13px;
       pointer-events: none;
     }
@@ -588,7 +486,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: #9e6b21;
+      color: #96641d;
     }
     .sec-desc {
       margin: 0 0 12px;
@@ -643,7 +541,7 @@
     .onix-split-btn.active {
       border-color: var(--leather);
       background: linear-gradient(180deg, #fffdf8 0%, var(--gold-soft) 100%);
-      box-shadow: 0 4px 12px rgba(75, 46, 27, 0.14);
+      box-shadow: 0 4px 12px rgba(70, 42, 24, 0.14);
     }
 
     .album-tabs {
@@ -673,7 +571,7 @@
       background: var(--leather);
       color: #fdf6e9;
       border-color: var(--leather);
-      box-shadow: 0 3px 10px rgba(75, 46, 27, 0.25);
+      box-shadow: 0 3px 10px rgba(70, 42, 24, 0.25);
     }
 
     .gallery-stage {
@@ -707,7 +605,7 @@
       pointer-events: none;
     }
 
-    /* Superposición interactiva arrastrable (Sello, Logo y/o Nombre) */
+    /* Superposición interactiva arrastrable (Sello, Logo y/o Nombre sin fondo) */
     .draggable-brand-overlay {
       position: absolute;
       left: 38%;
@@ -722,15 +620,14 @@
       cursor: grab;
       touch-action: none;
       user-select: none;
-      padding: 6px;
+      padding: 5px;
       border-radius: 10px;
-      border: 1.5px dashed rgba(200, 145, 59, 0.85);
-      background: rgba(255, 250, 240, 0.08);
+      border: 1.5px dashed rgba(196, 141, 56, 0.85);
+      background: transparent;
     }
     .draggable-brand-overlay:active {
       cursor: grabbing;
-      border-color: #1f3d24;
-      background: rgba(255, 250, 240, 0.18);
+      border-color: #1d3a22;
     }
     .draggable-brand-overlay img {
       width: 78px;
@@ -738,6 +635,7 @@
       object-fit: contain;
       pointer-events: none;
       display: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
     }
     .embroidery-text-badge {
       font-family: Georgia, "Times New Roman", serif;
@@ -754,7 +652,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(31, 61, 36, 0.92);
+      background: rgba(29, 58, 34, 0.92);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 4px 9px;
@@ -799,7 +697,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(45, 27, 16, 0.88);
+      background: rgba(38, 22, 13, 0.9);
       color: #f9eed9;
       border: 1px solid var(--gold);
       padding: 4px 10px;
@@ -812,7 +710,7 @@
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(31, 61, 36, 0.92);
+      background: rgba(29, 58, 34, 0.94);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 6px 12px;
@@ -980,7 +878,7 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--gold-soft);
-      border: 1px solid #d9b679;
+      border: 1px solid #d4b072;
       border-radius: 12px;
       padding: 12px 13px;
       margin-bottom: 12px;
@@ -1045,7 +943,7 @@
       border-radius: 11px;
       overflow: hidden;
       margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(35, 23, 16, 0.05);
+      box-shadow: 0 4px 12px rgba(33, 21, 14, 0.05);
     }
     .guide-banner-wrap img {
       width: 100%;
@@ -1112,7 +1010,7 @@
     .visual-check-card.active {
       border-color: var(--leather);
       background: linear-gradient(180deg, #fffdf8 0%, var(--gold-soft) 100%);
-      box-shadow: 0 4px 12px rgba(75, 46, 27, 0.12);
+      box-shadow: 0 4px 12px rgba(70, 42, 24, 0.12);
     }
     .check-square {
       width: 20px;
@@ -1149,7 +1047,7 @@
       line-height: 1.3;
     }
 
-    /* Estudio interactivo de Sello, Logo y Nombre (solo en Ónix Sin Personalizar) */
+    /* Estudio sencillo de Sello, Logo y Nombre (solo en Ónix Sin Personalizar) */
     .logo-upload-box {
       background: var(--surface);
       border: 1.5px dashed var(--gold);
@@ -1193,12 +1091,54 @@
     .upload-hint {
       font-size: 11.5px;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 7px;
       text-align: center;
     }
 
+    /* 5 Hilos: Negro, Dorado, Rojo, Azul, Gris */
+    .thread-selector-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--leather);
+      margin: 10px 0 6px;
+      display: block;
+    }
+    .finish-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .finish-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 3px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .finish-btn .thread-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.3);
+    }
+    .finish-btn.active {
+      background: var(--leather);
+      color: #fdf6e9;
+      border-color: var(--leather);
+      box-shadow: 0 3px 8px rgba(70, 42, 24, 0.22);
+    }
+
     .live-boot-stage {
-      margin-top: 11px;
+      margin-top: 10px;
       background: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: 12px;
@@ -1228,27 +1168,19 @@
       z-index: 6;
     }
     .stage-pill {
-      background: rgba(36, 19, 10, 0.86);
+      background: rgba(29, 16, 8, 0.88);
       color: #fdf6e9;
       font-size: 10.5px;
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(242, 203, 125, 0.5);
-    }
-    .stage-coords {
-      background: rgba(31, 61, 36, 0.9);
-      color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
+      border: 1px solid rgba(232, 194, 116, 0.5);
     }
 
     .leather-studio {
       display: none;
-      margin-top: 11px;
-      padding-top: 11px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px dashed var(--stitch);
     }
     .studio-header {
@@ -1259,99 +1191,19 @@
       margin-bottom: 8px;
     }
     .studio-header strong {
-      font-size: 12.5px;
-      color: var(--leather);
+      font-size: 12px;
+      color: var(--morichal);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    /* Acabados de bordado / láser para imagen y texto */
-    .finish-laser {
-      filter: grayscale(100%) contrast(165%) brightness(42%) sepia(60%);
-      mix-blend-mode: multiply;
-      opacity: 0.9;
-    }
-    .finish-gold {
-      filter: grayscale(100%) brightness(125%) sepia(100%) saturate(420%) hue-rotate(6deg) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
-      opacity: 0.98;
-    }
-    .finish-white {
-      filter: grayscale(100%) brightness(220%) contrast(140%) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
-      opacity: 0.98;
-    }
-    .finish-original {
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
-      opacity: 0.98;
-    }
-
-    .text-finish-gold {
-      color: #e9b949;
-      text-shadow: 0 1px 2px rgba(24, 12, 4, 0.95), 0 0 1px #000000;
-    }
-    .text-finish-white {
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(20, 10, 4, 0.95), 0 0 1px #000000;
-    }
-    .text-finish-laser {
-      color: #2b170b;
-      text-shadow: 0 1px 0 rgba(255, 224, 178, 0.45);
-    }
-    .text-finish-original {
-      color: #4b2e1b;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
-    }
-
-    .finish-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-top: 9px;
-    }
-    .finish-btn {
-      padding: 7px 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .finish-btn.active {
-      background: var(--leather);
-      color: #fdf6e9;
-      border-color: var(--leather);
-    }
-
-    .bg-clean-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 8px;
-      padding: 7px 10px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 11.5px;
-      color: var(--leather);
-      font-weight: 700;
-    }
-    .bg-clean-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--leather);
-    }
-
     .sliders-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 8px;
       background: #ffffff;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
     }
@@ -1366,8 +1218,6 @@
       width: 100%;
       accent-color: var(--leather);
     }
-
-    .studio-export-row { margin-top: 8px; }
 
     .grid-2 {
       display: grid;
@@ -1422,7 +1272,7 @@
       background: linear-gradient(180deg, #fffdf8 0%, var(--gold-soft) 100%);
       color: var(--leather);
       font-weight: 800;
-      box-shadow: 0 3px 10px rgba(75, 46, 27, 0.12);
+      box-shadow: 0 3px 10px rgba(70, 42, 24, 0.12);
     }
     .color-btn-info {
       display: flex;
@@ -1599,7 +1449,7 @@
       align-items: center;
       justify-content: center;
       padding: 6px;
-      box-shadow: 0 4px 12px rgba(35, 23, 16, 0.12);
+      box-shadow: 0 4px 12px rgba(33, 21, 14, 0.12);
     }
     .footer-logo-chip img {
       width: 100%;
@@ -1620,18 +1470,18 @@
       <span class="ticker-item">🌾 De Tame, Arauca para toda Colombia · Envíos por Inter Rapidísimo</span>
       <span class="ticker-item">🥾 Cuero 100% genuino cosido a mano · Tradición de la Orinoquía</span>
       <span class="ticker-item">✨ Botas y botines incluyen Grasa Premium para el cuero</span>
-      <span class="ticker-item">🐎 En Ónix Sin Personalizar mueve tu sello, logo o nombre sobre la bota</span>
+      <span class="ticker-item">🐎 En Ónix Sin Personalizar prueba tu logo en hilo Negro, Dorado, Rojo, Azul o Gris</span>
       <span class="ticker-item">📏 Tallas 18 a 44 · Contraentrega estándar o 50% fabricación</span>
       <span class="ticker-item">🌾 De Tame, Arauca para toda Colombia · Envíos por Inter Rapidísimo</span>
       <span class="ticker-item">🥾 Cuero 100% genuino cosido a mano · Tradición de la Orinoquía</span>
       <span class="ticker-item">✨ Botas y botines incluyen Grasa Premium para el cuero</span>
-      <span class="ticker-item">🐎 En Ónix Sin Personalizar mueve tu sello, logo o nombre sobre la bota</span>
+      <span class="ticker-item">🐎 En Ónix Sin Personalizar prueba tu logo en hilo Negro, Dorado, Rojo, Azul o Gris</span>
       <span class="ticker-item">📏 Tallas 18 a 44 · Contraentrega estándar o 50% fabricación</span>
     </div>
   </div>
 
   <div class="container">
-    <!-- PORTADA LLANERA DE MEDIODÍA: RÍO CRISTALINO, EL ARAUCO, ANACONDA, BABILLA, CHIGÜIROS, ARMADILLO Y PECES -->
+    <!-- PORTADA LLANERA SOBRIA, DEFINIDA Y ADULTA -->
     <header class="llano-hero">
       <div class="llano-sky-stage">
         <div class="hero-top-bar">
@@ -1639,236 +1489,119 @@
             <span class="live-dot"></span>
             Tame, Arauca · Colombia
           </span>
-          <span class="origin-badge-glass">Orinoquía · 100% Cuero</span>
+          <span class="origin-badge-glass">Talabartería · 100% Cuero</span>
         </div>
 
-        <div class="midday-sun"></div>
+        <div class="horizon-glow"></div>
 
-        <svg class="midday-clouds" viewBox="0 0 600 80" fill="none" aria-hidden="true">
-          <g fill="#ffffff" opacity="0.88">
-            <circle cx="115" cy="42" r="18"/>
-            <circle cx="136" cy="36" r="23"/>
-            <circle cx="160" cy="40" r="19"/>
-            <circle cx="180" cy="45" r="14"/>
-            <rect x="112" y="42" width="70" height="16" rx="8"/>
-          </g>
-          <g fill="#ffffff" opacity="0.82">
-            <circle cx="345" cy="34" r="15"/>
-            <circle cx="364" cy="29" r="20"/>
-            <circle cx="385" cy="33" r="16"/>
-            <rect x="342" y="34" width="46" height="14" rx="7"/>
+        <!-- Bandada de corocoras estilizadas en vuelo -->
+        <svg class="corocora-flock" viewBox="0 0 170 46" fill="none" aria-hidden="true">
+          <g fill="#c94a38" opacity="0.88">
+            <path d="M10 24 C19 14, 28 14, 37 24 C28 20, 19 20, 10 24 Z"/>
+            <path d="M54 13 C64 2, 74 2, 84 13 C74 8.5, 64 8.5, 54 13 Z"/>
+            <path d="M102 22 C111 12, 120 12, 129 22 C120 18, 111 18, 102 22 Z"/>
+            <path d="M140 31 C148 22, 156 22, 164 31 C156 27.5, 148 27.5, 140 31 Z"/>
           </g>
         </svg>
 
-        <svg class="corocora-flock" viewBox="0 0 160 48" fill="none" aria-hidden="true">
-          <g fill="#e53935" stroke="#b71c1c" stroke-width="0.6">
-            <path d="M12 24c7-8 14-8 21 0-7-2.5-14-2.5-21 0z"/>
-            <path d="M52 13c8-9 16-9 24 0-8-3-16-3-24 0z"/>
-            <path d="M95 22c7-8 14-8 21 0-7-2.5-14-2.5-21 0z"/>
-            <path d="M132 32c6-7 12-7 18 0-6-2.2-12-2.2-18 0z"/>
-          </g>
-        </svg>
-
-        <svg class="llano-scene-svg" viewBox="0 0 600 315" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <!-- Escena ilustrada definida y sobria de la sabana araucana -->
+        <svg class="llano-scene-svg" viewBox="0 0 600 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           <defs>
-            <linearGradient id="farSavanna" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7cb342"/>
-              <stop offset="100%" stop-color="#558b2f"/>
+            <linearGradient id="piedemonteGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4e311b"/>
+              <stop offset="100%" stop-color="#2b190d"/>
             </linearGradient>
-            <linearGradient id="midSavanna" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#689f38"/>
-              <stop offset="100%" stop-color="#33691e"/>
+            <linearGradient id="savannaPlain" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#374224"/>
+              <stop offset="100%" stop-color="#212915"/>
             </linearGradient>
-            <linearGradient id="riverBlue" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#4fc3f7"/>
-              <stop offset="35%" stop-color="#039be5"/>
-              <stop offset="75%" stop-color="#0277bd"/>
-              <stop offset="100%" stop-color="#01579b"/>
+            <linearGradient id="riverDusk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b2f27"/>
+              <stop offset="45%" stop-color="#222a2b"/>
+              <stop offset="100%" stop-color="#141a1b"/>
             </linearGradient>
-            <linearGradient id="sandyBank" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#e6c38c"/>
-              <stop offset="100%" stop-color="#c49456"/>
-            </linearGradient>
-            <linearGradient id="frontGrass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#558b2f"/>
-              <stop offset="65%" stop-color="#2e5c1a"/>
-              <stop offset="100%" stop-color="#1d3b10"/>
+            <linearGradient id="earthBank" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2a1c11"/>
+              <stop offset="65%" stop-color="#1c120a"/>
+              <stop offset="100%" stop-color="#140c06"/>
             </linearGradient>
           </defs>
 
-          <path d="M0 112 Q180 96 340 108 T600 102 L600 165 L0 165 Z" fill="url(#farSavanna)"/>
+          <!-- Piedemonte / horizonte lejano -->
+          <path d="M0 105 Q130 82 260 98 T490 88 L600 96 L600 145 L0 145 Z" fill="url(#piedemonteGrad)" opacity="0.88"/>
 
-          <g>
-            <rect x="276" y="88" width="6" height="17" rx="2" fill="#5d4037"/>
-            <ellipse cx="279" cy="84" rx="28" ry="9" fill="#2e7d32"/>
-            <ellipse cx="273" cy="81" rx="18" ry="6" fill="#43a047"/>
+          <!-- Sabana de monte adulto -->
+          <path d="M0 118 Q190 108 380 117 T600 112 L600 155 L0 155 Z" fill="url(#savannaPlain)"/>
+
+          <!-- Cauce sereno con reflejo cálido -->
+          <path d="M0 134 Q210 126 420 135 T600 132 L600 196 Q360 205 180 194 T0 198 Z" fill="url(#riverDusk)"/>
+          <g class="water-shimmer" stroke="#d9a557" stroke-linecap="round">
+            <path d="M90 148 Q145 145 200 148" stroke-width="1.4" opacity="0.5"/>
+            <path d="M265 143 Q335 140 405 143" stroke-width="1.6" opacity="0.6"/>
+            <path d="M440 150 Q500 147 555 150" stroke-width="1.3" opacity="0.45"/>
+            <path d="M180 172 Q255 169 330 172" stroke-width="1.5" opacity="0.4"/>
           </g>
 
-          <path d="M0 124 Q165 114 330 123 T600 118 L600 175 L0 175 Z" fill="url(#midSavanna)"/>
-          <path d="M0 132 Q210 122 410 131 T600 128 L600 150 L0 150 Z" fill="url(#sandyBank)"/>
-          <path d="M0 138 Q220 128 430 138 T600 136 L600 225 Q380 236 190 224 T0 228 Z" fill="url(#riverBlue)"/>
+          <!-- Orilla firme en primer plano -->
+          <path d="M0 186 Q175 176 355 188 T600 184 L600 280 L0 280 Z" fill="url(#earthBank)"/>
+          <path d="M0 186 Q175 176 355 188 T600 184" stroke="#7c5429" stroke-width="1.4" fill="none" opacity="0.7"/>
 
-          <g class="river-sparkle" stroke="#e1f5fe" stroke-linecap="round">
-            <path d="M85 152 Q125 149 165 152" stroke-width="2" opacity="0.75"/>
-            <path d="M235 147 Q290 144 345 147" stroke-width="2.2" opacity="0.8"/>
-            <path d="M430 154 Q480 151 530 154" stroke-width="1.8" opacity="0.7"/>
-            <path d="M150 186 Q215 182 280 186" stroke-width="2.2" opacity="0.65"/>
-            <path d="M335 198 Q395 194 455 198" stroke-width="2" opacity="0.7"/>
-          </g>
-
-          <g class="fish-school-1">
-            <g transform="translate(175, 174)">
-              <path d="M0 6 C8 0, 22 0, 30 6 C22 12, 8 12, 0 6 Z" fill="#b3e5fc" stroke="#0277bd" stroke-width="0.9"/>
-              <path d="M0 6 L-7 1 L-5 6 L-7 11 Z" fill="#ffb74d"/>
-              <path d="M13 1 L17 -3 L20 2 Z" fill="#ffb74d"/>
-              <circle cx="24" cy="5" r="1.4" fill="#102027"/>
-              <path d="M20 3 Q18 6 20 9" stroke="#0288d1" stroke-width="0.9" fill="none"/>
-            </g>
-            <g transform="translate(212, 184) scale(0.82)">
-              <path d="M0 6 C8 0, 22 0, 30 6 C22 12, 8 12, 0 6 Z" fill="#e1f5fe" stroke="#0277bd" stroke-width="0.9"/>
-              <path d="M0 6 L-7 1 L-5 6 L-7 11 Z" fill="#ff8a65"/>
-              <circle cx="24" cy="5" r="1.4" fill="#102027"/>
-            </g>
-          </g>
-
-          <g class="fish-school-2">
-            <g transform="translate(365, 166)">
-              <path d="M30 6 C22 0, 8 0, 0 6 C8 12, 22 12, 30 6 Z" fill="#81d4fa" stroke="#01579b" stroke-width="0.9"/>
-              <path d="M30 6 L37 1 L35 6 L37 11 Z" fill="#ffd54f"/>
-              <path d="M17 1 L13 -3 L10 2 Z" fill="#ffd54f"/>
-              <circle cx="6" cy="5" r="1.4" fill="#102027"/>
-            </g>
-          </g>
-
-          <g>
-            <ellipse cx="428" cy="182" rx="18" ry="3" fill="rgba(255,255,255,0.45)"/>
-            <path d="M425 164 L423 182 M431 164 L433 182" stroke="#37474f" stroke-width="1.8"/>
-            <ellipse cx="428" cy="158" rx="12" ry="7.5" transform="rotate(-12 428 158)" fill="#ffffff" stroke="#cfd8dc" stroke-width="0.8"/>
-            <g class="heron-head-anim">
-              <path d="M418 155 Q410 142 417 132 Q420 127 415 124" stroke="#ffffff" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-              <circle cx="415" cy="124" r="3.2" fill="#ffffff"/>
-              <path d="M413 123 L399 125.5 L413 126.8 Z" fill="#ffa000"/>
-              <circle cx="414.5" cy="123.5" r="0.9" fill="#111"/>
-            </g>
-          </g>
-
-          <g class="capy-anim">
-            <ellipse cx="322" cy="164" rx="22" ry="3.5" fill="rgba(225,245,254,0.55)"/>
-            <path d="M306 163 c0-7 6-11 14-11 h9 c4 0 7 2 8 5 l2 3 c1 2 0 3.5-2 3.5 H306 Z" fill="#8d5524" stroke="#5d3412" stroke-width="0.8"/>
-            <ellipse cx="329" cy="151" rx="2.2" ry="3" fill="#6d3e17"/>
-            <circle cx="333" cy="155" r="1.4" fill="#1a1008"/>
-            <circle cx="338" cy="157" r="1.1" fill="#2c1a0e"/>
-          </g>
-
-          <g class="caiman-anim">
-            <ellipse cx="255" cy="214" rx="54" ry="5" fill="rgba(40, 26, 12, 0.28)"/>
-            <path d="M196 208 Q212 202 228 205 L228 212 Q210 214 196 208 Z" fill="#4e6b32" stroke="#283818" stroke-width="0.9"/>
-            <path d="M224 205 Q250 197 278 203 L280 212 Q252 215 224 212 Z" fill="#5b7a3b" stroke="#283818" stroke-width="1"/>
-            <path d="M210 205 L213 201 L216 205 L220 200 L224 204 L229 199 L234 203 L240 198 L245 202 L251 198 L256 202 L262 198 L267 202" fill="none" stroke="#2c3e1b" stroke-width="1.3"/>
-            <path d="M236 211 L232 216 L239 216 Z M267 211 L264 216 L271 216 Z" fill="#46612c" stroke="#283818" stroke-width="0.8"/>
-            <path d="M276 203 Q283 197 289 202 L308 205 Q311 207 308 209 L282 211 Z" fill="#638441" stroke="#283818" stroke-width="0.9"/>
-            <circle cx="284" cy="200.5" r="2.2" fill="#ffd54f" stroke="#283818" stroke-width="0.7"/>
-            <circle cx="284" cy="200.5" r="0.9" fill="#111"/>
-            <path d="M286 207.5 L307 207.5" stroke="#1b2611" stroke-width="0.9"/>
-            <path d="M291 207.5 L292 209 L293 207.5 M297 207.5 L298 209 L299 207.5 M303 207.5 L304 209 L305 207.5" stroke="#fffde7" stroke-width="0.8"/>
-          </g>
-
-          <path d="M0 214 Q165 204 345 216 T600 212 L600 315 L0 315 Z" fill="url(#frontGrass)"/>
-          <path d="M180 214 Q265 208 355 215 Q310 223 215 221 Z" fill="url(#sandyBank)" opacity="0.85"/>
-
+          <!-- Palmas de Moriche definidas (izquierda) -->
           <g class="palm-breeze-left">
-            <path d="M36 226 Q32 155 40 94" stroke="#6d4c41" stroke-width="7" stroke-linecap="round" fill="none"/>
-            <circle cx="35" cy="103" r="4.5" fill="#bf360c"/>
-            <circle cx="44" cy="104" r="4.5" fill="#d84315"/>
-            <path d="M40 94 C18 82, 4 91, -4 104 C10 96, 24 94, 40 94 Z" fill="#2e7d32"/>
-            <path d="M40 94 C20 68, 3 68, -8 79 C9 75, 24 81, 40 94 Z" fill="#388e3c"/>
-            <path d="M40 94 C40 62, 29 50, 19 50 C28 61, 35 76, 40 94 Z" fill="#43a047"/>
-            <path d="M40 94 C57 65, 74 65, 87 76 C71 73, 56 80, 40 94 Z" fill="#2e7d32"/>
-            <path d="M40 94 C62 82, 77 91, 88 104 C73 96, 58 94, 40 94 Z" fill="#388e3c"/>
+            <path d="M38 198 Q34 134 42 76" stroke="#24150c" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+            <path d="M42 76 C18 65, 4 74, -4 87 C11 79, 26 77, 42 76 Z" fill="#25361b" stroke="#15210f" stroke-width="0.9"/>
+            <path d="M42 76 C21 51, 4 51, -7 62 C10 58, 25 64, 42 76 Z" fill="#2f4422" stroke="#15210f" stroke-width="0.9"/>
+            <path d="M42 76 C42 45, 31 33, 20 33 C29 44, 37 59, 42 76 Z" fill="#3a522a" stroke="#15210f" stroke-width="0.9"/>
+            <path d="M42 76 C60 48, 77 48, 90 59 C74 56, 58 63, 42 76 Z" fill="#25361b" stroke="#15210f" stroke-width="0.9"/>
+            <path d="M42 76 C65 65, 80 74, 91 87 C76 79, 60 77, 42 76 Z" fill="#2f4422" stroke="#15210f" stroke-width="0.9"/>
           </g>
 
+          <!-- Palmas de Moriche definidas (derecha) -->
           <g class="palm-breeze-right">
-            <path d="M564 224 Q568 158 560 98" stroke="#6d4c41" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-            <circle cx="555" cy="107" r="4.2" fill="#bf360c"/>
-            <path d="M560 98 C539 87, 525 95, 517 107 C530 100, 544 98, 560 98 Z" fill="#2e7d32"/>
-            <path d="M560 98 C541 73, 525 73, 514 84 C529 80, 544 86, 560 98 Z" fill="#388e3c"/>
-            <path d="M560 98 C560 68, 571 57, 580 57 C572 67, 565 81, 560 98 Z" fill="#43a047"/>
-            <path d="M560 98 C578 72, 594 72, 606 83 C591 80, 576 86, 560 98 Z" fill="#2e7d32"/>
-            <path d="M560 98 C581 87, 595 95, 604 107 C590 100, 576 98, 560 98 Z" fill="#388e3c"/>
+            <path d="M562 196 Q566 136 558 80" stroke="#24150c" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M558 80 C536 69, 522 77, 514 89 C527 82, 542 80, 558 80 Z" fill="#25361b" stroke="#15210f" stroke-width="0.9"/>
+            <path d="M558 80 C539 55, 523 55, 512 66 C527 62, 542 68, 558 80 Z" fill="#2f4422" stroke="#15210f" stroke-width="0.9"/>
+            <path d="M558 80 C558 50, 569 39, 578 39 C570 49, 563 63, 558 80 Z" fill="#3a522a" stroke="#15210f" stroke-width="0.9"/>
+            <path d="M558 80 C576 54, 592 54, 604 65 C589 62, 574 68, 558 80 Z" fill="#25361b" stroke="#15210f" stroke-width="0.9"/>
+            <path d="M558 80 C579 69, 593 77, 602 89 C588 82, 574 80, 558 80 Z" fill="#2f4422" stroke="#15210f" stroke-width="0.9"/>
           </g>
 
-          <!-- EL ARAUCO (Anhima cornuta — Ave emblema de Arauca con cuerno frontal) -->
+          <!-- Ave Arauco adulta estilizada y definida (sin rasgos infantiles) -->
           <g>
-            <ellipse cx="98" cy="236" rx="18" ry="3.5" fill="rgba(16, 32, 10, 0.35)"/>
-            <path d="M94 214 L92 235 M102 214 L104 235" stroke="#455a64" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M88 235 L96 235 M100 235 L108 235" stroke="#455a64" stroke-width="2" stroke-linecap="round"/>
-            <path d="M74 205 L61 213 L77 212 Z" fill="#1c2326"/>
-            <ellipse cx="94" cy="204" rx="20" ry="13" transform="rotate(-12 94 204)" fill="#263238" stroke="#11171a" stroke-width="1"/>
-            <path d="M82 211 Q96 218 110 209 Q98 212 82 211 Z" fill="#f5f5f5"/>
-            <path d="M81 200 Q95 192 108 202 Q96 209 81 200 Z" fill="#1b3a28" stroke="#37474f" stroke-width="0.8"/>
-            <circle cx="105" cy="199" r="3" fill="#eceff1"/>
+            <path d="M92 184 L90 206 M100 184 L102 206" stroke="#5a493c" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M86 206 L94 206 M98 206 L106 206" stroke="#5a493c" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M68 176 L54 185 L72 183 Z" fill="#181b1c"/>
+            <ellipse cx="92" cy="175" rx="22" ry="12" transform="rotate(-10 92 175)" fill="#2a3235" stroke="#c89b54" stroke-width="0.9"/>
+            <path d="M78 171 Q94 163 108 173 Q95 179 78 171 Z" fill="#1f2c24" stroke="#8f7248" stroke-width="0.7"/>
             <g class="arauco-head-anim">
-              <path d="M106 196 Q110 183 108 173" stroke="#37474f" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-              <path d="M104 188 h7 M105 184 h6 M105 180 h6" stroke="#eceff1" stroke-width="1" stroke-dasharray="1.5 1.5"/>
-              <circle cx="109" cy="171" r="5" fill="#37474f"/>
-              <path d="M113 170 L121 172 L113 173.5 Z" fill="#212121"/>
-              <circle cx="110.5" cy="170" r="1.3" fill="#ff7043"/>
-              <path d="M111 167 Q115 154 123 151" stroke="#fffde7" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M105 168 Q109 154 107 143" stroke="#364044" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="109" cy="141" rx="5.2" ry="4" fill="#364044" stroke="#c89b54" stroke-width="0.7"/>
+              <path d="M113 140 L122 142 L113 143.5 Z" fill="#161819"/>
+              <path d="M110 137 Q115 124 123 121" stroke="#e8c274" stroke-width="1.5" stroke-linecap="round" fill="none"/>
             </g>
           </g>
 
-          <!-- FAMILIA DE CHIGÜIROS / CAPIBARAS -->
-          <g class="capy-anim">
-            <ellipse cx="164" cy="245" rx="34" ry="4.5" fill="rgba(16, 32, 10, 0.35)"/>
-            <path d="M134 233 c0-11 9-17 22-17 h13 c6 0 10.5 3 12 7.5 l3 4.5 c1.4 3 0 6-3 6 h-4.5 v8.5 h-4.5 v-8.5 h-17 v8.5 h-4.5 v-8.5 c-6 0-16.5-1.5-16.5-5 z" fill="#9c5e2b" stroke="#5d3412" stroke-width="1"/>
-            <path d="M140 223 Q158 217 174 222" stroke="#754219" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <ellipse cx="174" cy="215" rx="2.4" ry="3.4" fill="#6d3d16"/>
-            <circle cx="179" cy="221" r="1.6" fill="#1a1008"/>
-            <ellipse cx="185" cy="224" rx="1.4" ry="1" fill="#3e220c"/>
-
-            <g transform="translate(190, 226) scale(0.64)">
-              <path d="M0 16 c0-11 9-17 22-17 h13 c6 0 10.5 3 12 7.5 l3 4.5 c1.4 3 0 6-3 6 h-4.5 v8.5 h-4.5 v-8.5 h-17 v8.5 h-4.5 v-8.5 c-6 0-16.5-1.5-16.5-5 z" fill="#b06d36" stroke="#5d3412" stroke-width="1.2"/>
-              <ellipse cx="40" cy="-2" rx="2.5" ry="3.5" fill="#6d3d16"/>
-              <circle cx="45" cy="4" r="1.8" fill="#1a1008"/>
-            </g>
-          </g>
-
-          <!-- ANACONDA / GÜÍO -->
+          <!-- Chigüiro adulto definido en grabado editorial -->
           <g>
-            <path d="M452 242 Q495 236 542 244 L540 252 Q495 245 450 250 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="1"/>
-            <path d="M446 232 Q462 246 486 244 Q514 242 528 249 Q544 256 566 246" stroke="#556b2f" stroke-width="11" stroke-linecap="round" fill="none"/>
-            <path d="M446 232 Q462 246 486 244 Q514 242 528 249 Q544 256 566 246" stroke="#6e8b3d" stroke-width="7.5" stroke-linecap="round" fill="none"/>
-            <g fill="#1b240e" stroke="#d4a23c" stroke-width="0.9">
-              <ellipse cx="465" cy="242" rx="3.4" ry="2.2"/>
-              <ellipse cx="479" cy="244" rx="3.6" ry="2.3"/>
-              <ellipse cx="494" cy="243" rx="3.5" ry="2.2"/>
-              <ellipse cx="510" cy="244" rx="3.6" ry="2.3"/>
-              <ellipse cx="525" cy="248" rx="3.4" ry="2.2"/>
-              <ellipse cx="541" cy="251" rx="3.2" ry="2"/>
-            </g>
-            <g class="anaconda-head-anim">
-              <path d="M498 242 Q502 232 508 229" stroke="#556b2f" stroke-width="8.5" stroke-linecap="round" fill="none"/>
-              <ellipse cx="511" cy="228" rx="7.5" ry="4.5" transform="rotate(-12 511 228)" fill="#6e8b3d" stroke="#2d3b16" stroke-width="0.9"/>
-              <circle cx="513" cy="226.8" r="1.3" fill="#ffd54f"/>
-              <circle cx="513" cy="226.8" r="0.6" fill="#111"/>
-              <path d="M518 227 L525 225.5 M523 226 L526 227.5" stroke="#e53935" stroke-width="1" stroke-linecap="round"/>
-            </g>
+            <path d="M448 196 c0-12 10-18 24-18 h15 c7 0 12 3.5 14 8.5 l3.5 5 c1.5 3.2 0 6.5-3.2 6.5 h-5 v9 h-4.5 v-9 h-19 v9 h-4.5 v-9 c-6.5 0-18.3-1.8-18.3-5.5 z" fill="#4a311e" stroke="#b58547" stroke-width="1"/>
+            <path d="M455 186 Q475 180 493 185" stroke="#7d5634" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="493" cy="177" rx="2.4" ry="3.5" fill="#3b2515" stroke="#b58547" stroke-width="0.7"/>
+            <line x1="497" y1="183" x2="500" y2="183" stroke="#e8c274" stroke-width="1.2" stroke-linecap="round"/>
           </g>
 
-          <!-- ARMADILLO LLANERO (CACHICAMO) -->
+          <!-- Armadillo llanero adulto (Cachicamo) con placas definidas -->
           <g class="armadillo-walk-anim">
             <g class="armadillo-bob">
-              <ellipse cx="32" cy="264" rx="26" ry="3.5" fill="rgba(12, 24, 6, 0.4)"/>
-              <path d="M12 255 L-6 261 L13 258 Z" fill="#8d7b6c" stroke="#4e4137" stroke-width="0.8"/>
-              <rect x="18" y="256" width="4" height="7" rx="1.5" fill="#6d5d50" stroke="#3e332b" stroke-width="0.7"/>
-              <rect x="38" y="256" width="4" height="7" rx="1.5" fill="#6d5d50" stroke="#3e332b" stroke-width="0.7"/>
-              <path d="M11 257 C11 239, 46 239, 49 257 Z" fill="#9e8b7b" stroke="#4e4137" stroke-width="1"/>
-              <path d="M24 242 v15 M29 241 v16 M34 242 v15" stroke="#d7ccc8" stroke-width="1.6"/>
-              <path d="M24 242 v15 M29 241 v16 M34 242 v15" stroke="#5d4e42" stroke-width="0.7" stroke-dasharray="2 2"/>
-              <path d="M48 251 L62 255.5 L48 258 Z" fill="#a89585" stroke="#4e4137" stroke-width="0.9"/>
-              <path d="M48 249 L45 241 L51 248 Z" fill="#8d7b6c" stroke="#4e4137" stroke-width="0.8"/>
-              <path d="M51 249 L50 241 L54 248 Z" fill="#a89585" stroke="#4e4137" stroke-width="0.8"/>
-              <circle cx="53" cy="253.5" r="1.2" fill="#1b1410"/>
+              <path d="M10 222 L-10 228 L11 225 Z" fill="#6b5442" stroke="#c89b54" stroke-width="0.8"/>
+              <rect x="17" y="223" width="4.2" height="7.5" rx="1.5" fill="#4d3b2e" stroke="#a67c42" stroke-width="0.7"/>
+              <rect x="39" y="223" width="4.2" height="7.5" rx="1.5" fill="#4d3b2e" stroke="#a67c42" stroke-width="0.7"/>
+              <path d="M9 224 C9 205, 48 205, 51 224 Z" fill="#5c4636" stroke="#d4a459" stroke-width="1.1"/>
+              <path d="M23 208 v16 M28.5 207 v17 M34 208 v16" stroke="#d4a459" stroke-width="1.3"/>
+              <path d="M23 208 v16 M28.5 207 v17 M34 208 v16" stroke="#2b1d14" stroke-width="0.8" stroke-dasharray="2.2 2"/>
+              <path d="M50 218 L66 222.5 L50 225 Z" fill="#6b5442" stroke="#d4a459" stroke-width="0.9"/>
+              <path d="M50 216 L47 207 L53 215 Z" fill="#5c4636" stroke="#d4a459" stroke-width="0.8"/>
+              <path d="M53 216 L52 207 L56 215 Z" fill="#6b5442" stroke="#d4a459" stroke-width="0.8"/>
+              <line x1="54" y1="220" x2="57" y2="220" stroke="#f2cf84" stroke-width="1.1" stroke-linecap="round"/>
             </g>
           </g>
         </svg>
@@ -1886,16 +1619,16 @@
           </div>
         </div>
 
-        <div class="hero-kicker">Talabartería & Calzado Artesanal</div>
+        <div class="hero-kicker">Fábrica de Calzado & Talabartería</div>
         <h1 class="hero-brand-title">TERRA SABANA</h1>
-        <div class="hero-subtitle">Hecho a mano en el corazón de los Llanos Orientales</div>
+        <div class="hero-subtitle">Calzado artesanal en cuero legítimo · Llanos Orientales</div>
 
         <div class="hero-ornament" aria-hidden="true">
           <span></span>◆<span></span>
         </div>
 
         <p class="llano-hero-copy">
-          Botas, botines y cotizas forjados en cuero 100% genuino para la faena, el coleo, el camino y la ciudad. Explora los álbumes del taller, elige tu tono de cuero y personaliza cada detalle.
+          Botas, botines y cotizas forjados en cuero 100% genuino para el trabajo, el coleo y el uso diario. Selecciona tu referencia, prueba tu logo sin fondo en el color de hilo que prefieras y envía tu pedido directo a nuestro WhatsApp.
         </p>
 
         <div class="hero-trust-glass">
@@ -1915,7 +1648,7 @@
 
         <div class="hero-actions">
           <a class="btn btn-gold" href="#cotizador">Cotizar mi calzado</a>
-          <a class="btn btn-primary" href="#vitrina">Explorar modelos</a>
+          <a class="btn btn-primary" href="#vitrina">Ver referencias</a>
         </div>
       </div>
     </header>
@@ -1932,7 +1665,7 @@
       <div class="onix-split-bar">
         <button type="button" class="onix-split-btn active" id="btnOnixClean">
           <strong>Ónix Sin Personalizar</strong>
-          <small>Base limpia · $271.000 · Probar sello/logo</small>
+          <small>Base limpia · $271.000 · Probar logo/hilos</small>
         </button>
         <button type="button" class="onix-split-btn" id="btnOnixCustom">
           <strong>Ónix Personalizadas</strong>
@@ -1945,13 +1678,13 @@
       <div class="gallery-stage">
         <div class="photo-frame" id="photoFrameEl" title="Desliza o toca para abrir en grande">
           <span class="badge-top-left" id="galleryAlbumTag">Ónix Sin Personalizar</span>
-          <span class="drag-pill-hint" id="mainDragHint">✋ Mueve tu sello/logo aquí</span>
+          <span class="drag-pill-hint" id="mainDragHint">✋ Mueve tu logo aquí</span>
           <img id="mainPhotoImg" src="" alt="" />
 
           <!-- Overlay arrastrable directo sobre la foto principal -->
           <div class="draggable-brand-overlay" id="bootLogoOverlay">
-            <img id="bootOverlayImg" src="" alt="Sello o logo sobre calzado" class="finish-gold" />
-            <span class="embroidery-text-badge text-finish-gold" id="bootOverlayText"></span>
+            <img id="bootOverlayImg" src="" alt="Sello o logo sin fondo" />
+            <span class="embroidery-text-badge" id="bootOverlayText"></span>
           </div>
 
           <span class="badge-bottom-right" id="galleryPriceTag">$271.000 COP</span>
@@ -1963,7 +1696,7 @@
         </div>
 
         <button type="button" class="zoom-hint-btn" id="openBigPhotoBtn">
-          🔍 Toca aquí para abrir la imagen del modelo en grande
+          🔍 Toca aquí para ampliar la imagen del modelo
         </button>
 
         <div class="thumbs-row" id="photoThumbs"></div>
@@ -2010,7 +1743,7 @@
         <h2>Cotizador y pedido directo</h2>
         <span class="step-badge">Paso 2 · A tu medida</span>
       </div>
-      <p class="sec-desc">Configura tu calzado y envía tu pedido directo a nuestro WhatsApp.</p>
+      <p class="sec-desc">Configura tu calzado y envía la cotización junto con la imagen directo a WhatsApp.</p>
 
       <div class="live-banner">
         <div>
@@ -2048,13 +1781,13 @@
       <label class="field-label" for="tierSelect">Versión / tarifa aplicada</label>
       <select id="tierSelect"></select>
 
-      <!-- EXCLUSIVO DE Ónix Sin Personalizar: Ajustar Sello, Logo y/o Nombre en vivo -->
+      <!-- EXCLUSIVO DE Ónix Sin Personalizar: Sube logo (elimina fondo automático) + 5 Hilos + Arrastrar -->
       <div id="customStudioWrapper">
-        <label class="field-label" for="customNameInput">Ajusta tu Sello, Logo o Nombre sobre la bota (Solo Ónix Sin Personalizar)</label>
+        <label class="field-label" for="customNameInput">Prueba tu Sello, Logo o Nombre (Solo Ónix Sin Personalizar)</label>
         <div class="logo-upload-box" id="logoUploadBox">
           <input id="logoFileInput" type="file" accept="image/*" style="display:none;" />
           <button type="button" class="upload-trigger" id="logoTriggerBtn">
-            📎 Subir imagen de mi sello / logo / hierro
+            📎 Subir imagen de mi sello / logo (quita el fondo automático)
           </button>
 
           <div style="margin-top:8px;">
@@ -2062,17 +1795,39 @@
               type="text"
               id="customNameInput"
               maxlength="26"
-              placeholder="O escribe aquí tu nombre / iniciales bordadas (ej: QUIROGA)"
+              placeholder="O escribe aquí tu nombre / iniciales (ej: QUIROGA)"
             />
           </div>
 
-          <div class="upload-hint">Toca y arrastra con tu dedo sobre la bota para mover el bordado en vivo</div>
+          <span class="thread-selector-label">Elige el color del hilo (elimina el fondo y aplica el color):</span>
+          <div class="finish-pills" id="finishPills">
+            <button type="button" class="finish-btn" data-finish="negro">
+              <span class="thread-dot" style="background:#181818;"></span>
+              Negro
+            </button>
+            <button type="button" class="finish-btn active" data-finish="dorado">
+              <span class="thread-dot" style="background:#d4a238;"></span>
+              Dorado
+            </button>
+            <button type="button" class="finish-btn" data-finish="rojo">
+              <span class="thread-dot" style="background:#c62828;"></span>
+              Rojo
+            </button>
+            <button type="button" class="finish-btn" data-finish="azul">
+              <span class="thread-dot" style="background:#1565c0;"></span>
+              Azul
+            </button>
+            <button type="button" class="finish-btn" data-finish="gris">
+              <span class="thread-dot" style="background:#8d949e;"></span>
+              Gris
+            </button>
+          </div>
 
-          <!-- Vista previa táctil sincronizada con la bota limpia -->
+          <div class="upload-hint">Arrastra con tu dedo sobre la bota para ubicar el bordado</div>
+
           <div class="live-boot-stage" id="studioBootStage">
             <div class="stage-top-hint">
-              <span class="stage-pill">✋ Arrastra el bordado sobre la bota</span>
-              <span class="stage-coords" id="posCoordsLabel">Posición: X 38% · Y 34%</span>
+              <span class="stage-pill">✋ Arrastra el logo sobre la bota</span>
             </div>
             <img
               id="studioBaseBootImg"
@@ -2081,62 +1836,45 @@
               alt="Bota Ónix Sin Personalizar"
             />
             <div class="draggable-brand-overlay" id="studioLogoOverlay">
-              <img id="studioOverlayImg" src="" alt="Sello o logo" class="finish-gold" />
-              <span class="embroidery-text-badge text-finish-gold" id="studioOverlayText"></span>
+              <img id="studioOverlayImg" src="" alt="Sello o logo sin fondo" />
+              <span class="embroidery-text-badge" id="studioOverlayText"></span>
             </div>
           </div>
 
           <div class="leather-studio" id="leatherStudio">
             <div class="studio-header">
-              <strong id="logoFileName">Ajuste de bordado / grabado</strong>
-              <button type="button" class="remove-btn" id="removeLogoBtn">Limpiar todo</button>
+              <strong id="logoFileName">✓ Fondo eliminado · Hilo Dorado</strong>
+              <button type="button" class="remove-btn" id="removeLogoBtn">Quitar</button>
             </div>
-
-            <div class="finish-pills" id="finishPills">
-              <button type="button" class="finish-btn active" data-finish="gold">Hilo Dorado</button>
-              <button type="button" class="finish-btn" data-finish="white">Hilo Blanco</button>
-              <button type="button" class="finish-btn" data-finish="laser">Láser / Hierro</button>
-              <button type="button" class="finish-btn" data-finish="original">Original</button>
-            </div>
-
-            <label class="bg-clean-row" id="bgCleanRow" for="removeWhiteBgChk" style="display:none;">
-              <span>Quitar fondo blanco de la imagen subida</span>
-              <input type="checkbox" id="removeWhiteBgChk" />
-            </label>
 
             <div class="sliders-row">
               <div class="slider-item">
                 <label for="logoScaleRange">Tamaño (<span id="scaleValLabel">78</span>px)</label>
-                <input id="logoScaleRange" type="range" min="40" max="150" value="78" />
+                <input id="logoScaleRange" type="range" min="40" max="155" value="78" />
               </div>
               <div class="slider-item">
-                <label for="logoRotateRange">Inclinación (<span id="rotValLabel">-4</span>°)</label>
+                <label for="logoRotateRange">Girar (<span id="rotValLabel">-4</span>°)</label>
                 <input id="logoRotateRange" type="range" min="-35" max="35" value="-4" />
-              </div>
-              <div class="slider-item">
-                <label for="logoPosXRange">Horizontal (<span id="posXValLabel">38</span>%)</label>
-                <input id="logoPosXRange" type="range" min="15" max="82" value="38" />
-              </div>
-              <div class="slider-item">
-                <label for="logoPosYRange">Vertical (<span id="posYValLabel">34</span>%)</label>
-                <input id="logoPosYRange" type="range" min="14" max="74" value="34" />
               </div>
             </div>
 
-            <div class="studio-export-row">
-              <button type="button" class="btn btn-outline" id="savePatchMockupBtn" style="padding:9px; font-size:12px;">
-                📥 Guardar imagen de mi bota con el bordado
-              </button>
-            </div>
+            <button
+              type="button"
+              class="btn btn-gold"
+              id="shareLogoWaBtn"
+              style="margin-top:9px; padding:11px; font-size:13px;"
+            >
+              📲 Compartir foto de la bota con el logo en WhatsApp
+            </button>
           </div>
         </div>
 
         <!-- Aviso mostrado únicamente cuando NO está en Ónix Sin Personalizar -->
         <div class="locked-custom-notice" id="lockedCustomNotice">
           <strong>Ajuste de sello, logo y nombre exclusivo de Ónix Sin Personalizar</strong>
-          <span id="lockedNoticeText">En este apartado se muestran referencias ya terminadas del taller. Si deseas subir tu logo, sello o escribir tu nombre y moverlo sobre la bota, pasa al apartado Ónix Sin Personalizar.</span>
+          <span id="lockedNoticeText">En este apartado se muestran referencias ya terminadas del taller. Si deseas subir tu logo, quitarle el fondo y probarlo en hilo Negro, Dorado, Rojo, Azul o Gris, pasa a Ónix Sin Personalizar.</span>
           <button type="button" class="btn btn-leather" id="switchToCleanOnixBtn" style="margin-top:9px; padding:9px 12px; font-size:12px;">
-            Ir a Ónix Sin Personalizar para probar mi sello / logo / nombre
+            Ir a Ónix Sin Personalizar para probar mi logo
           </button>
         </div>
       </div>
@@ -2455,7 +2193,7 @@
       {
         name: "Ónix Sin Personalizar",
         modelMatch: "Ónix Sin Personalizar",
-        desc: "Apartado Ónix Sin Personalizar: bota limpia sin bordados previos. Úsala estándar o prueba y mueve tu sello, logo o nombre encima.",
+        desc: "Apartado Ónix Sin Personalizar: bota limpia sin bordados previos. Úsala estándar o prueba tu logo sin fondo en hilo Negro, Dorado, Rojo, Azul o Gris.",
         items: [
           {
             title: "Ónix Limpia Sin Personalizar",
@@ -2788,7 +2526,7 @@
     ];
 
     const catalogModels = [
-      { name: "Ónix Sin Personalizar", p1: 271000, p2: 291000, kind: "bota", album: "Ónix Sin Personalizar", note: "Bota limpia o para probar tu sello/logo/nombre" },
+      { name: "Ónix Sin Personalizar", p1: 271000, p2: 291000, kind: "bota", album: "Ónix Sin Personalizar", note: "Bota limpia o para probar tu logo en 5 hilos" },
       { name: "Ónix Personalizadas", p1: 291000, p2: 291000, kind: "bota", album: "Ónix Personalizadas", note: "Referencias con bordados del taller" },
       { name: "TS Horus", p1: 381000, p2: 381000, kind: "bota", album: "", note: "Cuero genuino de alta presencia" },
       { name: "TS Trevor Puro Coleo", p1: 381000, p2: 381000, kind: "bota", album: "TS Trevor Puro Coleo", note: "Costuras reforzadas y porte llanero de coleo" },
@@ -2805,11 +2543,13 @@
       { name: "Cotizas", p1: 121000, p2: 121000, kind: "cotiza", album: "", note: "Tradición llanera ligera en cuero" }
     ];
 
-    const finishLabels = {
-      gold: "Bordado Hilo Dorado",
-      white: "Bordado Hilo Blanco",
-      laser: "Grabado Láser / Hierro",
-      original: "Diseño Original"
+    /* 5 Hilos: Negro, Dorado, Rojo, Azul, Gris */
+    const threadConfigs = {
+      negro:  { label: "Hilo Negro",  rgb: { r: 22,  g: 22,  b: 24 },  hex: "#181818", textShadow: "0 1px 2px rgba(255,255,255,0.65)" },
+      dorado: { label: "Hilo Dorado", rgb: { r: 222, g: 168, b: 54 },  hex: "#e2aa36", textShadow: "0 1px 2px rgba(20,10,4,0.95)" },
+      rojo:   { label: "Hilo Rojo",   rgb: { r: 204, g: 34,  b: 34 },  hex: "#cc2222", textShadow: "0 1px 2px rgba(20,10,4,0.9)" },
+      azul:   { label: "Hilo Azul",   rgb: { r: 26,  g: 102, b: 204 }, hex: "#1a66cc", textShadow: "0 1px 2px rgba(20,10,4,0.9)" },
+      gris:   { label: "Hilo Gris",   rgb: { r: 162, g: 170, b: 180 }, hex: "#a2aab4", textShadow: "0 1px 2px rgba(20,10,4,0.95)" }
     };
 
     let currentAlbumIdx = 0;
@@ -2825,7 +2565,7 @@
     let rawLogoDataUrl = "";
     let processedLogoDataUrl = "";
     let customEmbroideryName = "";
-    let currentFinish = "gold";
+    let currentThread = "dorado";
 
     let brandPosX = 38;
     let brandPosY = 34;
@@ -2859,7 +2599,6 @@
     const studioLogoOverlay = document.getElementById("studioLogoOverlay");
     const studioOverlayImg = document.getElementById("studioOverlayImg");
     const studioOverlayText = document.getElementById("studioOverlayText");
-    const posCoordsLabel = document.getElementById("posCoordsLabel");
 
     const titleEl = document.getElementById("photoTitle");
     const toneEl = document.getElementById("photoTone");
@@ -2901,17 +2640,11 @@
     const leatherStudio = document.getElementById("leatherStudio");
     const logoFileName = document.getElementById("logoFileName");
     const removeLogoBtn = document.getElementById("removeLogoBtn");
-    const bgCleanRow = document.getElementById("bgCleanRow");
-    const removeWhiteBgChk = document.getElementById("removeWhiteBgChk");
     const logoScaleRange = document.getElementById("logoScaleRange");
     const logoRotateRange = document.getElementById("logoRotateRange");
-    const logoPosXRange = document.getElementById("logoPosXRange");
-    const logoPosYRange = document.getElementById("logoPosYRange");
     const scaleValLabel = document.getElementById("scaleValLabel");
     const rotValLabel = document.getElementById("rotValLabel");
-    const posXValLabel = document.getElementById("posXValLabel");
-    const posYValLabel = document.getElementById("posYValLabel");
-    const savePatchMockupBtn = document.getElementById("savePatchMockupBtn");
+    const shareLogoWaBtn = document.getElementById("shareLogoWaBtn");
 
     const addToCartBtn = document.getElementById("addToCartBtn");
     const copyQuoteBtn = document.getElementById("copyQuoteBtn");
@@ -2932,6 +2665,123 @@
       return Boolean(processedLogoDataUrl || customEmbroideryName.trim().length > 0);
     }
 
+    /* Elimina automáticamente el fondo (blanco, claro o sólido de esquina) y tiñe el logo al hilo elegido */
+    function processLogoRemoveBgAndColor(dataUrl, threadKey, callback) {
+      if (!dataUrl) {
+        callback("");
+        return;
+      }
+      const tCfg = threadConfigs[threadKey] || threadConfigs.dorado;
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, c.width, c.height);
+        const d = imgData.data;
+        const w = c.width;
+        const h = c.height;
+
+        // Muestrear las 4 esquinas para detectar el color del fondo
+        const sampleCoords = [
+          [1, 1],
+          [Math.max(0, w - 2), 1],
+          [1, Math.max(0, h - 2)],
+          [Math.max(0, w - 2), Math.max(0, h - 2)]
+        ];
+        let sumR = 0, sumG = 0, sumB = 0, count = 0;
+        sampleCoords.forEach(([sx, sy]) => {
+          const idx = (sy * w + sx) * 4;
+          if (d[idx + 3] > 180) {
+            sumR += d[idx];
+            sumG += d[idx + 1];
+            sumB += d[idx + 2];
+            count++;
+          }
+        });
+
+        const hasCornerBg = count > 0;
+        const bgR = hasCornerBg ? sumR / count : 255;
+        const bgG = hasCornerBg ? sumG / count : 255;
+        const bgB = hasCornerBg ? sumB / count : 255;
+        const bgLum = 0.299 * bgR + 0.587 * bgG + 0.114 * bgB;
+        const isDarkBg = bgLum < 110;
+
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i];
+          const g = d[i + 1];
+          const b = d[i + 2];
+          const a = d[i + 3];
+
+          if (a < 20) {
+            d[i + 3] = 0;
+            continue;
+          }
+
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const sat = Math.max(r, g, b) - Math.min(r, g, b);
+          const distCorner = hasCornerBg
+            ? Math.hypot(r - bgR, g - bgG, b - bgB)
+            : 999;
+
+          let alphaFactor = 1;
+
+          if (isDarkBg) {
+            if (distCorner < 48) {
+              alphaFactor = 0;
+            } else if (distCorner < 72) {
+              alphaFactor = (distCorner - 48) / 24;
+            }
+          } else {
+            // Eliminar fondo blanco/claro o color de fondo detectado en esquinas
+            if (distCorner < 56 || (lum > 224 && sat < 34)) {
+              alphaFactor = 0;
+            } else if (distCorner < 80) {
+              alphaFactor = (distCorner - 56) / 24;
+            } else if (lum > 205 && sat < 38) {
+              alphaFactor = Math.max(0, (224 - lum) / 19);
+            }
+          }
+
+          const finalAlpha = Math.round(a * alphaFactor);
+          if (finalAlpha <= 8) {
+            d[i + 3] = 0;
+            continue;
+          }
+
+          // Conservar matices internos del diseño en el color del hilo seleccionado
+          const detailNorm = isDarkBg ? (lum / 255) : (1 - lum / 255);
+          const shade = 0.78 + 0.32 * Math.max(0, Math.min(1, detailNorm));
+
+          d[i] = Math.min(255, Math.round(tCfg.rgb.r * shade));
+          d[i + 1] = Math.min(255, Math.round(tCfg.rgb.g * shade));
+          d[i + 2] = Math.min(255, Math.round(tCfg.rgb.b * shade));
+          d[i + 3] = finalAlpha;
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        callback(c.toDataURL("image/png"));
+      };
+      img.src = dataUrl;
+    }
+
+    function refreshLogoSources() {
+      if (!rawLogoDataUrl) {
+        processedLogoDataUrl = "";
+        syncBrandOverlays();
+        updateQuote();
+        return;
+      }
+      processLogoRemoveBgAndColor(rawLogoDataUrl, currentThread, (cleanColoredUrl) => {
+        processedLogoDataUrl = cleanColoredUrl;
+        syncBrandOverlays();
+        updateQuote();
+      });
+    }
+
     function syncStudioAvailability() {
       const allowed = isCleanOnixActive();
       const [modelName] = modelSelect.value.split("|");
@@ -2946,8 +2796,8 @@
         logoUploadBox.style.display = "none";
         lockedCustomNotice.style.display = "block";
         lockedNoticeText.textContent = modelName === "Ónix Personalizadas"
-          ? "Estás en el apartado Ónix Personalizadas (muestras ya bordadas del taller). Para subir tu sello, logo o escribir tu nombre y moverlo sobre la bota, pasa al apartado Ónix Sin Personalizar."
-          : `Estás cotizando ${modelName}. La herramienta interactiva para ajustar sello, logo o nombre sobre la bota es exclusiva del apartado Ónix Sin Personalizar.`;
+          ? "Estás en el apartado Ónix Personalizadas (muestras ya bordadas del taller). Para subir tu logo, quitarle el fondo y probarlo en hilo Negro, Dorado, Rojo, Azul o Gris, pasa a Ónix Sin Personalizar."
+          : `Estás cotizando ${modelName}. El probador de logo sin fondo y colores de hilo es exclusivo del apartado Ónix Sin Personalizar.`;
       }
 
       syncBrandOverlays();
@@ -2959,12 +2809,10 @@
       const cleanName = customEmbroideryName.trim();
       const hasText = cleanName.length > 0;
       const active = allowed && (hasImg || hasText);
+      const tCfg = threadConfigs[currentThread] || threadConfigs.dorado;
 
-      leatherStudio.style.display = (allowed && (hasImg || hasText)) ? "block" : "none";
-      bgCleanRow.style.display = hasImg ? "flex" : "none";
-
-      const imgClass = `finish-${currentFinish}`;
-      const textClass = `embroidery-text-badge text-finish-${currentFinish}`;
+      leatherStudio.style.display = active ? "block" : "none";
+      logoFileName.textContent = `✓ Fondo eliminado · ${tCfg.label}`;
 
       [
         { box: bootLogoOverlay, img: bootOverlayImg, txt: bootOverlayText },
@@ -2982,7 +2830,6 @@
         if (hasImg) {
           img.style.display = "block";
           img.src = processedLogoDataUrl;
-          img.className = imgClass;
           img.style.width = `${brandScalePx}px`;
           img.style.height = `${brandScalePx}px`;
         } else {
@@ -2992,7 +2839,8 @@
         if (hasText) {
           txt.style.display = "block";
           txt.textContent = cleanName;
-          txt.className = textClass;
+          txt.style.color = tCfg.hex;
+          txt.style.textShadow = tCfg.textShadow;
           txt.style.fontSize = `${Math.max(11, Math.round(brandScalePx * 0.22))}px`;
         } else {
           txt.style.display = "none";
@@ -3000,18 +2848,13 @@
       });
 
       mainDragHint.style.display = active ? "inline-block" : "none";
-      posCoordsLabel.textContent = `Posición: X ${Math.round(brandPosX)}% · Y ${Math.round(brandPosY)}%`;
       scaleValLabel.textContent = brandScalePx;
       rotValLabel.textContent = brandRotateDeg;
-      posXValLabel.textContent = Math.round(brandPosX);
-      posYValLabel.textContent = Math.round(brandPosY);
       logoScaleRange.value = brandScalePx;
       logoRotateRange.value = brandRotateDeg;
-      logoPosXRange.value = Math.round(brandPosX);
-      logoPosYRange.value = Math.round(brandPosY);
     }
 
-    /* Arrastrar sello/logo/nombre directamente con dedo o mouse sobre la bota */
+    /* Arrastrar logo/nombre directamente con dedo o mouse sobre la bota */
     let isDraggingBrand = false;
 
     function enableBrandDragging(containerEl, overlayEl) {
@@ -3041,9 +2884,7 @@
       }, { passive: false });
 
       window.addEventListener("touchend", () => {
-        if (isDraggingBrand) {
-          isDraggingBrand = false;
-        }
+        isDraggingBrand = false;
       });
 
       overlayEl.addEventListener("mousedown", (e) => {
@@ -3059,9 +2900,7 @@
       });
 
       window.addEventListener("mouseup", () => {
-        if (isDraggingBrand) {
-          isDraggingBrand = false;
-        }
+        isDraggingBrand = false;
       });
     }
 
@@ -3265,41 +3104,6 @@
       catalogTable.appendChild(row);
     });
 
-    function processLogoImage(dataUrl, stripWhite, callback) {
-      if (!stripWhite) {
-        callback(dataUrl);
-        return;
-      }
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = img.naturalWidth;
-        c.height = img.naturalHeight;
-        const ctx = c.getContext("2d");
-        ctx.drawImage(img, 0, 0);
-        const imgData = ctx.getImageData(0, 0, c.width, c.height);
-        const d = imgData.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const r = d[i], g = d[i + 1], b = d[i + 2];
-          if (r > 230 && g > 230 && b > 230) {
-            d[i + 3] = 0;
-          }
-        }
-        ctx.putImageData(imgData, 0, 0);
-        callback(c.toDataURL("image/png"));
-      };
-      img.src = dataUrl;
-    }
-
-    function refreshLogoSources() {
-      if (!rawLogoDataUrl) return;
-      processLogoImage(rawLogoDataUrl, removeWhiteBgChk.checked, (finalUrl) => {
-        processedLogoDataUrl = finalUrl;
-        syncBrandOverlays();
-        updateQuote();
-      });
-    }
-
     function syncLeatherShowcaseCard() {
       applyImgFallbackList(leatherSwatchImg, expandFilenameVariants(selectedLeather.imgPrimary));
       leatherSwatchImg.alt = `Ficha ${selectedLeather.name} — Terra Sabana`;
@@ -3416,12 +3220,9 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         rawLogoDataUrl = ev.target.result;
-        logoFileName.textContent = `Sello/Logo: ${file.name}`;
         logoTriggerBtn.textContent = "🔄 Cambiar imagen de sello / logo";
         setCustomMode(true);
         refreshLogoSources();
-        syncBrandOverlays();
-        updateQuote();
       };
       reader.readAsDataURL(file);
     });
@@ -3444,22 +3245,25 @@
       customEmbroideryName = "";
       customNameInput.value = "";
       logoFileInput.value = "";
-      logoTriggerBtn.textContent = "📎 Subir imagen de mi sello / logo / hierro";
+      logoTriggerBtn.textContent = "📎 Subir imagen de mi sello / logo (quita el fondo automático)";
       setCustomMode(false);
       syncBrandOverlays();
       updateQuote();
     };
 
-    removeWhiteBgChk.addEventListener("change", refreshLogoSources);
-
+    /* Al elegir Negro, Dorado, Rojo, Azul o Gris: elimina el fondo y colorea el logo al instante */
     document.querySelectorAll("#finishPills .finish-btn").forEach((btn) => {
       btn.onclick = () => {
-        currentFinish = btn.dataset.finish;
+        currentThread = btn.dataset.finish;
         document.querySelectorAll("#finishPills .finish-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.finish === currentFinish);
+          b.classList.toggle("active", b.dataset.finish === currentThread);
         });
-        syncBrandOverlays();
-        updateQuote();
+        if (rawLogoDataUrl) {
+          refreshLogoSources();
+        } else {
+          syncBrandOverlays();
+          updateQuote();
+        }
       };
     });
 
@@ -3473,17 +3277,8 @@
       syncBrandOverlays();
       updateQuote();
     });
-    logoPosXRange.addEventListener("input", () => {
-      brandPosX = Number(logoPosXRange.value);
-      syncBrandOverlays();
-      updateQuote();
-    });
-    logoPosYRange.addEventListener("input", () => {
-      brandPosY = Number(logoPosYRange.value);
-      syncBrandOverlays();
-      updateQuote();
-    });
 
+    /* Genera la imagen PNG de la bota con el logo sin fondo puesto para compartir en WhatsApp */
     function buildBootMockupFile() {
       return new Promise((resolve) => {
         const baseImg = document.getElementById("studioBaseBootImg");
@@ -3499,6 +3294,7 @@
           const cx = (brandPosX / 100) * canvas.width;
           const cy = (brandPosY / 100) * canvas.height;
           const rad = (brandRotateDeg * Math.PI) / 180;
+          const tCfg = threadConfigs[currentThread] || threadConfigs.dorado;
 
           const finishRender = (logoImageObj) => {
             ctx.save();
@@ -3507,19 +3303,14 @@
 
             let offsetY = 0;
             if (logoImageObj) {
-              if (currentFinish === "gold") {
-                ctx.filter = "grayscale(100%) brightness(125%) sepia(100%) saturate(420%) hue-rotate(6deg)";
-              } else if (currentFinish === "white") {
-                ctx.filter = "grayscale(100%) brightness(220%) contrast(140%)";
-              } else if (currentFinish === "laser") {
-                ctx.filter = "grayscale(100%) contrast(165%) brightness(42%) sepia(60%)";
-              }
-              const targetSize = brandScalePx * 1.45;
+              const targetSize = brandScalePx * 1.48;
               const ratio = Math.min(targetSize / logoImageObj.naturalWidth, targetSize / logoImageObj.naturalHeight);
               const w = logoImageObj.naturalWidth * ratio;
               const h = logoImageObj.naturalHeight * ratio;
+              ctx.shadowColor = "rgba(0,0,0,0.45)";
+              ctx.shadowBlur = 3;
               ctx.drawImage(logoImageObj, -w / 2, -h / 2, w, h);
-              ctx.filter = "none";
+              ctx.shadowBlur = 0;
               offsetY = h / 2 + 18;
             }
 
@@ -3528,26 +3319,23 @@
               ctx.font = `bold ${Math.max(16, Math.round(brandScalePx * 0.32))}px Georgia, serif`;
               ctx.textAlign = "center";
               ctx.textBaseline = "middle";
-              if (currentFinish === "gold") ctx.fillStyle = "#e9b949";
-              else if (currentFinish === "white") ctx.fillStyle = "#ffffff";
-              else if (currentFinish === "laser") ctx.fillStyle = "#2b170b";
-              else ctx.fillStyle = "#4b2e1b";
-              ctx.shadowColor = "rgba(0,0,0,0.75)";
+              ctx.fillStyle = tCfg.hex;
+              ctx.shadowColor = currentThread === "negro" ? "rgba(255,255,255,0.65)" : "rgba(0,0,0,0.8)";
               ctx.shadowBlur = 3;
               ctx.fillText(cleanText, 0, offsetY);
             }
             ctx.restore();
 
-            ctx.fillStyle = "#4b2e1b";
+            ctx.fillStyle = "#462a18";
             ctx.font = "bold 18px Georgia, serif";
-            ctx.fillText(`Terra Sabana · ${selectedLeather.name} · ${finishLabels[currentFinish]}`, 24, canvas.height - 22);
+            ctx.fillText(`Terra Sabana · ${selectedLeather.name} · ${tCfg.label}`, 24, canvas.height - 22);
 
             canvas.toBlob((blob) => {
               if (!blob) {
                 resolve(null);
                 return;
               }
-              resolve(new File([blob], "bota-onix-personalizada-terra-sabana.png", { type: "image/png" }));
+              resolve(new File([blob], "bota-onix-logo-terra-sabana.png", { type: "image/png" }));
             }, "image/png");
           };
 
@@ -3575,14 +3363,41 @@
       });
     }
 
-    savePatchMockupBtn.onclick = async () => {
+    async function shareBootMockupWithWhatsApp() {
       const mockupFile = await buildBootMockupFile();
-      if (!mockupFile) return;
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(mockupFile);
-      link.download = mockupFile.name;
-      link.click();
-    };
+      const quoteMsg = buildWhatsAppMessage();
+      if (!mockupFile) {
+        window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(quoteMsg)}`, "_blank", "noopener");
+        return;
+      }
+
+      if (navigator.canShare && navigator.canShare({ files: [mockupFile] })) {
+        try {
+          await navigator.share({
+            files: [mockupFile],
+            title: "Cotización Terra Sabana",
+            text: quoteMsg
+          });
+          waSendStatus.textContent = "✓ Imagen con logo y cotización compartidas.";
+          return;
+        } catch (_) {}
+      }
+
+      // Respaldo automático: descarga la imagen compuesta y abre directo el chat de WhatsApp
+      const dlLink = document.createElement("a");
+      dlLink.href = URL.createObjectURL(mockupFile);
+      dlLink.download = mockupFile.name;
+      dlLink.click();
+
+      waSendStatus.textContent = "Imagen guardada. Abriendo chat directo de Terra Sabana (+57 312 596 2533)...";
+      const directUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(quoteMsg)}`;
+      const opened = window.open(directUrl, "_blank", "noopener");
+      if (!opened) {
+        window.location.href = directUrl;
+      }
+    }
+
+    shareLogoWaBtn.onclick = shareBootMockupWithWhatsApp;
 
     function syncTiers() {
       const [modelName, p1Str, p2Str] = modelSelect.value.split("|");
@@ -3617,6 +3432,7 @@
       const photoItem = alb.items[currentPhotoIdx];
       const photoUrl = baseUrl + encodeURI(photoItem.img);
       const allowedBrand = isCleanOnixActive();
+      const tCfg = threadConfigs[currentThread] || threadConfigs.dorado;
 
       return {
         modelName,
@@ -3633,9 +3449,9 @@
         notes: notesInput.value.trim(),
         logoName: (allowedBrand && uploadedLogoFile) ? uploadedLogoFile.name : "",
         customName: (allowedBrand && customEmbroideryName.trim()) ? customEmbroideryName.trim().toUpperCase() : "",
-        logoFinish: (allowedBrand && hasActiveBrandDesign()) ? finishLabels[currentFinish] : "",
+        logoFinish: (allowedBrand && hasActiveBrandDesign()) ? tCfg.label : "",
         logoPlacement: (allowedBrand && hasActiveBrandDesign())
-          ? `X ${Math.round(brandPosX)}%, Y ${Math.round(brandPosY)}%, Tamaño ${brandScalePx}px, Ángulo ${brandRotateDeg}°`
+          ? `X ${Math.round(brandPosX)}%, Y ${Math.round(brandPosY)}%, Tamaño ${brandScalePx}px`
           : "",
         photoTitle: photoItem.title,
         photoUrl
@@ -3665,9 +3481,9 @@
         lines.push(`• Acabado de cierre: ${it.zip}`);
         lines.push(`• Tiempo de taller: ${it.days}`);
         lines.push(`• Precio: ${fmt(it.price)}`);
-        if (it.logoName) lines.push(`• Imagen sello/logo: ${it.logoName}`);
+        if (it.logoName) lines.push(`• Logo / sello adjunto: ${it.logoName}`);
         if (it.customName) lines.push(`• Nombre/iniciales bordadas: ${it.customName}`);
-        if (it.logoFinish) lines.push(`• Acabado bordado/grabado: ${it.logoFinish} (${it.logoPlacement})`);
+        if (it.logoFinish) lines.push(`• Color de hilo: ${it.logoFinish} (${it.logoPlacement})`);
         if (it.notes) lines.push(`• Nota: ${it.notes}`);
         lines.push(`• Imagen de referencia (${it.photoTitle}): ${it.photoUrl}`);
         lines.push("");
@@ -3706,7 +3522,7 @@
         const parts = [];
         if (cfg.logoName) parts.push(`Logo: ${cfg.logoName}`);
         if (cfg.customName) parts.push(`Nombre: "${cfg.customName}"`);
-        brandSummaryLine = `<strong>Personalización:</strong> ${parts.join(" + ")} · <em>${cfg.logoFinish} (${cfg.logoPlacement})</em><br>`;
+        brandSummaryLine = `<strong>Personalización:</strong> ${parts.join(" + ")} · <em>${cfg.logoFinish}</em><br>`;
       }
 
       summaryBox.innerHTML = `
@@ -3724,16 +3540,22 @@
       syncDirectWhatsAppHref();
     }
 
-    /* Envío 100% directo al chat de WhatsApp de Terra Sabana (+57 312 596 2533) */
-    sendWaQuoteBtn.addEventListener("click", (e) => {
+    /* Envío directo al chat de WhatsApp (+57 312 596 2533) */
+    sendWaQuoteBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
       syncDirectWhatsAppHref();
       const targetUrl = sendWaQuoteBtn.href;
+
+      if (isCleanOnixActive() && hasActiveBrandDesign()) {
+        await shareBootMockupWithWhatsApp();
+        return;
+      }
+
       waSendStatus.textContent = "Abriendo chat directo con Terra Sabana (+57 312 596 2533)...";
       const opened = window.open(targetUrl, "_blank", "noopener");
       if (!opened) {
         window.location.href = targetUrl;
       }
-      e.preventDefault();
     });
 
     function renderCart() {
