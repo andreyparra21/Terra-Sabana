@@ -1481,6 +1481,10 @@ const cierresDe = () => CIERRES;
 const SIN_MINI = [];
 const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini/');
 const fotoEn = (p, cuero, suela) => p.fotosSuela?.[suela]?.[cuero] || p.fotos?.[cuero] || p.img;
+/* Foto que estaba viendo el cliente al elegir. Cada una tiene su página corta en r/ con vista previa,
+   por eso la imagen aparece en WhatsApp. Si agregas una foto nueva hay que crear también su página en r/ */
+const fotoItem = i => i.foto || fotoEn(producto(i.id), i.cuero, i.suela);
+const enlaceFoto = i => URL_TIENDA + 'r/' + fotoItem(i).replace(/^img\/|\.webp$/g, '');
 const precioDe = i => { const p = producto(i.id); return i.custom ? p.personalizado : p.estandar; };
 
 /* Regla de pago en un solo lugar: la usan el pedido, la cotización, el dock y el mensaje */
@@ -1884,7 +1888,7 @@ function confirmarPedido(form, items, pago, alTerminar) {
     try {
       const j = await mandar({
         tipo: 'pedido', acepta: true, web: form.elements.web.value, datos: { ...estado.datos }, imagenes,
-        items: items.map(i => ({ modelo: producto(i.id).nombre, talla: i.talla, cant: i.cant, cuero: i.cuero, suela: i.suela || 'Suela del modelo', cierre: i.cierre || 'Cierre del modelo', horma: i.horma, custom: i.custom, diseno: i.diseno, nota: i.nota, valor: precioDe(i) * i.cant })),
+        items: items.map(i => ({ modelo: producto(i.id).nombre, talla: i.talla, cant: i.cant, cuero: i.cuero, suela: i.suela || 'Suela del modelo', cierre: i.cierre || 'Cierre del modelo', horma: i.horma, custom: i.custom, diseno: i.diseno, nota: i.nota, foto: enlaceFoto(i), valor: precioDe(i) * i.cant })),
         total: c.total, anticipo: c.anticipo, modalidad: c.contra ? 'Contraentrega' : 'Fabricación'
       });
       semilla = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -1909,10 +1913,20 @@ function mostrarListo(numero, items, c) {
 }
 
 /* Envía y deja siempre a la vista otra salida por si WhatsApp no se abre */
-function enviarPedido(form, texto) {
-  const caja = $('.respaldo', form);
+function enviarPedido(form, texto, items = []) {
+  const caja = $('.respaldo', form), diseno = items.map(i => estado.imagenes?.[i.diseno]).find(Boolean);
   caja.innerHTML = `<p>¿No se abrió WhatsApp?</p><div class="acciones"><a class="btn" href="${enlaceWA(texto)}">Abrir WhatsApp</a><button class="btn" type="button">Copiar pedido</button></div>`;
-  $('button', caja).onclick = async () => {
+  if (diseno) {
+    /* El logo que hizo el cliente no está en internet: se comparte como imagen con un toque */
+    caja.insertAdjacentHTML('afterbegin', '<p><strong>Falta un paso:</strong> envía también la imagen de tu diseño a Terra Sabana.</p><button class="btn btn-cuero" type="button" data-diseno>Enviar imagen de mi diseño</button>');
+    $('[data-diseno]', caja).onclick = async () => {
+      const blob = await (await fetch(diseno)).blob(), file = new File([blob], 'mi-diseno-terra-sabana.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (x) { if (x.name === 'AbortError') return; } }
+      const a = document.createElement('a'); a.href = diseno; a.download = file.name; document.body.append(a); a.click(); a.remove();
+      avisar('Imagen guardada. Adjúntala en WhatsApp.');
+    };
+  }
+  $('button:not([data-diseno])', caja).onclick = async () => {
     try { await navigator.clipboard.writeText(texto); avisar('Pedido copiado. Pégalo en WhatsApp.'); }
     catch (x) { prompt('Copia tu pedido:', texto); }
   };
@@ -1926,7 +1940,7 @@ function leerPedido() {
   const custom = !!p.siempreCustom || f.get('version') === 'custom';
   return {
     id: p.id, talla: +f.get('talla'), cuero: f.get('cuero'), suela: f.get('suela') || '', cierre: f.get('cierre') || '', horma: f.get('horma'),
-    custom, nota: custom ? String(f.get('nota') || '').trim() : '', diseno: custom && p.estudio ? estado.diseno : '', cant: cantidad(f.get('cant'))
+    custom, nota: custom ? String(f.get('nota') || '').trim() : '', diseno: custom && p.estudio ? estado.diseno : '', foto: $('.foto-pedido img')?.getAttribute('src') || '', cant: cantidad(f.get('cant'))
   };
 }
 
@@ -1956,7 +1970,7 @@ function actualizarPedido() {
 const detalle = i => [`Talla ${i.talla}`, i.cuero, i.suela, i.cierre, i.horma].filter(Boolean).map(esc).join(' · ');
 
 function agregar(i) {
-  const clave = x => JSON.stringify([x.id, x.talla, x.cuero, x.suela, x.cierre, x.horma, x.custom, x.nota, x.diseno]);
+  const clave = x => JSON.stringify([x.id, x.talla, x.cuero, x.suela, x.cierre, x.horma, x.custom, x.nota, x.diseno, x.foto]);
   const igual = estado.carrito.find(x => clave(x) === clave(i));
   if (igual) igual.cant = cantidad(igual.cant + i.cant); else estado.carrito.push(i);
   sincronizar();
@@ -1978,7 +1992,7 @@ function pintarCarrito() {
   $('#carItems').innerHTML = hay ? estado.carrito.map((i, n) => {
     const p = producto(i.id);
     return `<article class="item" data-n="${n}">
-      <figure class="foto">${fotoDe(p, i.cuero, i.suela)}</figure>
+      <figure class="foto"><img src="${mini(fotoItem(i))}" alt="${esc(p.nombre)}" width="520" height="520" loading="lazy" decoding="async"></figure>
       <div class="grupo" style="gap:6px">
         <h3>${esc(p.nombre)}</h3>
         <p>${detalle(i)}</p>
@@ -2011,7 +2025,7 @@ function mensaje(items, pago) {
       `Talla: ${i.talla} | Pares: ${i.cant}`, i.cuero, ...(i.suela ? [i.suela] : []), ...(i.cierre ? [`Cierre: ${i.cierre}`] : []), `Horma: ${i.horma}`);
     if (i.diseno) l.push(`Bordado: ${i.diseno}`);
     if (i.nota) l.push(`Nota: ${i.nota}`);
-    l.push(`Valor: ${cop(precioDe(i) * i.cant)}`, '');
+    l.push(`Valor: ${cop(precioDe(i) * i.cant)}`, `Foto: ${enlaceFoto(i)}`, '');
   });
   l.push(`*Total: ${cop(c.total)}*`);
   if (c.contra) l.push('Modalidad: Contraentrega (1 par estándar)', `Anticipo aproximado: ${cop(c.anticipo)}`, `Saldo aproximado al recibir: ${cop(c.saldo)}`);
@@ -2164,7 +2178,7 @@ $('#formPedido').addEventListener('submit', e => {
   if (!validar(e.target)) return;
   const i = leerPedido(), pago = e.target.elements.pago.value;
   if (RECEPTOR) confirmarPedido(e.target, [i], pago, () => { estado.diseno = ''; });
-  else { medir('pedido', producto(i.id), calcular([i], pago).total); enviarPedido(e.target, mensaje([i], pago)); }
+  else { medir('pedido', producto(i.id), calcular([i], pago).total); enviarPedido(e.target, mensaje([i], pago), [i]); }
 });
 $('#formCarrito').addEventListener('change', e => {
   if (e.target.name === 'pago') { estado.pago = e.target.value; sincronizar(); $('#carPago input:checked').focus(); }
@@ -2174,7 +2188,7 @@ $('#formCarrito').addEventListener('submit', e => {
   e.preventDefault();
   if (!estado.carrito.length || !validar(e.target)) return;
   if (RECEPTOR) confirmarPedido(e.target, [...estado.carrito], estado.pago, () => { estado.carrito = []; sincronizar(); });
-  else { medir('pedido', null, calcular(estado.carrito, estado.pago).total); enviarPedido(e.target, mensaje(estado.carrito, estado.pago)); }
+  else { medir('pedido', null, calcular(estado.carrito, estado.pago).total); enviarPedido(e.target, mensaje(estado.carrito, estado.pago), estado.carrito); }
 });
 
 /* Tema claro / oscuro */
@@ -2613,8 +2627,8 @@ function crearEstudio() {
     if (capas.logo.lienzo) partes.push(`${capas.logo.nombre === 'Logo propio' ? 'Logo propio' : 'Figura ' + capas.logo.nombre} en hilo ${capas.logo.hilo[0]}`);
     if (t.lienzo) partes.push(`Texto "${t.contenido.replace(/\n/g, ' / ')}" en letra ${t.fuente}, hilo ${t.hilo[0]}`);
     estado.diseno = partes.join('. ');
-    /* Con el receptor activo, la imagen viaja con el pedido: el cliente no tiene que adjuntarla */
-    if (RECEPTOR) try { (estado.imagenes ||= {})[estado.diseno] = componer().toDataURL('image/jpeg', .82); } catch (e) {}
+    /* Se guarda la imagen del diseño para mandarla con el pedido */
+    try { (estado.imagenes ||= {})[estado.diseno] = componer().toDataURL('image/jpeg', .82); } catch (e) {}
     estado.borrador = { ...estado.borrador, custom: true, cuero };
     if (estado.borrador.id) history.back();                    /* venía del pedido: regresa a él con el diseño puesto */
     else { const b = estado.borrador; estado.borrador = null; abrirPedido(onix.id, b, true); }
