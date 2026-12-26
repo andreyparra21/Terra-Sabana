@@ -332,6 +332,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 .guias { display: grid; gap: 36px 24px; margin-top: 44px; }
 .guia { display: grid; gap: 16px; align-content: start; }
 .guia h3 { font-size: 26px; }
+.solo-onix { margin-top: -12px; font-size: 15px; }
 .usar { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 
 /* ==================================================================
@@ -846,9 +847,9 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       </div>
     </div>
     <div class="guias">
-      <div class="guia rev"><h3>Suela</h3><div id="matSuelas"></div></div>
-      <div class="guia rev"><h3>Cierre</h3><div id="matCierres"></div></div>
-      <div class="guia rev"><h3>Horma</h3><div id="matHormas"></div></div>
+      <div class="guia rev"><h3>Suela</h3><p class="suave solo-onix">Solo en la Ónix</p><div id="matSuelas"></div></div>
+      <div class="guia rev"><h3>Cierre</h3><p class="suave solo-onix">Solo en la Ónix</p><div id="matCierres"></div></div>
+      <div class="guia rev"><h3>Horma</h3><p class="suave solo-onix">En todos los modelos</p><div id="matHormas"></div></div>
     </div>
     <div class="usar">
       <a class="btn btn-cuero" href="#catalogo">Elegir modelo</a>
@@ -889,7 +890,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       </div>
     </div>
     <ol class="pasos rev">
-      <li><h3>Elige modelo y talla</h3><p>Toca «Pedir rápido» y marca talla, cuero, suela y cierre. En la Ónix puedes probar tu logo.</p></li>
+      <li><h3>Elige modelo y talla</h3><p>Toca «Pedir rápido» y marca talla, cuero y horma. En la Ónix también eliges suela, cierre y puedes probar tu logo.</p></li>
       <li><h3>Envía por WhatsApp</h3><p>El pedido se escribe solo, con el total y el anticipo. Tú solo lo envías.</p></li>
       <li><h3>Lo hacemos y sale</h3><p>En 8 a 10 días hábiles está listo y lo despachamos por Inter Rapidísimo.</p></li>
     </ol>
@@ -1302,7 +1303,7 @@ const cantidad = v => Math.min(99, Math.max(1, parseInt(v, 10) || 1));
 /* La cédula NO se guarda en el navegador: solo vive mientras la página está abierta */
 const guardados = leer('ts-datos', {});
 const estado = {
-  carrito: leer('ts-carrito', []).filter(i => i && producto(i.id)).map(i => ({ ...i, cant: cantidad(i.cant) })),
+  carrito: leer('ts-carrito', []).filter(i => i && producto(i.id)).map(i => ({ ...i, cant: cantidad(i.cant), ...(producto(i.id).cat === 'onix' ? {} : { suela: '', cierre: '' }) })),
   datos: { nombre: String(guardados.nombre || ''), ciudad: String(guardados.ciudad || ''), cedula: '', celular: String(guardados.celular || ''), direccion: '', correo: '' },
   pago: 'fabricacion',
   gustos: {},          /* lo marcado en la sección de materiales */
@@ -1311,6 +1312,8 @@ const estado = {
   borrador: null
 };
 
+/* La suela y el cierre solo se escogen en la Ónix; los demás modelos los traen fijos */
+const eligeAcabado = p => p.cat === 'onix';
 const suelasDe = p => p.cat === 'cotizas' ? [SUELAS[2]] : SUELAS.slice(0, 2);
 const cierresDe = p => p.sinCierre ? [CIERRES[2]] : CIERRES;
 /* Versión liviana de cada foto (carpeta img/mini). Si agregas una foto sin versión mini, anótala aquí */
@@ -1530,7 +1533,7 @@ $('#limpiar').addEventListener('click', () => { $('#buscar').value = ''; categor
    ================================================================== */
 function pintarMateriales() {
   $('#matCueros').innerHTML = CUEROS.map(c => muestra('mat-cuero', c.nombre, c.hex, c.nombre === 'Cuero Coñac')).join('');
-  $('#matSuelas').innerHTML = grupoFoto('mat-suela', 'suela', SUELAS, '');
+  $('#matSuelas').innerHTML = grupoFoto('mat-suela', 'suela', SUELAS.slice(0, 2), '');
   $('#matCierres').innerHTML = grupoFoto('mat-cierre', 'cierre', CIERRES, '');
   $('#matHormas').innerHTML = grupoFoto('mat-horma', 'horma', HORMAS, '');
   $('#materiales').addEventListener('change', e => {
@@ -1542,7 +1545,8 @@ function pintarMateriales() {
       $('#cueroNombre').textContent = c.nombre; $('#cueroNota').textContent = c.nota;
       img.hidden = false; delete img.dataset.respaldo; img.src = c.img;
     }
-    $('#matAviso').textContent = 'Tu pedido abrirá con: ' + Object.values(estado.gustos).join(' · ') + (estado.gustos.suela === SUELAS[2].nombre ? ' (la Suela Crepé solo va en cotizas).' : '.');
+const g = estado.gustos, on = [g.suela, g.cierre].filter(Boolean);
+    $('#matAviso').textContent = [[g.cuero, g.horma].filter(Boolean).join(' · ') && `Tu pedido abrirá con ${[g.cuero, g.horma].filter(Boolean).join(' · ')}.`, on.length && `En la Ónix también: ${on.join(' · ')}.`].filter(Boolean).join(' ');
   });
 }
 
@@ -1558,8 +1562,8 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
   const s = {
     talla: previo.talla || TALLAS.inicial,
     cuero: valido(CUEROS, previo.cuero, g.cuero, p.cuero),
-    suela: valido(suelas, previo.suela, g.suela, p.suela),
-    cierre: valido(cierres, previo.cierre, g.cierre, p.cierre),
+    suela: eligeAcabado(p) ? valido(suelas, previo.suela, g.suela, p.suela) : '',
+    cierre: eligeAcabado(p) ? valido(cierres, previo.cierre, g.cierre, p.cierre) : '',
     horma: previo.horma || g.horma || HORMAS[0].nombre,
     custom: p.siempreCustom || !!previo.custom,
     nota: previo.nota || '', cant: previo.cant || 1
@@ -1592,7 +1596,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
       ${p.estudio ? `<p class="aviso" id="pedDiseno"></p><button class="btn" type="button" data-accion="estudio" id="pedEstudio"></button>` : ''}
       <label class="campo">¿Qué quieres personalizar?<textarea name="nota" maxlength="220" placeholder="Nombre, hierro, colores de hilo">${esc(s.nota)}</textarea></label>
     </div>
-    <div>${[['Suela', 'suela', suelas, s.suela], ['Cierre', 'cierre', cierres, s.cierre], ['Horma', 'horma', HORMAS, s.horma]].map(([t, k, l, v]) => `
+    <div>${[...(eligeAcabado(p) ? [['Suela', 'suela', suelas, s.suela], ['Cierre', 'cierre', cierres, s.cierre]] : []), ['Horma', 'horma', HORMAS, s.horma]].map(([t, k, l, v]) => `
       <details class="desp"><summary><i>${opFoto(l.find(x => x.nombre === v), true)}</i><div>${t}<b style="display:block">${esc(v)}</b></div></summary>${grupoFoto(k, k, l, v)}</details>`).join('')}</div>
     <div class="fila"><strong>Cantidad de pares</strong>${pasoHTML(s.cant, 'name="cant"')}</div>
     <div id="pedPago"></div>
@@ -1665,7 +1669,7 @@ function confirmarPedido(form, items, pago, alTerminar) {
     try {
       const j = await mandar({
         tipo: 'pedido', acepta: true, web: form.elements.web.value, datos: { ...estado.datos }, imagenes,
-        items: items.map(i => ({ modelo: producto(i.id).nombre, talla: i.talla, cant: i.cant, cuero: i.cuero, suela: i.suela, cierre: i.cierre, horma: i.horma, custom: i.custom, diseno: i.diseno, nota: i.nota, valor: precioDe(i) * i.cant })),
+        items: items.map(i => ({ modelo: producto(i.id).nombre, talla: i.talla, cant: i.cant, cuero: i.cuero, suela: i.suela || 'Suela del modelo', cierre: i.cierre || 'Cierre del modelo', horma: i.horma, custom: i.custom, diseno: i.diseno, nota: i.nota, valor: precioDe(i) * i.cant })),
         total: c.total, anticipo: c.anticipo, modalidad: c.contra ? 'Contraentrega' : 'Fabricación'
       });
       semilla = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -1705,7 +1709,7 @@ function leerPedido() {
   const f = new FormData($('#formPedido')), p = estado.actual;
   const custom = !!p.siempreCustom || f.get('version') === 'custom';
   return {
-    id: p.id, talla: +f.get('talla'), cuero: f.get('cuero'), suela: f.get('suela'), cierre: f.get('cierre'), horma: f.get('horma'),
+    id: p.id, talla: +f.get('talla'), cuero: f.get('cuero'), suela: f.get('suela') || '', cierre: f.get('cierre') || '', horma: f.get('horma'),
     custom, nota: custom ? String(f.get('nota') || '').trim() : '', diseno: custom && p.estudio ? estado.diseno : '', cant: cantidad(f.get('cant'))
   };
 }
@@ -1733,7 +1737,7 @@ function actualizarPedido() {
 /* ==================================================================
    JS 7 · COTIZACIÓN MULTIPAR Y DOCK
    ================================================================== */
-const detalle = i => [`Talla ${i.talla}`, i.cuero, i.suela, i.cierre, i.horma].map(esc).join(' · ');
+const detalle = i => [`Talla ${i.talla}`, i.cuero, i.suela, i.cierre, i.horma].filter(Boolean).map(esc).join(' · ');
 
 function agregar(i) {
   const clave = x => JSON.stringify([x.id, x.talla, x.cuero, x.suela, x.cierre, x.horma, x.custom, x.nota, x.diseno]);
@@ -1788,7 +1792,7 @@ function mensaje(items, pago) {
   items.forEach((i, n) => {
     const p = producto(i.id);
     l.push(`*${n + 1}. ${p.nombre}*${i.custom ? ' (personalizada)' : ''}`,
-      `Talla: ${i.talla} | Pares: ${i.cant}`, i.cuero, i.suela, `Cierre: ${i.cierre}`, `Horma: ${i.horma}`);
+      `Talla: ${i.talla} | Pares: ${i.cant}`, i.cuero, ...(i.suela ? [i.suela] : []), ...(i.cierre ? [`Cierre: ${i.cierre}`] : []), `Horma: ${i.horma}`);
     if (i.diseno) l.push(`Bordado: ${i.diseno}`);
     if (i.nota) l.push(`Nota: ${i.nota}`);
     l.push(`Valor: ${cop(precioDe(i) * i.cant)}`, '');
