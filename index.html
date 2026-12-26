@@ -449,7 +449,12 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 
 /* Foto grande del pedido y cueros con textura */
 .visor { display: grid; gap: 12px; }
-.foto-pedido { aspect-ratio: 16 / 11; }
+.foto-pedido { aspect-ratio: 1 / 1; max-height: 74svh; }
+.galeria { display: flex; gap: 10px; overflow-x: auto; margin-inline: calc(var(--margen) * -1); padding: 3px var(--margen) 4px; scrollbar-width: none; }
+.galeria::-webkit-scrollbar { display: none; }
+.galeria button { flex: none; width: 84px; display: grid; gap: 6px; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; align-content: start; }
+.galeria img { width: 84px; height: 84px; object-fit: cover; border-radius: 16px; background: #fff; border: 3px solid transparent; }
+.galeria [aria-pressed="true"] img { border-color: var(--accent-gold); }
 .foto-pedido > img { object-position: 50% 45%; }
 .lupa { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; line-height: 1.3; transform-origin: 0 50%; }
 .lupa i { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: var(--tono); transition: width .4s var(--curva), height .4s var(--curva); }
@@ -512,7 +517,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   .pie { grid-template-columns: 1fr 1.2fr; }
 
   .ped { grid-template-columns: 1.1fr 1fr; gap: 40px; }
-  .ped .tallas, .controles .disenos { margin-inline: 0; padding-inline: 4px; }
+  .ped .tallas, .ped .galeria, .controles .disenos { margin-inline: 0; padding-inline: 4px; }
   .cierre-ped { width: 100%; }
   .est-cuerpo { grid-template-columns: 1.1fr 1fr; gap: 34px; }
   .cierre-ped { max-width: 560px; margin-left: auto; }
@@ -531,8 +536,9 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   .hero-texto p { font-size: 18px; }
   .hero-texto .acciones .btn { flex: 0 1 auto; padding-inline: 28px; }
   .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .bento:not(.filtrado) .media { grid-column: span 2; display: grid; grid-template: auto auto auto 1fr / 1.4fr 1fr; gap: 8px 20px; }
-  .bento:not(.filtrado) .media .foto { grid-row: 1 / -1; align-self: start; }
+  .bento:not(.filtrado) .media { grid-column: span 2; display: grid; grid-template: auto auto auto auto 1fr / 1.4fr 1fr; gap: 8px 20px; }
+  .bento:not(.filtrado) .media > :not(.foto) { grid-column: 2; }
+  .bento:not(.filtrado) .media .foto { grid-area: 1 / 1 / -1 / 2; align-self: start; }
   .bento:not(.filtrado) .media > h3 { align-self: end; }
   .media .desc { display: block; }
   .bento:not(.filtrado) .media .acciones { margin-top: 6px; align-self: start; }
@@ -540,6 +546,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   .beneficios li { padding: 30px 26px; }
 }
 @media (max-width: 959px) { .bento.filtrado .desc { display: none; } }
+@media (max-width: 699px) { .bento:not(.filtrado) .media { grid-column: span 2; } .bento:not(.filtrado) .media .desc { display: block; } }
 @media (max-width: 370px) { .marca { font-size: 17px; } .dos { grid-template-columns: 1fr; } }
 
 /* ==================================================================
@@ -1094,6 +1101,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
    - estandar / personalizado: precios en COP, sin puntos.
    - cierre: opción marcada al abrir el pedido (nombre exacto de CIERRES).
    - sinCierre: true = el modelo no lleva cierre lateral.
+   - galeria: fotos extra que salen debajo de la principal: ['texto', 'archivo'].
+   - fotosSuela: foto según la suela y el cuero. suela: la que abre marcada.
    - fotos: fotos del mismo modelo en otros cueros (la foto cambia al tocar el color).
    - siempreCustom: true = la referencia siempre es personalizada.
    ================================================================== */
@@ -1102,13 +1111,22 @@ const URL_TIENDA = 'https://andreyparra21.github.io/Terra-Sabana/';
 
 const PRODUCTOS = [
   { id: 'onix-sin-personalizar', nombre: 'Ónix Sin Personalizar', cat: 'onix', estandar: 271000, personalizado: 309000, img: 'img/onix-conac.webp', cuero: 'Cuero Coñac', estudio: true, grasa: true, etiqueta: 'Prueba tu logo', cierre: 'Con orejita', tam: 'grande',
+    suela: 'Suela Atena',
+    fotosSuela: { 'Suela Tres Tornillos': { 'Cuero Tabaco Petrolizado': 'img/onix-3t-petrolizado.webp', 'Cuero Negro': 'img/onix-3t-negro.webp' } },
+    galeria: [['Suela Tres Tornillos', 'img/onix-3t-petrolizado.webp'], ['Negra, Tres Tornillos', 'img/onix-3t-negro.webp']],
     fotos: { 'Cuero Negro': 'img/onix-negro.webp', 'Cuero Miel': 'img/onix-miel.webp', 'Cuero Tabaco Petrolizado': 'img/onix-petrolizado.webp' },
     desc: 'Base limpia en cuero 100% genuino con cordones y cierre lateral interno. Úsala estándar o abre el estudio para probar tu sello, logo o nombre en 15 colores de hilo.' },
   { id: 'onix-personalizadas', nombre: 'Ónix Personalizadas', cat: 'onix', estandar: 309000, personalizado: 309000, img: 'img/onix-personalizadas.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Más pedida', cierre: 'Con orejita', siempreCustom: true,
+    suela: 'Suela Atena',
+    galeria: [['Fabricasti', 'img/onix-fabricasti.webp']],
     desc: 'Referencias bordadas a medida del taller (hierros ganaderos, nombres y emblemas llaneros).' },
   { id: 'ts-horse-horus', nombre: 'TS Horse Horus', cat: 'botas', estandar: 420000, personalizado: 420000, img: 'img/ts-horse-horus-fucsia.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Edición insignia', sinCierre: true,
     desc: 'Bota vaquera de caña media-alta con elástico lateral reforzado, bordado artesanal en capellada, vira natural cosida y suela dentada.' },
-  { id: 'ts-trevor-puro-coleo', nombre: 'TS Trevor Puro Coleo', cat: 'botas', estandar: 381000, personalizado: 381000, img: 'img/ts-trevor-puro-coleo.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Coleo y faena', cierre: 'Sin cierre lateral', tam: 'media',
+  { id: 'hart-version-2', nombre: 'Hart Versión 2', cat: 'botas', estandar: 350000, personalizado: 350000, img: 'img/hart2-conac.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Nuevo', sinCierre: true, tam: 'media',
+    fotos: { 'Cuero Negro': 'img/hart2-negro.webp' },
+    galeria: [['De lado', 'img/hart2-conac-lado.webp'], ['Bordado', 'img/hart2-detalle.webp'], ['Suela', 'img/hart2-conac-suela.webp'], ['Negra de lado', 'img/hart2-negro-lado.webp'], ['Negra, suela', 'img/hart2-negro-suela.webp']],
+    desc: 'Bota de caña alta sin cordones, con espacio en la caña para bordar tu hierro o emblema, vira cosida y suela dentada color miel.' },
+  { id: 'ts-trevor-puro-coleo', nombre: 'TS Trevor Puro Coleo', cat: 'botas', estandar: 381000, personalizado: 381000, img: 'img/ts-trevor-puro-coleo.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Coleo y faena', cierre: 'Sin cierre lateral',
     desc: 'Bota de alta resistencia diseñada para el coleo y el trabajo exigente, con doble vira y opción de personalización en caña y talón.' },
   { id: 'triar', nombre: 'Triar', cat: 'botas', estandar: 361000, personalizado: 361000, img: 'img/triar.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
     desc: 'Bota artesanal de cuero legítimo con costura reforzada y acabados sobrios.' },
@@ -1118,11 +1136,12 @@ const PRODUCTOS = [
     desc: 'Bota alta de cordones en cuero suave de acabado natural con costuras reforzadas y suela dentada.' },
   { id: 'ercce', nombre: 'Ercce', cat: 'botas', estandar: 321000, personalizado: 321000, img: 'img/ercce.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: '', cierre: 'Con orejita',
     desc: 'Bota vaquera de caña media con cierre lateral, pespuntes artesanales en caña y empeine.' },
-  { id: 'botin-ts-chelsea', nombre: 'Botín TS Chelsea', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Clásico', sinCierre: true, tam: 'media',
+  { id: 'botin-ts-chelsea', nombre: 'Botín TS Chelsea', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Clásico', sinCierre: true,
     desc: 'Botín Chelsea en cuero bitono o clásico con elástico lateral reforzado, tirador superior y suela cosida.' },
   { id: 'hart', nombre: 'Hart', cat: 'botas', estandar: 311000, personalizado: 321000, img: 'img/hart.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
     desc: 'Bota alta de cordones con herrajes en acero inoxidable y suela dentada miel.' },
   { id: 'magnate-ts', nombre: 'Magnate TS', cat: 'botas', estandar: 299000, personalizado: 315000, img: 'img/magnate-ts.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Bitono', cierre: 'Con orejita',
+    galeria: [['Con león y nombre', 'img/magnate-rubio.webp']],
     fotos: { 'Cuero Coñac': 'img/magnate-conac.webp', 'Cuero Miel': 'img/magnate-miel.webp', 'Cuero Negro': 'img/magnate-negro.webp' },
     desc: 'Bota de cordones y cierre lateral con acabado artesanal y contraste de tonos de cuero.' },
   { id: 'riat', nombre: 'Riat', cat: 'botas', estandar: 291000, personalizado: 291000, img: 'img/riat.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: '', cierre: 'Sin orejita',
@@ -1132,6 +1151,7 @@ const PRODUCTOS = [
     fotos: { 'Cuero Tabaco Petrolizado': 'img/rustico-petrolizado.webp', 'Cuero Negro': 'img/rustico-negro.webp' },
     desc: 'Bota en cuero grueso con cuello acolchado, herrajes metálicos en acero inoxidable y suela dentada.' },
   { id: 'blakart', nombre: 'Blakart', cat: 'botas', estandar: 271000, personalizado: 291000, img: 'img/blakart-miel.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Esencial', cierre: 'Sin cierre lateral',
+    galeria: [['Con nombre y emblema', 'img/blakart-bedoya.webp']],
     fotos: { 'Cuero Coñac': 'img/blakart-conac.webp', 'Cuero Negro': 'img/blakart-negro.webp' },
     desc: 'Bota versátil de cordones con cortes anatómicos y puntera reforzada en cuatro tonos de cuero.' },
   { id: 'cotizas-llaneras', nombre: 'Cotizas llaneras', cat: 'cotizas', estandar: 121000, personalizado: 121000, img: 'img/cotizas-llaneras.webp', cuero: 'Cuero Tabaco Claro', grasa: false, etiqueta: 'Tradición', sinCierre: true,
@@ -1188,6 +1208,9 @@ const RESENAS = [
 ];
 /* Trabajos hechos por encargo que se muestran como «Pedidos reales» */
 const REALES = [
+  { titulo: 'Fabricasti', nota: 'Ónix con logo de empresa', img: 'img/onix-fabricasti.webp' },
+  { titulo: 'Bedoya C', nota: 'Blakart, nombre y emblema dorados', img: 'img/blakart-bedoya.webp' },
+  { titulo: 'E. Rubio', nota: 'Magnate TS, león a color', img: 'img/magnate-rubio.webp' },
   { titulo: 'La Cotiza', nota: 'Ónix, bordado dorado', img: 'img/pedido-la-cotiza.webp' },
   { titulo: 'Quiroga', nota: 'Ónix, hierro y apellido en blanco', img: 'img/pedido-quiroga.webp' },
   { titulo: 'Ganadería El Palmar', nota: 'Ónix, emblema ganadero', img: 'img/pedido-el-palmar.webp' },
@@ -1233,7 +1256,7 @@ const cierresDe = p => p.sinCierre ? [CIERRES[2]] : CIERRES;
 /* Versión liviana de cada foto (carpeta img/mini). Si agregas una foto sin versión mini, anótala aquí */
 const SIN_MINI = ['img/triar.webp', 'img/cotizas-llaneras.webp'];
 const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini/');
-const fotoEn = (p, cuero) => p.fotos?.[cuero] || p.img;
+const fotoEn = (p, cuero, suela) => p.fotosSuela?.[suela]?.[cuero] || p.fotos?.[cuero] || p.img;
 const precioDe = i => { const p = producto(i.id); return i.custom ? p.personalizado : p.estandar; };
 
 /* Regla de pago en un solo lugar: la usan el pedido, la cotización, el dock y el mensaje */
@@ -1326,21 +1349,22 @@ document.addEventListener('change', e => {
   vibrar();
 });
 /* Etiqueta y muestra ampliada que acompañan a la foto grande */
-function mostrarCuero(caja, p, nombre) {
-  const c = CUEROS.find(x => x.nombre === nombre), hay = !!p.fotos?.[nombre] || nombre === p.cuero;
-  cambiarFoto($('img', caja), fotoEn(p, nombre));
+function mostrarCuero(caja, p, nombre, suela) {
+  const c = CUEROS.find(x => x.nombre === nombre), hay = !!p.fotos?.[nombre] || !!p.fotosSuela?.[suela]?.[nombre] || nombre === p.cuero;
+  cambiarFoto($('img', caja), fotoEn(p, nombre, suela));
+  caja.querySelectorAll('.galeria button').forEach(b => b.setAttribute('aria-pressed', b.dataset.foto === fotoEn(p, nombre, suela)));
   let m = $('.lupa', caja);
   if (!m) { m = document.createElement('div'); m.className = 'lupa'; m.innerHTML = '<i><img data-tipo="cuero" alt=""></i><b></b><small></small>'; caja.append(m); }
   const img = $('img', m);
   m.style.setProperty('--tono', c.hex);
   img.hidden = false; delete img.dataset.respaldo; img.src = c.img;
   $('b', m).textContent = c.nombre;
-  $('small', m).textContent = hay ? c.nota : `Tu par se hace en este tono. La foto muestra ${p.cuero}.`;
+  $('small', m).textContent = p.fotosSuela && suela !== p.suela && !p.fotosSuela[suela]?.[nombre] ? `La foto muestra la ${p.suela}; tu par lleva ${suela}.` : hay ? c.nota : `Tu par se hace en este tono. La foto muestra ${p.cuero}.`;
   m.classList.toggle('grande-lupa', !hay);
   if (m.dataset.c && m.dataset.c !== nombre && !quieto) m.animate([{ transform: 'scale(.9)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
   m.dataset.c = nombre;
 }
-const fotoDe = (p, cuero = p.cuero) => `<img src="${mini(fotoEn(p, cuero))}" alt="${esc(p.nombre)} en ${esc(p.fotos?.[cuero] ? cuero : p.cuero)}" width="900" height="900" loading="lazy" decoding="async">`;
+const fotoDe = (p, cuero = p.cuero, suela) => `<img src="${mini(fotoEn(p, cuero, suela))}" alt="${esc(p.nombre)} en ${esc(p.fotos?.[cuero] ? cuero : p.cuero)}" width="900" height="900" loading="lazy" decoding="async">`;
 const pasoHTML = (valor, extra) => `<div class="paso">
   <button class="icono" type="button" data-paso="-1" aria-label="Quitar un par">−</button>
   <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="${valor}" aria-label="Cantidad de pares" ${extra}>
@@ -1470,7 +1494,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
   const s = {
     talla: previo.talla || TALLAS.inicial,
     cuero: valido(CUEROS, previo.cuero, g.cuero, p.cuero),
-    suela: valido(suelas, previo.suela, g.suela),
+    suela: valido(suelas, previo.suela, g.suela, p.suela),
     cierre: valido(cierres, previo.cierre, g.cierre, p.cierre),
     horma: previo.horma || g.horma || HORMAS[0].nombre,
     custom: p.siempreCustom || !!previo.custom,
@@ -1482,7 +1506,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
   $('#pedCuerpo').innerHTML = `
     <div class="ped-col">
     <h1 class="ped-tit" id="pedTitulo">${esc(p.nombre)}</h1>
-    <div class="visor"><figure class="foto foto-pedido" style="background:#f4f6fb url('${mini(fotoEn(p, s.cuero))}') 50% 50% / cover"><img src="${fotoEn(p, s.cuero)}" alt="${esc(p.nombre)}" width="1080" height="1080"></figure></div>
+    <div class="visor"><figure class="foto foto-pedido" style="background:#f4f6fb url('${mini(fotoEn(p, s.cuero, s.suela))}') 50% 50% / cover"><img src="${fotoEn(p, s.cuero, s.suela)}" alt="${esc(p.nombre)}" width="1080" height="1080"></figure>${p.galeria ? `<div class="galeria" role="group" aria-label="Más fotos de ${esc(p.nombre)}">${p.galeria.map(([t, f]) => `<button type="button" data-foto="${f}" aria-pressed="false"><img src="${mini(f)}" alt="" width="520" height="520" decoding="async">${esc(t)}</button>`).join('')}</div>` : ''}</div>
     <div class="grupo" role="radiogroup" aria-label="Cuero">
       <p class="titulo">Toca un cuero para verlo</p>
       ${cuerosHTML('cuero', s.cuero)}
@@ -1569,7 +1593,8 @@ let ultimoTotal = '';
 function actualizarPedido() {
   const i = leerPedido(), p = estado.actual, form = $('#formPedido');
   const c = calcular([i], form.elements.pago?.value);
-  if ($('.lupa', $('#pedCuerpo'))?.dataset.c !== i.cuero) mostrarCuero($('#pedCuerpo .visor'), p, i.cuero);
+  const visor = $('#pedCuerpo .visor'), pinta = i.cuero + '|' + i.suela;
+  if (visor.dataset.pinta !== pinta) { visor.dataset.pinta = pinta; mostrarCuero(visor, p, i.cuero, i.suela); }
   $('#zonaCustom').hidden = !i.custom;
   if (p.estudio) {
     $('#pedDiseno').textContent = estado.diseno || 'Prueba tu logo sobre la bota o envíalo después por WhatsApp.';
@@ -1611,7 +1636,7 @@ function pintarCarrito() {
   $('#carItems').innerHTML = hay ? estado.carrito.map((i, n) => {
     const p = producto(i.id);
     return `<article class="item" data-n="${n}">
-      <figure class="foto">${fotoDe(p, i.cuero)}</figure>
+      <figure class="foto">${fotoDe(p, i.cuero, i.suela)}</figure>
       <div class="grupo" style="gap:6px">
         <h3>${esc(p.nombre)}</h3>
         <p>${detalle(i)}</p>
@@ -1728,6 +1753,13 @@ document.addEventListener('click', e => {
     $('.foto img', t).src = mini(fotoEn(p, tono.dataset.tono));
     t.dataset.cuero = tono.dataset.tono; vibrar();
     tono.parentElement.querySelectorAll('.tono').forEach(b => b.setAttribute('aria-pressed', b === tono));
+    return;
+  }
+  /* Galería del modelo: muestra la foto tocada en grande */
+  const extra = e.target.closest('[data-foto]');
+  if (extra) {
+    cambiarFoto($('.foto-pedido img'), extra.dataset.foto); vibrar();
+    extra.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === extra));
     return;
   }
   const quitar = e.target.closest('[data-quitar]');
@@ -2087,7 +2119,7 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.datase
 
 /* ---------- CARRUSEL DE LA PORTADA ----------
    Usa el desplazamiento nativo (fluido en Safari). Cambia el orden o quita modelos aquí. */
-const CARRUSEL = ['ts-horse-horus', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
+const CARRUSEL = ['ts-horse-horus', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
 {
   const carro = $('#carro'), CADA = 3800, total = CARRUSEL.length;
   const lamina = (p, copia) => `<button class="lamina" type="button" data-accion="pedir" data-id="${p.id}"${copia ? ' tabindex="-1" aria-hidden="true"' : ''} style="background-image:url('${mini(p.img)}')"><img data-src="${p.img}" width="1080" height="1080" decoding="async" alt="${esc(p.nombre)} en ${esc(p.cuero)}"><span class="lamina-pie"><b>${esc(p.nombre)}</b><span class="num">${cop(p.estandar)}</span></span></button>`;
