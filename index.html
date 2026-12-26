@@ -636,16 +636,6 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   .preguntas details[open]::details-content { height: auto; }
 }
 
-/* Video guía con capítulos */
-.guia-video { display: grid; gap: 24px; margin: 28px 0 52px; }
-.guia-video video { width: 100%; max-width: 380px; height: auto; aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 28px; background: #eef2fa; display: block; }
-.guia-video h3 { font-size: 28px; margin-bottom: 8px; }
-.capitulos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
-.capitulos button { width: 100%; min-height: 50px; padding: 10px 18px 10px 14px; display: flex; align-items: center; gap: 14px; text-align: left; font-weight: 600; border-radius: 16px; background: var(--campo); }
-.capitulos .num { min-width: 46px; font-size: 14px; color: var(--text-muted); }
-.capitulos [aria-current] { background: var(--leather-primary); color: var(--on-leather); } .capitulos [aria-current] .num { color: inherit; }
-@media (min-width: 760px) { .guia-video { grid-template-columns: 380px 1fr; gap: 50px; align-items: center; } }
-
 /* Pedidos reales y reseñas */
 .op-intro { margin: 8px 0 22px; }
 .reales { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--margen) * -1); padding: 4px var(--margen) 12px; scroll-padding-inline: var(--margen); scrollbar-width: none; }
@@ -692,9 +682,6 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .taller li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 26px; bottom: 0; width: 2px; background: rgba(255, 255, 255, .4); }
 .taller b { font-size: 18px; } .taller time { font-weight: 700; color: var(--lima); white-space: nowrap; }
 .taller p { grid-column: 1 / -1; font-size: 15px; color: #e3ecff; }
-.confianza h2 { margin-bottom: 24px; }
-.confianza .beneficios strong { font-size: clamp(20px, 3vw, 27px); }
-.conf-res { margin-top: 22px; font-weight: 600; }
 .garantes { display: grid; gap: 9px; font-size: 14.5px; line-height: 1.4; padding-top: 14px; border-top: 1px solid var(--linea); }
 .garantes li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
 .garantes .ico { width: 18px; height: 18px; color: var(--accent-gold); stroke-width: 2.6; margin-top: 1px; }
@@ -706,12 +693,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .sello-compra { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; justify-self: start; line-height: 1.3; }
 .sello-ico { width: 40px; height: 45px; flex: none; }
 .sello-compra b { display: block; font-size: 15.5px; } .sello-compra small { font-size: 13.5px; color: var(--text-muted); }
-@media (max-width: 959px) { .hero-texto .sello-compra small { display: none; } .hero-texto .sello-ico { width: 27px; height: 31px; } .hero-texto .sello-compra { gap: 10px; min-height: 34px; } }
 .pie .sello-compra { margin-top: 22px; } .pie .sello-compra small { color: #aab5ca; }
-.conf-cab { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; margin-bottom: 28px; }
-.confianza .conf-cab h2 { margin-bottom: 8px; } .conf-cab p { color: var(--text-muted); max-width: 62ch; }
 .sello-grande { width: clamp(78px, 12vw, 132px); height: clamp(88px, 13.5vw, 149px); }
-@media (max-width: 560px) { .conf-cab { grid-template-columns: 1fr; gap: 14px; } }
 
 /* Ficha de cada modelo */
 .gancho { font-size: 14.5px; line-height: 1.35; color: var(--text-muted); margin-top: -4px; }
@@ -740,6 +723,39 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .listo-sub { font-size: 24px; margin: 34px 0 14px; }
 .listo-pasos { margin: 0 0 30px; padding-left: 22px; display: grid; gap: 10px; }
 #listoResumen p { overflow-wrap: anywhere; }
+
+/* Empieza aquí: video con capítulos y compra segura */
+.empieza { display: grid; gap: 16px; padding-block: clamp(28px, 5vw, 64px) 0; }
+.guia-video, .segura { border-radius: 30px; padding: 20px; }
+.guia-video { background: var(--surface-solid); border: 1px solid var(--linea); display: grid; grid-template-columns: 128px 1fr; gap: 18px; align-items: center; }
+.guia-video h2, .segura h2 { font-size: clamp(25px, 3.4vw, 36px); }
+.video-marco { position: relative; } .video-marco video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; background: #eef2fa; display: block; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--lima); color: var(--negro); }
+.video-play .ico, .mini-play .ico { fill: currentColor; }
+.video-txt { display: grid; gap: 10px; justify-items: start; } .video-txt > p { color: var(--text-muted); }
+.video-cap, .capitulos { display: none; }
+.guia-video.abierto { grid-template-columns: 1fr; } .guia-video.abierto .video-play, .guia-video.abierto [data-video] { display: none; }
+.guia-video.abierto .video-marco { width: min(100%, 360px); margin-inline: auto; }
+.guia-video.abierto :is(.video-cap) { display: block; }
+.capitulos { list-style: none; margin: 0; padding: 0; gap: 8px; width: 100%; } .guia-video.abierto .capitulos { display: grid; }
+.capitulos button { width: 100%; min-height: 46px; padding: 8px 16px 8px 12px; display: flex; align-items: center; gap: 12px; text-align: left; font-weight: 600; font-size: 15px; border-radius: 14px; background: var(--campo); }
+.capitulos .num { min-width: 40px; font-size: 14px; color: var(--text-muted); }
+.capitulos [aria-current] { background: var(--leather-primary); color: var(--on-leather); } .capitulos [aria-current] .num { color: inherit; }
+.segura { background: var(--azul); color: #fff; display: grid; gap: 14px; align-content: center; padding: 26px 22px; }
+.segura .sello-grande { width: 92px; height: 98px; padding: 12px; background: #fff; border-radius: 22px; }
+.segura .garantes { border-color: rgba(255, 255, 255, .25); font-size: 15px; gap: 12px; } .segura .garantes .ico { color: var(--lima); }
+.segura a { font-weight: 600; text-underline-offset: 4px; }
+.accesos { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.accesos a { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.accesos .sello-ico { width: 27px; height: 31px; }
+.mini-play { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--lima); color: var(--negro); } .mini-play .ico { width: 17px; height: 17px; }
+:root[data-tema="claro"] .mini-play { background: var(--negro); color: var(--lima); }
+@media (min-width: 860px) {
+  .empieza { grid-template-columns: 1.15fr 1fr; }
+  .guia-video { grid-template-columns: 236px 1fr; gap: 28px; padding: 26px; } .segura { padding: 40px; }
+  .guia-video.abierto { grid-template-columns: 300px 1fr; } .capitulos { display: grid; } .video-cap { display: block; }
+  .capitulos button { min-height: 40px; }
+}
 
 /* Tonos con foto real en la tarjeta */
 .tonos { display: flex; gap: 0; margin: -6px 0 -4px -7px; }
@@ -865,17 +881,58 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     </div>
     <div class="hero-texto">
       <h1 id="tituloHero">Calzado artesanal en cuero 100% genuino, hecho a tu medida</h1>
-      <p>Botas y botines cosidos a mano, con envíos a toda Colombia. <a href="#como-pedir" style="font-weight:600;color:var(--text-primary);text-underline-offset:4px">Mira cómo pedir</a></p>
+      <p>Botas y botines cosidos a mano, con envíos a toda Colombia.</p>
       <div class="acciones">
         <a class="btn btn-cuero" href="#catalogo">Ver catálogo</a>
         <a class="btn btn-wa" data-wa="Hola Terra Sabana, quiero hacer un pedido." href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
       </div>
-      <a class="sello-compra" href="#confianza"><svg class="sello-ico" aria-hidden="true"><use href="#i-sello"/></svg><span><b>Compra protegida y garantizada</b><small>Por Terra Sabana, 60 días de garantía</small></span></a>
+      <div class="accesos">
+        <a href="#confianza"><svg class="sello-ico" aria-hidden="true"><use href="#i-sello"/></svg><span>Compra protegida</span></a>
+        <a href="#como-pedir" data-video><span class="mini-play" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span><span>Video: cómo pedir</span></a>
+      </div>
     </div>
   </section>
 
   <!-- ================== CINTA DE ENVÍOS ================== -->
   <div class="cinta anima" role="region" aria-label="Envíos a nivel nacional por Inter Rapidísimo"><ul><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul><ul aria-hidden="true"><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul><ul aria-hidden="true"><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul></div>
+
+  <!-- ================== EMPIEZA AQUÍ: VIDEO Y COMPRA SEGURA ================== -->
+  <section class="banda empieza" aria-label="Cómo pedir y compra segura">
+    <article class="guia-video" id="como-pedir" aria-labelledby="tituloVideo">
+      <!-- El video no se descarga hasta que la persona lo toca -->
+      <div class="video-marco">
+        <video id="videoGuia" playsinline preload="none" poster="video/como-pedir-portada.webp" width="720" height="1280" aria-label="Video guía narrado: cómo hacer tu pedido"><source src="video/como-pedir.mp4" type="video/mp4"></video>
+        <button type="button" class="video-play" data-video aria-label="Ver el video"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></button>
+      </div>
+      <div class="video-txt">
+        <h2 id="tituloVideo">Así haces tu pedido</h2>
+        <p>Te lo explicamos en minuto y medio, con voz.</p>
+        <button class="btn btn-cuero" type="button" data-video>Ver el video</button>
+        <p class="video-cap">O ve directo a un tema:</p>
+        <ol class="capitulos" id="capitulos">
+          <li><button type="button" data-seg="5.73"><span class="num">0:05</span>Busca tu modelo</button></li>
+          <li><button type="button" data-seg="13.67"><span class="num">0:13</span>Mira los colores</button></li>
+          <li><button type="button" data-seg="21.13"><span class="num">0:21</span>Arma tu par</button></li>
+          <li><button type="button" data-seg="29.90"><span class="num">0:29</span>Escoge los acabados</button></li>
+          <li><button type="button" data-seg="36.13"><span class="num">0:36</span>Ponle tu logo</button></li>
+          <li><button type="button" data-seg="52.27"><span class="num">0:52</span>Escribe tus datos</button></li>
+          <li><button type="button" data-seg="64.13"><span class="num">1:04</span>Envía por WhatsApp</button></li>
+          <li><button type="button" data-seg="71.43"><span class="num">1:11</span>¿Varios pares?</button></li>
+        </ol>
+      </div>
+    </article>
+    <article class="segura" id="confianza" aria-labelledby="tituloConf">
+      <svg class="sello-grande" aria-hidden="true"><use href="#i-sello"/></svg>
+      <h2 id="tituloConf">Compra protegida y garantizada</h2>
+      <ul class="garantes">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Garantía de 60 días.</b> Si sale con un defecto de elaboración, respondemos por tu calzado.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pagas la mitad para empezar.</b> Nequi, Daviplata o transferencia. Un solo par estándar también va contraentrega.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sigues tu envío.</b> Te damos el número de guía de Inter Rapidísimo. El flete lo paga el comprador.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sabes quién te vende.</b> Taller en Tame, Arauca, con atención directa en el +57 312 596 2533.</span></li>
+      </ul>
+      <p><a href="#resenas">Lee lo que escriben otros compradores</a></p>
+    </article>
+  </section>
 
   <!-- ================== CATÁLOGO ================== -->
   <section class="banda" id="catalogo" aria-labelledby="tituloCat">
@@ -913,18 +970,6 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     </div>
   </section>
 
-  <section class="banda confianza" id="confianza" aria-labelledby="tituloConf">
-    <div class="conf-cab"><svg class="sello-grande" aria-hidden="true"><use href="#i-sello"/></svg><div><h2 id="tituloConf">Compra protegida y garantizada</h2>
-      <p>Tu compra la respalda directamente Terra Sabana. Si tu calzado sale con un defecto de elaboración, nos escribes y respondemos por él durante 60 días.</p></div></div>
-    <ul class="beneficios">
-      <li><strong>Garantía de 60 días</strong>Garantía artesanal sobre tu calzado. Las botas y botines llevan Grasa Premium de obsequio.</li>
-      <li><strong>Pagas la mitad para empezar</strong>50% de anticipo por Nequi, Daviplata o transferencia. Un solo par estándar también va contraentrega.</li>
-      <li><strong>Sigues tu envío</strong>Despachamos por Inter Rapidísimo a toda Colombia y te damos el número de guía. El flete lo paga el comprador.</li>
-      <li><strong>Sabes dónde estamos</strong>Tenemos sede en Tame, Arauca, y te atendemos directo en el +57 312 596 2533. <a href="#ubicacion">Ver ubicación</a></li>
-    </ul>
-    <p class="conf-res">¿Quieres ver a otros compradores? <a href="#resenas">Lee sus mensajes y mira sus pedidos</a></p>
-  </section>
-
   <!-- ================== CUERO, SUELA Y CIERRE ================== -->
   <section class="materiales" id="materiales" aria-labelledby="tituloMat">
     <div class="cuero rev" id="cuero" style="--tono:#6e3c2c">
@@ -950,26 +995,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   </section>
 
   <!-- ================== CÓMO PEDIR ================== -->
-  <section class="banda pasos-sec" id="como-pedir" aria-labelledby="tituloPasos">
+  <section class="banda pasos-sec" id="pasos" aria-labelledby="tituloPasos">
     <h2 id="tituloPasos">Así pides tu par</h2>
-    <!-- Video guía narrado: no se descarga hasta que la persona lo toca -->
-    <div class="guia-video">
-      <video id="videoGuia" controls playsinline preload="none" poster="video/como-pedir-portada.webp" width="720" height="1280" aria-label="Video guía narrado: cómo hacer tu pedido"><source src="video/como-pedir.mp4" type="video/mp4"></video>
-      <div>
-        <h3>Mira la guía en video</h3>
-        <p class="suave">Dura minuto y medio y tiene voz. Toca un tema para ir directo a esa parte.</p>
-        <ol class="capitulos" id="capitulos">
-          <li><button type="button" data-seg="5.73"><span class="num">0:05</span>Busca tu modelo</button></li>
-          <li><button type="button" data-seg="13.67"><span class="num">0:13</span>Mira los colores</button></li>
-          <li><button type="button" data-seg="21.13"><span class="num">0:21</span>Arma tu par</button></li>
-          <li><button type="button" data-seg="29.90"><span class="num">0:29</span>Escoge los acabados</button></li>
-          <li><button type="button" data-seg="36.13"><span class="num">0:36</span>Ponle tu logo</button></li>
-          <li><button type="button" data-seg="52.27"><span class="num">0:52</span>Escribe tus datos</button></li>
-          <li><button type="button" data-seg="64.13"><span class="num">1:04</span>Envía por WhatsApp</button></li>
-          <li><button type="button" data-seg="71.43"><span class="num">1:11</span>¿Varios pares?</button></li>
-        </ol>
-      </div>
-    </div>
     <ol class="pasos rev">
       <li><h3>Elige modelo y talla</h3><p>Toca «Pedir rápido» y marca talla, cuero y horma. En la Ónix también eliges suela, cierre y puedes probar tu logo.</p></li>
       <li><h3>Envía por WhatsApp</h3><p>El pedido se escribe solo, con el total y el anticipo. Tú solo lo envías.</p></li>
@@ -2751,6 +2778,12 @@ verRuta('Bogotá');
 {
   const v = $('#videoGuia'), botones = [...document.querySelectorAll('#capitulos button')];
   const marcarCap = () => { let act = null; botones.forEach(b => { if (v.currentTime >= +b.dataset.seg - .1) act = b; }); botones.forEach(b => { if (b === act && !v.paused) b.setAttribute('aria-current', 'true'); else if (b !== act) b.removeAttribute('aria-current'); }); };
+  const abrir = () => { $('#como-pedir').classList.add('abierto'); v.controls = true; };
+  v.addEventListener('play', abrir);
+  document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); abrir(); v.play().catch(() => {});
+    $('#como-pedir').scrollIntoView({ behavior: quieto ? 'instant' : 'smooth', block: 'start' });
+  }));
   $('#capitulos').addEventListener('click', e => {
     const b = e.target.closest('[data-seg]');
     if (!b) return;
