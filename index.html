@@ -42,6 +42,7 @@
   "telephone": "+573125962533",
   "currenciesAccepted": "COP",
   "paymentAccepted": "Nequi, Daviplata, transferencia bancaria",
+  "address": { "@type": "PostalAddress", "addressLocality": "Tame", "addressRegion": "Arauca", "addressCountry": "CO" },
   "areaServed": { "@type": "Country", "name": "Colombia" },
   "sameAs": [
     "https://www.tiktok.com/@terrasabana",
@@ -133,7 +134,7 @@
    ================================================================== */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
-html:has(dialog[open]) { overflow: hidden; }
+html.modal { overflow: hidden; }
 body {
   margin: 0; background: var(--bg); color: var(--text-primary);
   font: 400 16px/1.55 var(--sans); overflow-x: clip;
@@ -352,7 +353,7 @@ dialog { color: var(--text-primary); padding: 0; margin: 0; overscroll-behavior:
 dialog::backdrop { background: var(--velo); }
 .hoja {
   position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 93dvh; border-radius: 28px 28px 0 0; overflow: hidden;
-  opacity: 0; transform: translateY(60px);
+  contain: layout paint; opacity: 0; transform: translateY(60px);
   transition: transform .5s var(--curva), opacity .3s, overlay .5s allow-discrete, display .5s allow-discrete;
 }
 .hoja[open] { display: flex; flex-direction: column; opacity: 1; transform: none; }
@@ -396,7 +397,7 @@ details .grupo { padding: 4px 16px 18px; }
 .quitar { min-height: 44px; padding: 0 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Estudio de bordado */
-.escenario { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radio); background: #f4f1ee; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.escenario { contain: layout paint; position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radio); background: #f4f1ee; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .escenario:active { cursor: grabbing; }
 /* La foto queda fija (encuadre 80% desde la izquierda); solo se mueve la capa del bordado */
 .escenario img { position: absolute; left: 0; top: -12.5%; width: 125%; max-width: none; height: 125%; object-fit: cover; pointer-events: none; }
@@ -413,6 +414,22 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .subir { position: relative; }
 .subir input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .subir:focus-within { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+
+/* Foto grande del pedido y cueros con textura */
+.hoja-cuerpo { grid-auto-rows: max-content; }
+.visor { display: grid; gap: 12px; }
+.foto-pedido { aspect-ratio: 16 / 11; }
+.foto-pedido > img { object-position: 50% 45%; }
+.lupa { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; line-height: 1.3; transform-origin: 0 50%; }
+.lupa i { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: var(--tono); transition: width .4s var(--curva), height .4s var(--curva); }
+.lupa img, .piel img { width: 100%; height: 100%; object-fit: cover; }
+.lupa b { align-self: end; font-size: 15px; } .lupa small { align-self: start; font-size: 14px; color: var(--text-muted); }
+.lupa.grande-lupa i { width: 84px; height: 84px; }
+.pieles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.opcion.piel > span { padding: 0 0 4px; background: none; font-size: 13px; line-height: 1.2; text-align: center; justify-content: flex-start; gap: 6px; border-radius: 16px; }
+.piel i { display: block; width: 100%; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--tono); transition: transform .35s var(--curva); }
+.opcion.piel input:checked + span { background: none; color: inherit; font-weight: 700; }
+.piel input:checked + span i { outline: 3px solid var(--accent-gold); outline-offset: 2px; transform: scale(.94); }
 
 /* Aviso tipo cápsula */
 .toast { position: fixed; inset: auto auto calc(104px + env(safe-area-inset-bottom)) 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 22px; border-radius: 999px; color: var(--text-primary); font-weight: 600; font-size: 15px; text-align: center; z-index: 90; }
@@ -470,7 +487,175 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 }
 @media (max-width: 959px) { .bento.filtrado .desc { display: none; } }
 @media (max-width: 370px) { .marca { font-size: 17px; } .dos { grid-template-columns: 1fr; } }
+
+/* ==================================================================
+   CSS 13 · CINTAS Y ESCENA LLANERA (solo se anima transform/opacity y
+   se pausa cuando no está en pantalla o hay un modal abierto)
+   ================================================================== */
+.cinta { display: flex; overflow: hidden; background: #2f1a0d; color: #f9ecd8; position: relative; }
+.cinta::before, .cinta::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 1.5px; background: repeating-linear-gradient(90deg, #d9a441 0 9px, transparent 9px 16px); }
+.cinta::before { top: 5px; } .cinta::after { bottom: 5px; }
+.cinta ul { display: flex; flex: none; animation: cinta 36s linear infinite; }
+.cinta li { padding: 13px 0 13px 26px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.cinta li::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 26px; vertical-align: 2px; border-radius: 50%; background: #d9a441; }
+.ciudades { background: #7a3f1c; }
+.ciudades ul { animation-duration: 60s; animation-direction: reverse; }
+.ciudades li { font: 600 20px/1.3 var(--serif); }
+@keyframes cinta { to { transform: translateX(-100%); } }
+@media (max-width: 959px) { .hero { min-height: calc(100svh - 148px); } }
+
+.llano {
+  --sombra: #2a130a; --tinta: #2a130a; --ciel1: #fbe3b4; --ciel2: #f2b264; --ciel3: #d9743a; --astro: #fff3cf; --lejos: #a9532b; --piso: #2a130a;
+  position: relative; isolation: isolate; overflow: hidden; height: clamp(520px, 84vh, 700px);
+  background: linear-gradient(var(--ciel1), var(--ciel2) 52%, var(--ciel3) 86%); color: var(--tinta);
+}
+:root[data-tema="nocturno"] .llano { --tinta: #fdf0da; --ciel1: #120c18; --ciel2: #3a1c24; --ciel3: #a14a26; --astro: #f8e6bd; --lejos: #4a2018; --piso: #0d0604; --sombra: #0d0604; }
+.llano > * { position: absolute; }
+.cielo { inset: 0; }
+.astro { position: absolute; left: 62%; bottom: 20%; width: clamp(150px, 24vw, 280px); aspect-ratio: 1; border-radius: 50%; background: var(--astro); box-shadow: 0 0 0 26px rgba(255,243,207,.22), 0 0 0 64px rgba(255,243,207,.12); }
+.monte { left: 0; bottom: 19%; width: 100%; height: 9%; fill: var(--lejos); }
+.suelo { left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(var(--piso), var(--piso)); clip-path: polygon(0 12%, 6% 6%, 13% 10%, 22% 3%, 31% 9%, 42% 4%, 53% 10%, 64% 3%, 74% 8%, 86% 2%, 94% 8%, 100% 4%, 100% 100%, 0 100%); }
+.palmar { left: 0; right: 0; bottom: 19%; height: 46%; fill: var(--sombra); }
+.palmar svg { position: absolute; bottom: 0; width: auto; aspect-ratio: 1; transform-origin: 50% 100%; animation: mecer 6s ease-in-out infinite alternate; }
+.palmar svg:nth-child(even) { animation-duration: 7.5s; animation-delay: -3s; }
+@media (max-width: 699px) { .palmar svg:nth-child(2), .palmar svg:nth-child(3) { display: none; } .palmar { height: 34%; } .palmar svg:nth-child(4) { right: -4%; } }
+@keyframes mecer { from { transform: rotate(-1.6deg); } to { transform: rotate(2.2deg); } }
+.ganado { bottom: 18%; left: 0; display: flex; gap: 34px; fill: var(--sombra); animation: ganado 70s linear infinite; }
+.ganado svg { width: clamp(54px, 7vw, 84px); aspect-ratio: 1; animation: paso 1.4s ease-in-out infinite alternate; margin-bottom: -6px; }
+.ganado svg:nth-child(2) { width: clamp(40px, 5vw, 62px); align-self: end; animation-delay: -.7s; }
+@keyframes ganado { from { transform: translateX(104vw); } to { transform: translateX(-120%); } }
+@keyframes paso { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg) translateY(-2px); } }
+.tropa { bottom: 4%; left: 0; display: flex; align-items: flex-end; flex-direction: row; fill: #140804; animation: tropa 13s linear infinite; will-change: transform; }
+:root:not([data-tema="nocturno"]) .suelo { background: linear-gradient(#7a3a1b, #4a2010); }
+:root[data-tema="nocturno"] .tropa { fill: #000; }
+:root[data-tema="nocturno"] .suelo { background: linear-gradient(#5a2a17, #2a120a); }
+@keyframes tropa { from { transform: translateX(-105%); } to { transform: translateX(105vw); } }
+.caballo { width: clamp(150px, 21vw, 270px); overflow: visible; margin-right: -8px; }
+.caballo.b { width: clamp(120px, 17vw, 215px); margin-bottom: 14px; } .caballo.c { width: clamp(130px, 18vw, 230px); }
+.b { --f: .58s; } .c { --f: .66s; }
+.pata, .cana, .cuerpo, .cola, .lazo { transform-box: view-box; }
+.pata { animation: var(--k) var(--f, .62s) linear infinite var(--d); } .cana { animation: var(--kc) var(--f, .62s) linear infinite var(--d); }
+.t { --k: trasera; --kc: trasera-cana; } .f { --k: frontal; --kc: frontal-cana; }
+@keyframes trasera { 0%, 100% { transform: rotate(52deg); } 25% { transform: rotate(22deg); } 50% { transform: rotate(-38deg); } 70% { transform: rotate(-34deg); } }
+@keyframes trasera-cana { 0%, 100% { transform: rotate(10deg); } 25% { transform: rotate(75deg); } 50% { transform: rotate(48deg); } 70% { transform: rotate(6deg); } }
+@keyframes frontal { 0%, 100% { transform: rotate(-62deg); } 30% { transform: rotate(-20deg); } 55% { transform: rotate(38deg); } 80% { transform: rotate(-12deg); } }
+@keyframes frontal-cana { 0%, 100% { transform: rotate(8deg); } 30% { transform: rotate(0deg); } 55% { transform: rotate(28deg); } 80% { transform: rotate(88deg); } }
+.cuerpo { transform-origin: 120px 90px; animation: galope var(--f, .62s) ease-in-out infinite; }
+@keyframes galope { 0%, 100% { transform: rotate(-3deg) translateY(-3px); } 50% { transform: rotate(4deg) translateY(4px); } }
+.cola { transform-origin: 62px 70px; animation: cola var(--f, .62s) ease-in-out infinite; }
+@keyframes cola { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-9deg); } }
+.lazo { fill: none; stroke: #140804; stroke-width: 2.4; transform-origin: 152px -34px; animation: lazo .9s linear infinite; }
+@keyframes lazo { 0%, 100% { transform: rotate(-7deg); } 25% { transform: scaleX(.8); } 50% { transform: rotate(7deg); } 75% { transform: scaleX(.86); } }
+.polvo { position: absolute; left: 0; bottom: 6px; }
+.polvo i { position: absolute; bottom: 0; width: 34px; height: 22px; border-radius: 50%; background: #e6a76a; opacity: 0; animation: polvo 1.1s ease-out infinite; }
+.polvo i:nth-child(2) { animation-delay: -.4s; } .polvo i:nth-child(3) { animation-delay: -.75s; }
+@keyframes polvo { 0% { opacity: .5; transform: translateX(50px) scale(.3); } 100% { opacity: 0; transform: translate(-60px, -16px) scale(1.7); } }
+.garzas { inset: 0; pointer-events: none; }
+.hero-foto .garzas { position: absolute; }
+.garza { position: absolute; left: 0; top: var(--y); width: calc(62px * var(--e)); fill: #fffaf0; overflow: visible; animation: vuelo 19s linear infinite var(--r); }
+.hero-foto .garza { fill: #7a5230; opacity: .75; animation-duration: 24s; }
+@keyframes vuelo { from { transform: translate(-90px, 30px); } to { transform: translate(105vw, -60px); } }
+.ala { transform-box: view-box; transform-origin: 30px 16px; animation: ala .75s ease-in-out infinite alternate; }
+@keyframes ala { from { transform: scaleY(1); } to { transform: scaleY(-.65); } }
+.llano-texto { top: 0; left: 0; right: 0; max-width: 1320px; margin-inline: auto; padding: clamp(34px, 6vw, 72px) var(--margen); display: grid; gap: 14px; justify-items: start; }
+.llano-texto h2 { font-size: clamp(38px, 8vw, 84px); max-width: 11ch; }
+.llano-texto p { max-width: 40ch; font-size: 17px; font-weight: 500; }
+.btn-noche { background: #2a130a; color: #fdf0da; } :root[data-tema="nocturno"] .btn-noche { background: #e2b254; color: #24160d; }
+/* Pausa: fuera de pantalla o con un modal abierto */
+.anima:not(.activa) *, html.modal .anima *, html.modal .garzas * { animation-play-state: paused !important; }
+
+/* ==================================================================
+   CSS 14 · PASOS, UBICACIÓN, TIKTOK Y PREGUNTAS
+   ================================================================== */
+.pasos-sec { padding-top: 0; }
+.pasos { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 30px; counter-reset: p; }
+.pasos li { counter-increment: p; position: relative; padding-left: 72px; }
+.pasos li::before { content: counter(p); position: absolute; left: 0; top: -4px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--leather-primary); color: var(--on-leather); font: 700 23px/1 var(--serif); font-variant-numeric: lining-nums; z-index: 1; }
+.pasos li:not(:last-child)::after { content: ""; position: absolute; left: 24px; top: 52px; bottom: -28px; width: 2px; background: repeating-linear-gradient(var(--accent-gold) 0 9px, transparent 9px 16px); }
+.pasos h3 { font-size: 23px; margin-bottom: 6px; }
+.pasos p { color: var(--text-muted); }
+.nosotros { display: grid; gap: 16px; padding-top: 0; }
+.mapa, .tiktok { border-radius: 34px; overflow: hidden; }
+.mapa { background: var(--surface-solid); display: flex; flex-direction: column; }
+.mapa-marco { position: relative; flex: 1; min-height: 270px; background: #e9d8b4; display: grid; place-items: end center; padding: 18px; }
+.mapa-marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.caminos { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.rio { stroke: #8fb3b0; stroke-width: 16; } .via { stroke: #fffaf0; stroke-width: 9; }
+.pin { position: absolute; left: 50%; top: 53%; color: #fffaf0; background: #8a3a1c; width: 54px; height: 54px; border-radius: 50% 50% 50% 0; display: grid; place-items: center; transform: translate(-50%, -100%) rotate(-45deg); }
+.pin svg { transform: rotate(45deg); }
+.mapa-marco .btn { position: relative; background: #4a2c18; color: #fffdf9; }
+.mapa-txt { padding: 26px 24px 28px; display: grid; gap: 12px; }
+.mapa-txt p { color: var(--text-muted); }
+.tiktok { background: #2f1a0d; color: #fbeeda; padding: 30px 24px; display: grid; gap: 12px; align-content: end; }
+.tiktok h2 { font-size: clamp(32px, 8vw, 46px); }
+.telefonos { display: flex; justify-content: center; padding: 6px 0 18px; }
+.telefonos span { position: relative; width: 34%; max-width: 170px; aspect-ratio: 9 / 15; border-radius: 20px; overflow: hidden; background: #efe2cb; border: 4px solid #140a05; margin-inline: -8px; transform: rotate(-7deg) translateY(12px); transition: transform .8s var(--curva); }
+.telefonos span:nth-child(2) { transform: scale(1.08); z-index: 1; } .telefonos span:nth-child(3) { transform: rotate(7deg) translateY(12px); }
+.telefonos img { width: 100%; height: 100%; object-fit: cover; }
+.telefonos .ico { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; padding: 13px; border-radius: 50%; background: rgba(20,10,5,.72); color: #fff; }
+@media (hover: hover) { .tiktok:hover .telefonos span:nth-child(1) { transform: rotate(-12deg) translate(-10px, 8px); } .tiktok:hover .telefonos span:nth-child(3) { transform: rotate(12deg) translate(10px, 8px); } }
+.btn-claro { background: #fbeeda; color: #24160d; } .btn-linea { background: rgba(251,238,218,.14); color: #fbeeda; }
+.tiktok-embed { margin: 10px 0 0 !important; max-width: 100% !important; min-width: 0 !important; color: #24160d; }
+.preguntas { display: grid; gap: 24px; padding-top: 0; }
+.preguntas details { background: none; border-radius: 0; border-bottom: 1px solid var(--linea); }
+.preguntas summary { padding: 18px 0; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; border-radius: 6px; }
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas summary::after { content: "+"; font: 400 28px/1 var(--serif); transition: transform .4s var(--curva); }
+.preguntas details[open] summary::after { transform: rotate(45deg); }
+.preguntas details p { padding: 0 40px 20px 0; color: var(--text-muted); max-width: 62ch; }
+@supports (interpolate-size: allow-keywords) {
+  .preguntas { interpolate-size: allow-keywords; }
+  .preguntas details::details-content { height: 0; overflow: clip; transition: height .45s var(--curva), content-visibility .45s allow-discrete; }
+  .preguntas details[open]::details-content { height: auto; }
+}
+
+/* Tonos con foto real en la tarjeta */
+.tonos { display: flex; gap: 0; margin: -6px 0 -4px -7px; }
+.tono { width: 34px; height: 40px; display: grid; place-items: center; }
+.tono::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--tono); box-shadow: 0 0 0 1px rgba(150,130,110,.5); transition: transform .35s var(--curva); }
+.tono[aria-pressed="true"]::before { outline: 2px solid var(--accent-gold); outline-offset: 3px; transform: scale(.9); }
+
+/* Costura dorada que avanza al bajar */
+.costura { display: none; }
+@supports (animation-timeline: scroll()) {
+  .costura { display: block; position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px; background: repeating-linear-gradient(90deg, var(--accent-gold) 0 12px, transparent 12px 19px); animation: coser linear both; animation-timeline: scroll(); }
+  @keyframes coser { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .astro { animation: sol linear both; animation-timeline: view(); }
+  @keyframes sol { from { transform: translateY(75%); } to { transform: translateY(-55%); } }
+}
+/* Cambio de tema: el color entra en círculo desde el botón */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: var(--curva); }
+
+/* Copia que vuela al carrito */
+.vuela { position: fixed; z-index: 80; border-radius: 18px; pointer-events: none; object-fit: cover; }
+.contador.salta { animation: salta .5s var(--curva); }
+@keyframes salta { 40% { transform: scale(1.5); } }
+
+/* Diseños del estudio */
+.disenos { display: flex; gap: 8px; overflow-x: auto; margin-inline: -20px; padding: 5px 20px; scrollbar-width: none; }
+.disenos .opcion { flex: none; }
+.disenos .opcion > span { width: 60px; height: 60px; padding: 9px; align-items: center; }
+.disenos svg, .disenos img { width: 40px; height: 40px; fill: currentColor; }
+.escenario.cargando::after { content: "Cargando"; position: absolute; inset: auto auto 12px 12px; padding: 6px 14px; border-radius: 99px; background: rgba(36,22,13,.82); color: #fff; font-size: 14px; font-weight: 600; }
+
+/* Rendimiento: en celular y en el estudio los modales van opacos (sin desenfoque), y con
+   un modal abierto la barra y el dock dejan de recalcular su vidrio */
+.ancha.vidrio { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 699px) { dialog.vidrio { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+@media (min-width: 700px) {
+  .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
+  .pasos li { padding: 74px 0 0; }
+  .pasos li:not(:last-child)::after { left: 60px; right: -24px; top: 20px; bottom: auto; width: auto; height: 2px; background: repeating-linear-gradient(90deg, var(--accent-gold) 0 9px, transparent 9px 16px); }
+  .nosotros { grid-template-columns: 1.25fr 1fr; }
+  .preguntas { grid-template-columns: 1fr 1.6fr; }
+  .mapa-txt, .tiktok { padding: 36px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tropa { transform: translateX(8vw); } .cinta { overflow-x: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .rev { opacity: 1; transform: none; }
 }
@@ -486,12 +671,24 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
   <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7h14v-7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500L8 5.500Z"/></symbol>
+  <!-- Siluetas y diseños: Material Design Icons (Apache 2.0), Maki y Temaki (CC0), Fluent y Healthicons (MIT) -->
+  <symbol id="d-herradura" viewBox="0 0 24 24"><path  d="M19 4h1V1h-4v3s2 4 2 8s-2 7-6 7s-6-3-6-7s2-8 2-8V1H4v3h1S2 8 2 14c0 5 5 9 10 9s10-4 10-9c0-6-3-10-3-10M4 13c-.6 0-1-.4-1-1s.4-1 1-1s1 .4 1 1s-.4 1-1 1m2 6c-.6 0-1-.4-1-1s.4-1 1-1s1 .4 1 1s-.4 1-1 1m6 3c-.6 0-1-.4-1-1s.4-1 1-1s1 .4 1 1s-.4 1-1 1m6-3c-.6 0-1-.4-1-1s.4-1 1-1s1 .4 1 1s-.4 1-1 1m2-6c-.6 0-1-.4-1-1s.4-1 1-1s1 .4 1 1s-.4 1-1 1"/></symbol>
+  <symbol id="d-res" viewBox="0 0 24 24"><path  d="M10.5 18a.5.5 0 0 1 .5.5a.5.5 0 0 1-.5.5a.5.5 0 0 1-.5-.5a.5.5 0 0 1 .5-.5m3 0a.5.5 0 0 1 .5.5a.5.5 0 0 1-.5.5a.5.5 0 0 1-.5-.5a.5.5 0 0 1 .5-.5M10 11a1 1 0 0 1 1 1a1 1 0 0 1-1 1a1 1 0 0 1-1-1a1 1 0 0 1 1-1m4 0a1 1 0 0 1 1 1a1 1 0 0 1-1 1a1 1 0 0 1-1-1a1 1 0 0 1 1-1m4 7c0 2.21-2.69 4-6 4s-6-1.79-6-4c0-.9.45-1.73 1.2-2.4c-.75-1-1.2-2.25-1.2-3.6l.12-1.22c-.54.15-1.19.15-1.72 0c-1.02-.28-2.56-1.43-2.33-2.23s2.14-.95 3.16-.65c.59.17 1.22.6 1.59 1.06l.57-.81C6.79 7.05 7 4 10 3l-.09.14c-.28.44-1 1.83-.24 3.33a6.02 6.02 0 0 1 4.66 0c.76-1.5.04-2.89-.24-3.33L14 3c3 1 3.21 4.05 2.61 5.15l.57.81c.37-.46 1-.89 1.59-1.06c1.02-.3 2.93-.15 3.16.65s-1.31 1.95-2.33 2.23c-.53.15-1.18.15-1.72 0L18 12c0 1.35-.45 2.6-1.2 3.6c.75.67 1.2 1.5 1.2 2.4m-6-2c-2.21 0-4 .9-4 2s1.79 2 4 2s4-.9 4-2s-1.79-2-4-2m0-2c1.12 0 2.17.21 3.07.56c.58-.69.93-1.56.93-2.56a4 4 0 0 0-4-4a4 4 0 0 0-4 4c0 1 .35 1.87.93 2.56c.9-.35 1.95-.56 3.07-.56m2.09-10.86"/></symbol>
+  <symbol id="d-caballo" viewBox="0 0 32 32"><g ><path d="M11.248 14.572c0 .49.4.89.89.89s.891-.4.891-.89V12.89c0-.49-.4-.891-.89-.891s-.891.4-.891.89zM5.68 20.567a1.12 1.12 0 0 1-1.568 0L5.68 19c.428.442.428 1.14 0 1.567"/><path d="M7.094 9.719c-.261.26.115 1.673 1.451 2.26a418 418 0 0 0-3.713 4.078c-.668.741-1.234 1.369-1.674 1.845c-1.044 1.132-1.609 2.338-1.484 3.522c.129 1.22.95 2.1 1.986 2.627c.745.38 1.584.437 2.333.277l.004-.001l6.894-1.504a19 19 0 0 0-2.204 4.069a16 16 0 0 0-.664 2.107a11 11 0 0 0-.164.837l-.002.016v.006l-.001.002v.001l-.14 1.123h11.675l.004.016h6.97l-.048-.137c.554-.098 1.064-.27 1.485-.571c.85-.61 1.104-1.55 1.104-2.573v-10.75c0-1.797-.505-3.066-1.291-3.914a3.97 3.97 0 0 0-1.823-1.119a8.3 8.3 0 0 0-1.562-2.307c-.601-.615-1.319-1.119-2.095-1.357c-.981-1.385-2.285-2.51-3.695-3.201c-2.068-1.013-3.957-1.057-5.516-.813l-.612.095a46 46 0 0 0-.71-.65l-.03-.025l-.001-.001c-.579-.555-1.557-.16-1.568.654v.025L12 4.457c-.002.09-.001.227.003.424c.007.303.023.749.06 1.383c-.23.16-.425.334-.564.517c-.562.739-.881 1.36-1.13 1.842c-.29.565-.484.94-.854 1.096c-.606.254-1.154.107-1.592-.01c-.36-.097-.647-.174-.83.01M13 4.508v.05l.048-.008l-.004-.003zm.004.352L13 4.73l1.41 1.261c.608.544 1.201 1.122 1.522 1.548l.184.244l.01.004q.032.046.057.09a1 1 0 0 1 .134.291l.55-.083c.363.191.855.52 1.3 1.053c.675.806 1.323 2.17 1.163 4.474c-.122 1.705-.898 3.377-1.845 5.327c-1.068.751-2.24 1.297-3.307 1.556L8.56 21.721l.046-.072c.26-.414.513-.943.565-1.495a.5.5 0 0 0-.995-.094c-.031.328-.193.702-.417 1.057c-.22.35-.471.638-.626.788a.5.5 0 0 0-.106.15l-1.454.317h-.002c-.37.08-.73.037-1.004-.103c-.635-.323-.869-.708-.905-1.054c-.04-.381.12-1.04.966-1.957c.457-.496 1.037-1.14 1.717-1.894c1.982-2.198 4.807-5.33 7.871-8.446a1.4 1.4 0 0 1-.564-.403c-.325-.383-.484-.958-.554-1.692h.001a45 45 0 0 1-.096-1.963m2.953 17.437c-.773 1.982-1.303 4.188-.982 6.687h-2.883c.107-.38.255-.844.459-1.366a17.1 17.1 0 0 1 3.32-5.307zm4.336 5.976c-.15-1.099-.297-2.166.458-5.577c.264-1.195 1.05-2.8 1.813-4.356c.654-1.337 1.291-2.638 1.567-3.615c.648-2.296-.142-4.727-.51-5.356c1.396 1.229 2.692 3.412.942 7.256c-.3.658-.607 1.28-.907 1.887c-1.452 2.936-2.736 5.536-2.218 10.363h-1.07c-.021-.21-.048-.407-.075-.602m4.632.032c-.15-1.1-.297-2.166.458-5.578c.26-1.18.7-1.975 1.144-2.78c.392-.709.787-1.425 1.067-2.416c.647-2.295.613-4.408.244-5.037c1.396 1.229 1.162 3.912.35 5.881c-.13.313-.287.645-.458 1.006c-.906 1.91-2.193 4.626-1.668 9.526H25c-.022-.211-.049-.407-.075-.602"/></g></symbol>
+  <symbol id="d-jinete" viewBox="0 0 15 15"><path  d="M10 1a1 1 0 1 0 0 2a1 1 0 0 0 0-2M5.5 3c-.25 0-1 0-.5.75L6.25 6H4.5c-.277.003-.517.1-.75.25c-.806-1.129-1.508-.698-2.24-.25c-.403.247-.816.499-1.26.5a.26.26 0 0 0-.25.25a.26.26 0 0 0 .25.25c.376.02.807-.093 1.238-.207c.656-.173 1.31-.345 1.766-.043C3.16 6.937 3 7.5 3 8l-.002 1.51c-.206.204-.379.123-.555.04c-.14-.065-.283-.13-.443-.05l-1 2.95c0 .25.393.302.5.05l.75-1.756C2.998 10.744 4.5 10 5 9l4 1l2.5 2.5c.197.197.62-.138.46-.385L10 9l2-2.5c.248.5.495.5.986.5H13l.6.75c.388.485 1.22-.007.9-.5l-1.666-2.46L13 4.5c.062-.187-.363-.576-.5-.5l-2 1.5l-1.61-2.313A.5.5 0 0 0 8.5 3zM9 5.25l.5.75l-2.723 1.916a.5.5 0 1 1-.554-.832z"/></symbol>
+  <symbol id="d-palma" viewBox="0 0 15 15"><path  d="M7 6.5s-1 1-1.5 3c-1.5-1.5.25-4 .25-4S4.5 6 2 8.5c-.5-2.5 3-4 3-4s-2 0-4 .5c0-2.5 4.5-2 4.5-2S4.5 2 2 1.5c3-2 5.5 1 5.5 1s.5-2 5-1.5c-2 1-3 2-3 2s4 0 4.5 3c-2-1-4.5-1.5-4.5-1.5s3 1.5 3 4.5C11 7.5 9 6 9 6s.5 2 .5 3.5s-.5 3-1 4.5c0 .5-2.5.5-2.5 0c.5-1.5 1.5-2.5 1.5-4.5s-.5-3-.5-3"/></symbol>
+  <symbol id="d-lazo" viewBox="0 0 24 24"><path  d="M22 9c0-3.87-4.5-7-10-7S2 5.13 2 9v.025c.01 1.87 1.068 3.57 2.78 4.825l.003-.009q.61.445 1.321.81A3.5 3.5 0 0 0 6 15.5c0 1.26.67 2.37 1.67 3c-.21.61-.7 2.46.63 3.55c1.61 1.33 3.36.92 4.26.64c.252-.077.505-.182.78-.296c.716-.296 1.57-.649 2.88-.714c1.456-.08 2.712.13 3.345.237q.232.04.345.053s.95 0 1.06-.93c.11-.94-.94-1.07-.94-1.07s-1.6-.27-3.64-.26c-1.408.005-2.645.45-3.687.824c-1.26.453-2.233.803-2.873.146c-.65-.68-.44-1.32-.23-1.68a3.49 3.49 0 0 0 3.37-3.033a14 14 0 0 0 1.53-.187c4.175-.756 7.3-3.35 7.49-6.476Q22 9.154 22 9m-2 0c0 1.255-.743 2.405-1.968 3.284c-1.332.955-3.235 1.591-5.378 1.7A3.5 3.5 0 0 0 9.5 12c-.927 0-1.772.363-2.399.953a7.6 7.6 0 0 1-1.312-.802l.001-.001C4.688 11.303 4.021 10.224 4 9.056V9c0-2.76 3.58-5 8-5s8 2.24 8 5m-9.001 6.56q-.01.21-.07.4A1.5 1.5 0 0 1 9.5 17a1.5 1.5 0 0 1-1.498-1.584A1.5 1.5 0 0 1 11 15.56"/></symbol>
+  <symbol id="d-estrella" viewBox="0 0 24 24"><path  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2L9.19 8.62L2 9.24l5.45 4.73L5.82 21z"/></symbol>
+  <symbol id="s-vaca" viewBox="0 0 48 48"><path  fill-rule="evenodd" d="M22 29h5q.001.591.157 1.143a.9.9 0 0 0-.49 1.172l.038.094a1 1 0 0 0 1.304.547l.111-.046c.346.402.762.76 1.233 1.06c-.261.487-.083 1.1.404 1.362a1 1 0 0 0 1.354-.408l.083-.154a7.1 7.1 0 0 0 2.024.227l.026.135a1 1 0 1 0 1.963-.38l-.018-.095a6.1 6.1 0 0 0 2.334-1.372l.311 3.729A1 1 0 0 0 38 38h3V20a6.12 6.12 0 0 0-1.27-3.754c.625.168 1.061.413 1.37.71c.557.535.9 1.436.9 3.044l.387 5.42c-.236.365-.387.937-.387 1.58c0 1.105.447 2 1 2s1-.895 1-2c0-.643-.152-1.215-.387-1.58L44 20c0-1.834-.383-3.4-1.514-4.487c-1.117-1.073-2.756-1.477-4.773-1.511C37.637 14 35.556 14 35.5 14v.007a6 6 0 0 0-.278-.007H20.5c-1.935 0-3.395-.288-4.621-.668l-.152-.206c.67-.17 1.345-.442 1.83-.8c1.269-.934 2.007-2.813.381-2.607c-.472.06-.814.072-1.092.082c-.679.023-.98.034-1.88.697c-.367.27-.689.56-.951.847C12.616 10.305 10.753 9.84 7.5 10a.5.5 0 0 0 0 1h1.737c.285.184.53.356.747.52L6.4 16h-.212a2 2 0 0 0-1.916 2.575l.3 1A2 2 0 0 0 6.488 21h3.361a2 2 0 0 1 1.177.383l2.19 1.592q.1.072.203.13c1.567 4.04 3.22 7.186 5.07 8.769l.345 4.14A1 1 0 0 0 19 38h3zm9.81 0H29c0 1.33 1.434 3 4 3c.951 0 1.747-.23 2.372-.586c-1.43-.57-2.539-1.418-3.561-2.414" clip-rule="evenodd"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.2 8.2 0 1 1 8.3 19L4 20Z"/><path d="M9 8.6c-.5 3 3.300 6.600 6.300 6.200l.7-1.700-2-1-.9.9c-1-.4-1.700-1.200-2.100-2.100l.9-.9-1-2L9 8.600Z"/></symbol>
 </svg>
 
 <a class="saltar" href="#catalogo">Ir al catálogo</a>
 
 <!-- ================== HEADER ================== -->
+<div class="costura" aria-hidden="true"></div>
 <header class="cabecera vidrio">
   <a class="marca" href="#inicio">
     <img class="sello" src="img/logo-terra-sabana.webp" data-tipo="logo" width="42" height="42" alt="" fetchpriority="high">
@@ -500,6 +697,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <nav aria-label="Principal">
     <a href="#catalogo">Catálogo</a>
     <a href="#materiales">Materiales</a>
+    <a href="#envios">Envíos</a>
+    <a href="#ubicacion">Ubicación</a>
   </nav>
   <button class="icono" type="button" id="btnTema" aria-label="Cambiar a tema oscuro">
     <svg class="ico luna"><use href="#i-luna"/></svg><svg class="ico sol"><use href="#i-sol"/></svg>
@@ -515,6 +714,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <section class="hero" aria-labelledby="tituloHero">
     <div class="hero-foto">
       <img src="img/ts-horse-horus-fucsia.webp" width="1400" height="1400" fetchpriority="high" alt="Par de botas TS Horse Horus en cuero Tabaco Petrolizado con bordado fucsia">
+      <div class="garzas" aria-hidden="true"><svg class="garza" style="--r:0s;--y:16%;--e:0.8" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-1.2s;--y:20%;--e:0.6" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-2.6s;--y:13%;--e:0.5" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg></div>
       <button class="hero-pie vidrio" type="button" data-accion="pedir" data-id="ts-horse-horus">TS Horse Horus<br><span class="num">$420.000 COP</span></button>
     </div>
     <div class="hero-texto">
@@ -526,6 +726,26 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       </div>
     </div>
   </section>
+
+  <!-- ================== CINTA DE ENVÍOS ================== -->
+  <div class="cinta anima" role="region" aria-label="Envíos a nivel nacional por Inter Rapidísimo"><ul><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul><ul aria-hidden="true"><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul><ul aria-hidden="true"><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul></div>
+
+  <!-- ================== ESCENA LLANERA: ENVÍOS NACIONALES ================== -->
+  <section class="llano anima" id="envios" aria-labelledby="tituloEnv">
+    <div class="cielo" aria-hidden="true"><span class="astro"></span></div>
+    <div class="garzas" aria-hidden="true"><svg class="garza" style="--r:0s;--y:34%;--e:1" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-1.4s;--y:38%;--e:0.8" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-2.5s;--y:30%;--e:0.7" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-11s;--y:24%;--e:0.55" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-12s;--y:27%;--e:0.5" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg></div>
+    <svg class="monte" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C90 52 150 66 220 56S360 30 450 50 620 66 720 48 900 34 1000 54 1180 64 1270 46 1390 50 1440 58V120H0Z"/></svg>
+    <div class="palmar" aria-hidden="true"><svg style="left:6%;height:58%"><use href="#d-palma"/></svg><svg style="left:14%;height:40%"><use href="#d-palma"/></svg><svg style="right:18%;height:46%"><use href="#d-palma"/></svg><svg style="right:7%;height:66%"><use href="#d-palma"/></svg></div>
+    <div class="ganado" aria-hidden="true"><svg><use href="#s-vaca"/></svg><svg><use href="#s-vaca"/></svg><svg><use href="#s-vaca"/></svg></div>
+    <div class="suelo" aria-hidden="true"></div>
+    <div class="tropa" aria-hidden="true"><svg class="caballo jinete" viewBox="0 -50 240 215"><g class="cuerpo"><g class="pata t" style="transform-origin:80px 88px;--d:-0.53s"><path d="M69 82C70 98 75 106 76 118L84 119C86 106 91 96 90 82Z"/><g class="cana t" style="transform-origin:80px 117px;--d:-0.53s"><path d="M75.5 115L77.5 138L76 146L86 146L83 138L84.5 115Z"/></g></g><g class="pata f" style="transform-origin:152px 90px;--d:-0.54s"><path d="M144 84C145 100 147 108 148 120L156 121C158 108 160 98 159 84Z"/><g class="cana f" style="transform-origin:152px 119px;--d:-0.54s"><path d="M147.5 117L149.5 140L148 148L158 148L155 140L156.5 117Z"/></g></g><g class="cola"><path d="M64 66C50 54 34 58 22 70C14 78 6 78 -2 74C6 88 22 90 32 82C42 74 52 76 64 80Z"/></g><path d="M58 80C56 62 74 56 90 59C108 63 126 64 142 56C156 48 166 32 180 21L181 8L190 18C198 21 206 31 215 41C219 46 217 52 211 53C205 54 198 49 190 49C182 60 180 76 172 88C164 100 148 102 134 101C118 100 104 95 92 100C76 104 60 98 58 80Z"/><path d="M184 15C172 14 160 22 154 32C146 32 140 38 136 46C130 46 124 50 120 56C136 62 152 54 160 44C168 34 178 28 184 15Z"/><g class="pata t" style="transform-origin:74px 86px;--d:-0.62s"><path d="M62 80C63 96 69 104 70 116L78 117C80 104 86 94 85 80Z"/><g class="cana t" style="transform-origin:74px 115px;--d:-0.62s"><path d="M69.5 113L71.5 136L70 144L80 144L77 136L78.5 113Z"/></g></g><g class="pata f" style="transform-origin:158px 90px;--d:-0.62s"><path d="M149.5 84C150.5 100 153 108 154 120L162 121C164 108 166.5 98 165.5 84Z"/><g class="cana f" style="transform-origin:158px 119px;--d:-0.62s"><path d="M153.5 117L155.5 140L154 148L164 148L161 140L162.5 117Z"/></g></g><path d="M112 62C108 44 116 22 130 14C138 10 146 16 144 24C142 34 134 44 134 56L146 74L150 92L158 95L157 100L142 99L132 80L112 72Z"/><circle cx="144" cy="4" r="9"/><path d="M130 18C138 12 142 4 146 -14L151 -34L156 -33L153 -12C150 6 146 18 138 28Z"/><path d="M140 26C150 38 160 42 172 40L172 45C156 48 144 42 134 32Z"/><g class="lazo"><ellipse cx="170" cy="-38" rx="44" ry="9"/><path d="M153 -34C150 -20 152 0 160 40"/></g></g></svg><span class="polvo" aria-hidden="true"><i></i><i></i><i></i></span><svg class="caballo b" viewBox="0 -50 240 215"><g class="cuerpo"><g class="pata t" style="transform-origin:80px 88px;--d:-0.53s"><path d="M69 82C70 98 75 106 76 118L84 119C86 106 91 96 90 82Z"/><g class="cana t" style="transform-origin:80px 117px;--d:-0.53s"><path d="M75.5 115L77.5 138L76 146L86 146L83 138L84.5 115Z"/></g></g><g class="pata f" style="transform-origin:152px 90px;--d:-0.54s"><path d="M144 84C145 100 147 108 148 120L156 121C158 108 160 98 159 84Z"/><g class="cana f" style="transform-origin:152px 119px;--d:-0.54s"><path d="M147.5 117L149.5 140L148 148L158 148L155 140L156.5 117Z"/></g></g><g class="cola"><path d="M64 66C50 54 34 58 22 70C14 78 6 78 -2 74C6 88 22 90 32 82C42 74 52 76 64 80Z"/></g><path d="M58 80C56 62 74 56 90 59C108 63 126 64 142 56C156 48 166 32 180 21L181 8L190 18C198 21 206 31 215 41C219 46 217 52 211 53C205 54 198 49 190 49C182 60 180 76 172 88C164 100 148 102 134 101C118 100 104 95 92 100C76 104 60 98 58 80Z"/><path d="M184 15C172 14 160 22 154 32C146 32 140 38 136 46C130 46 124 50 120 56C136 62 152 54 160 44C168 34 178 28 184 15Z"/><g class="pata t" style="transform-origin:74px 86px;--d:-0.62s"><path d="M62 80C63 96 69 104 70 116L78 117C80 104 86 94 85 80Z"/><g class="cana t" style="transform-origin:74px 115px;--d:-0.62s"><path d="M69.5 113L71.5 136L70 144L80 144L77 136L78.5 113Z"/></g></g><g class="pata f" style="transform-origin:158px 90px;--d:-0.62s"><path d="M149.5 84C150.5 100 153 108 154 120L162 121C164 108 166.5 98 165.5 84Z"/><g class="cana f" style="transform-origin:158px 119px;--d:-0.62s"><path d="M153.5 117L155.5 140L154 148L164 148L161 140L162.5 117Z"/></g></g></g></svg><svg class="caballo c" viewBox="0 -50 240 215"><g class="cuerpo"><g class="pata t" style="transform-origin:80px 88px;--d:-0.53s"><path d="M69 82C70 98 75 106 76 118L84 119C86 106 91 96 90 82Z"/><g class="cana t" style="transform-origin:80px 117px;--d:-0.53s"><path d="M75.5 115L77.5 138L76 146L86 146L83 138L84.5 115Z"/></g></g><g class="pata f" style="transform-origin:152px 90px;--d:-0.54s"><path d="M144 84C145 100 147 108 148 120L156 121C158 108 160 98 159 84Z"/><g class="cana f" style="transform-origin:152px 119px;--d:-0.54s"><path d="M147.5 117L149.5 140L148 148L158 148L155 140L156.5 117Z"/></g></g><g class="cola"><path d="M64 66C50 54 34 58 22 70C14 78 6 78 -2 74C6 88 22 90 32 82C42 74 52 76 64 80Z"/></g><path d="M58 80C56 62 74 56 90 59C108 63 126 64 142 56C156 48 166 32 180 21L181 8L190 18C198 21 206 31 215 41C219 46 217 52 211 53C205 54 198 49 190 49C182 60 180 76 172 88C164 100 148 102 134 101C118 100 104 95 92 100C76 104 60 98 58 80Z"/><path d="M184 15C172 14 160 22 154 32C146 32 140 38 136 46C130 46 124 50 120 56C136 62 152 54 160 44C168 34 178 28 184 15Z"/><g class="pata t" style="transform-origin:74px 86px;--d:-0.62s"><path d="M62 80C63 96 69 104 70 116L78 117C80 104 86 94 85 80Z"/><g class="cana t" style="transform-origin:74px 115px;--d:-0.62s"><path d="M69.5 113L71.5 136L70 144L80 144L77 136L78.5 113Z"/></g></g><g class="pata f" style="transform-origin:158px 90px;--d:-0.62s"><path d="M149.5 84C150.5 100 153 108 154 120L162 121C164 108 166.5 98 165.5 84Z"/><g class="cana f" style="transform-origin:158px 119px;--d:-0.62s"><path d="M153.5 117L155.5 140L154 148L164 148L161 140L162.5 117Z"/></g></g></g></svg></div>
+    <div class="llano-texto">
+      <h2 id="tituloEnv">Envíos a nivel nacional</h2>
+      <p>Tu par sale de Tame, Arauca, y llega a cualquier ciudad de Colombia por <strong>Inter Rapidísimo</strong>.</p>
+      <a class="btn btn-noche" data-wa="Hola Terra Sabana, quiero cotizar un envío por Inter Rapidísimo a mi ciudad." href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener">Cotizar envío a mi ciudad</a>
+    </div>
+  </section>
+  <div class="cinta ciudades anima" role="region" aria-label="Enviamos a toda Colombia"><ul><li>Bogotá</li><li>Medellín</li><li>Cali</li><li>Villavicencio</li><li>Yopal</li><li>Arauca</li><li>Bucaramanga</li><li>Cúcuta</li><li>Barranquilla</li><li>Cartagena</li><li>Santa Marta</li><li>Montería</li><li>Valledupar</li><li>Pereira</li><li>Manizales</li><li>Ibagué</li><li>Neiva</li><li>Pasto</li><li>Tunja</li><li>Popayán</li></ul><ul aria-hidden="true"><li>Bogotá</li><li>Medellín</li><li>Cali</li><li>Villavicencio</li><li>Yopal</li><li>Arauca</li><li>Bucaramanga</li><li>Cúcuta</li><li>Barranquilla</li><li>Cartagena</li><li>Santa Marta</li><li>Montería</li><li>Valledupar</li><li>Pereira</li><li>Manizales</li><li>Ibagué</li><li>Neiva</li><li>Pasto</li><li>Tunja</li><li>Popayán</li></ul></div>
 
   <!-- ================== CATÁLOGO ================== -->
   <section class="banda" id="catalogo" aria-labelledby="tituloCat">
@@ -589,6 +809,62 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <li><strong>60 días de garantía</strong>Garantía artesanal. Botas y botines incluyen Grasa Premium de obsequio.</li>
     </ul>
   </section>
+
+  <!-- ================== CÓMO PEDIR ================== -->
+  <section class="banda pasos-sec" aria-labelledby="tituloPasos">
+    <h2 id="tituloPasos">Así pides tu par</h2>
+    <ol class="pasos rev">
+      <li><h3>Elige modelo y talla</h3><p>Toca «Pedir rápido» y marca talla, cuero, suela y cierre. En la Ónix puedes probar tu logo.</p></li>
+      <li><h3>Envía por WhatsApp</h3><p>El pedido se escribe solo, con el total y el anticipo. Tú solo lo envías.</p></li>
+      <li><h3>Lo hacemos y sale</h3><p>En 8 a 10 días hábiles está listo y lo despachamos por Inter Rapidísimo.</p></li>
+    </ol>
+  </section>
+
+  <!-- ================== UBICACIÓN Y TIKTOK ================== -->
+  <section class="banda nosotros" id="ubicacion" aria-labelledby="tituloUbi">
+    <article class="mapa rev">
+      <div class="mapa-marco" id="mapaMarco">
+        <svg class="caminos" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="rio" d="M-20 60C90 90 130 30 230 70S380 150 470 110 580 60 640 90"/><path class="via" d="M-20 250C80 230 170 240 300 160S470 60 640 30"/><path class="via" d="M300 160C330 210 400 250 450 320"/></svg>
+        <span class="pin" aria-hidden="true"><svg class="ico"><use href="#i-pin"/></svg></span>
+        <button class="btn btn-cuero" type="button" id="verMapa">Ver mapa aquí</button>
+      </div>
+      <div class="mapa-txt">
+        <h2 id="tituloUbi">Tame, Arauca</h2>
+        <p>Somos tienda virtual con sede física en el llano colombiano. Escríbenos y te damos la dirección para visitarnos.</p>
+        <div class="acciones">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tame%2C%20Arauca%2C%20Colombia" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="btn btn-wa" data-wa="Hola Terra Sabana, quiero visitarlos en Tame. ¿Me dan la dirección?" href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener">Pedir la dirección</a>
+        </div>
+      </div>
+    </article>
+    <article class="tiktok rev" id="tiktok">
+      <div class="telefonos" aria-hidden="true">
+        <span><img src="img/riat.webp" width="900" height="900" loading="lazy" decoding="async" alt=""></span>
+        <span><img src="img/onix-personalizadas.webp" width="900" height="900" loading="lazy" decoding="async" alt=""><svg class="ico"><use href="#i-play"/></svg></span>
+        <span><img src="img/femm.webp" width="900" height="900" loading="lazy" decoding="async" alt=""></span>
+      </div>
+      <h2>@terrasabana</h2>
+      <p>Mira en TikTok nuestros modelos y pedidos.</p>
+      <div class="acciones">
+        <a class="btn btn-claro" href="https://www.tiktok.com/@terrasabana" target="_blank" rel="noopener">Seguir en TikTok</a>
+        <button class="btn btn-linea" type="button" id="verTiktok">Ver videos aquí</button>
+      </div>
+      <div id="tiktokMarco"></div>
+    </article>
+  </section>
+
+  <!-- ================== PREGUNTAS ================== -->
+  <section class="banda preguntas" aria-labelledby="tituloPre">
+    <h2 id="tituloPre">Preguntas frecuentes</h2>
+    <div>
+      <details name="faq"><summary>¿Cómo pago?</summary><p>Con el 50% de anticipo empezamos a fabricar. Recibimos Nequi, Daviplata y transferencia bancaria.</p></details>
+      <details name="faq"><summary>¿Hay contraentrega?</summary><p>Sí, para un solo par estándar, sin logo ni personalización. Pedimos un anticipo aproximado de $40.000 o $50.000 COP según el modelo.</p></details>
+      <details name="faq"><summary>¿Cuánto se demora?</summary><p>8 días hábiles para pares estándar y 10 para personalizados, más el tiempo de la transportadora.</p></details>
+      <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>El flete lo paga el comprador y depende de tu ciudad. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
+      <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
+      <details name="faq"><summary>¿Qué garantía tienen?</summary><p>60 días de garantía artesanal. Las botas y botines llevan Grasa Premium de obsequio para cuidar el cuero.</p></details>
+    </div>
+  </section>
 </main>
 
 <!-- ================== FOOTER ================== -->
@@ -596,13 +872,13 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <div class="pie">
     <div>
       <span class="marca"><img class="sello" src="img/logo-terra-sabana.webp" data-tipo="logo" width="52" height="52" loading="lazy" decoding="async" alt="">Terra Sabana</span>
-      <p>Tienda virtual colombiana de calzado artesanal en cuero 100% genuino cosido a mano.</p>
+      <p>Tienda virtual colombiana de calzado artesanal en cuero 100% genuino cosido a mano. Tame, Arauca.</p>
     </div>
     <ul>
       <li><a data-wa="Hola Terra Sabana, quiero más información." href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener" class="num">+57 312 596 2533</a></li>
       <li><a href="https://wa.me/c/573125962533" target="_blank" rel="noopener">Catálogo de WhatsApp</a></li>
       <li><a href="https://whatsapp.com/channel/0029VbERtuf3gvWdXgbFPc1q" target="_blank" rel="noopener">Canal de WhatsApp</a></li>
-      <li><a href="https://www.tiktok.com/@terrasabana" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.tiktok.com/@terrasabana" target="_blank" rel="noopener">TikTok @terrasabana</a></li>
       <li><a href="https://sites.google.com/view/terra-sabana/pagina-principal" target="_blank" rel="noopener">Google Sites</a></li>
     </ul>
   </div>
@@ -668,16 +944,22 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
         <div class="escenario" id="escenario" tabindex="0" role="group" aria-label="Vista previa. Arrastra el diseño o usa las flechas del teclado para moverlo.">
           <img id="estFoto" src="img/onix-conac.webp" width="1400" height="1400" alt="Bota Ónix Sin Personalizar en Cuero Coñac">
         </div>
-        <p class="suave" style="font-size:14px;margin-top:8px">Arrastra el diseño para ubicarlo. Foto de referencia en Cuero Coñac.</p>
+        <p class="suave" style="font-size:14px;margin-top:8px">Arrastra el diseño para ubicarlo.<span id="estNota"></span></p>
       </div>
       <div class="controles">
+        <div class="grupo">
+          <p class="titulo">Cuero <span id="estCuero"></span></p>
+          <div id="estCueros" role="radiogroup" aria-label="Cuero de la bota"></div>
+        </div>
         <div class="opciones" role="radiogroup" aria-label="Qué quieres bordar">
-          <label class="opcion"><input type="radio" name="capa" value="logo" checked><span>Logo o sello</span></label>
+          <label class="opcion"><input type="radio" name="capa" value="logo" checked><span>Logo o figura</span></label>
           <label class="opcion"><input type="radio" name="capa" value="texto"><span>Nombre o texto</span></label>
         </div>
         <div class="grupo" id="panelLogo">
-          <label class="btn btn-cuero subir"><span id="subirTxt">Subir logo</span><input type="file" id="archivo" accept="image/*" aria-label="Subir logo"></label>
+          <div class="disenos" id="estDisenos" role="radiogroup" aria-label="Figuras de ejemplo"></div>
+          <label class="btn btn-cuero subir"><span id="subirTxt">Subir mi logo</span><input type="file" id="archivo" accept="image/*" aria-label="Subir logo"></label>
           <p class="suave" style="font-size:14px">El fondo se quita solo. Funciona mejor con un logo de fondo liso.</p>
+          <p class="aviso" id="avisoApp" hidden>Si no se abre tu galería, abre esta página en Chrome o Safari.</p>
         </div>
         <div class="grupo" id="panelTexto" hidden>
           <label class="campo">Texto<input type="text" id="estTexto" maxlength="22" placeholder="Ej: La Esperanza" autocomplete="off"></label>
@@ -714,6 +996,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
    - estandar / personalizado: precios en COP, sin puntos.
    - cierre: opción marcada al abrir el pedido (nombre exacto de CIERRES).
    - sinCierre: true = el modelo no lleva cierre lateral.
+   - fotos: fotos del mismo modelo en otros cueros (la foto cambia al tocar el color).
    - siempreCustom: true = la referencia siempre es personalizada.
    ================================================================== */
 const TELEFONO = '573125962533';
@@ -721,6 +1004,7 @@ const URL_TIENDA = 'https://andreyparra21.github.io/Terra-Sabana/';
 
 const PRODUCTOS = [
   { id: 'onix-sin-personalizar', nombre: 'Ónix Sin Personalizar', cat: 'onix', estandar: 271000, personalizado: 309000, img: 'img/onix-conac.webp', cuero: 'Cuero Coñac', estudio: true, grasa: true, etiqueta: 'Prueba tu logo', cierre: 'Con orejita', tam: 'grande',
+    fotos: { 'Cuero Negro': 'img/onix-negro.webp', 'Cuero Miel': 'img/onix-miel.webp', 'Cuero Tabaco Petrolizado': 'img/onix-petrolizado.webp' },
     desc: 'Base limpia en cuero 100% genuino con cordones y cierre lateral interno. Úsala estándar o abre el estudio para probar tu sello, logo o nombre en 15 colores de hilo.' },
   { id: 'onix-personalizadas', nombre: 'Ónix Personalizadas', cat: 'onix', estandar: 309000, personalizado: 309000, img: 'img/onix-personalizadas.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Más pedida', cierre: 'Con orejita', siempreCustom: true,
     desc: 'Referencias bordadas a medida del taller (hierros ganaderos, nombres y emblemas llaneros).' },
@@ -741,12 +1025,16 @@ const PRODUCTOS = [
   { id: 'hart', nombre: 'Hart', cat: 'botas', estandar: 311000, personalizado: 321000, img: 'img/hart.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
     desc: 'Bota alta de cordones con herrajes en acero inoxidable y suela dentada miel.' },
   { id: 'magnate-ts', nombre: 'Magnate TS', cat: 'botas', estandar: 299000, personalizado: 315000, img: 'img/magnate-ts.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Bitono', cierre: 'Con orejita',
+    fotos: { 'Cuero Coñac': 'img/magnate-conac.webp', 'Cuero Miel': 'img/magnate-miel.webp', 'Cuero Negro': 'img/magnate-negro.webp' },
     desc: 'Bota de cordones y cierre lateral con acabado artesanal y contraste de tonos de cuero.' },
   { id: 'riat', nombre: 'Riat', cat: 'botas', estandar: 291000, personalizado: 291000, img: 'img/riat.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: '', cierre: 'Sin orejita',
+    fotos: { 'Cuero Tabaco Petrolizado': 'img/riat-petrolizado.webp', 'Cuero Negro': 'img/riat-negro.webp' },
     desc: 'Bota de cordones con cierre lateral interno práctico, puntera cosida y presilla trasera en cuero.' },
   { id: 'rustico-ts', nombre: 'Rústico TS', cat: 'botas', estandar: 291000, personalizado: 291000, img: 'img/rustico-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Todoterreno', cierre: 'Sin cierre lateral',
+    fotos: { 'Cuero Tabaco Petrolizado': 'img/rustico-petrolizado.webp', 'Cuero Negro': 'img/rustico-negro.webp' },
     desc: 'Bota en cuero grueso con cuello acolchado, herrajes metálicos en acero inoxidable y suela dentada.' },
   { id: 'blakart', nombre: 'Blakart', cat: 'botas', estandar: 271000, personalizado: 291000, img: 'img/blakart-miel.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Esencial', cierre: 'Sin cierre lateral',
+    fotos: { 'Cuero Coñac': 'img/blakart-conac.webp', 'Cuero Negro': 'img/blakart-negro.webp' },
     desc: 'Bota versátil de cordones con cortes anatómicos y puntera reforzada en cuatro tonos de cuero.' },
   { id: 'cotizas-llaneras', nombre: 'Cotizas llaneras', cat: 'cotizas', estandar: 121000, personalizado: 121000, img: 'img/cotizas-llaneras.webp', cuero: 'Cuero Tabaco Claro', grasa: false, etiqueta: 'Tradición', sinCierre: true,
     desc: 'Cotizas artesanales en cuero genuino con suela crepé ligera y flexible.' }
@@ -779,6 +1067,8 @@ const HILOS = [
   ['Amarillo', '#facc15'], ['Naranja', '#ec5c10'], ['Morado', '#8426d4'], ['Beige / Crema', '#ead6b4'], ['Gris Plata', '#a4acb6']
 ];
 const FUENTES = ['Playfair Display', 'Rye', 'Great Vibes', 'Cinzel'];
+/* Figuras listas para probar en el estudio: [nombre, id del dibujo] */
+const DISENOS = [['Herradura', 'd-herradura'], ['Caballo', 'd-caballo'], ['Jinete', 'd-jinete'], ['Res', 'd-res'], ['Palma', 'd-palma'], ['Lazo', 'd-lazo'], ['Estrella', 'd-estrella']];
 const PESO = { 'Playfair Display': 700, 'Rye': 400, 'Great Vibes': 400, 'Cinzel': 700 };
 
 const REGLAS = {
@@ -814,6 +1104,7 @@ const estado = {
 
 const suelasDe = p => p.cat === 'cotizas' ? [SUELAS[2]] : SUELAS.slice(0, 2);
 const cierresDe = p => p.sinCierre ? [CIERRES[2]] : CIERRES;
+const fotoEn = (p, cuero) => p.fotos?.[cuero] || p.img;
 const precioDe = i => { const p = producto(i.id); return i.custom ? p.personalizado : p.estandar; };
 
 /* Regla de pago en un solo lugar: la usan el pedido, la cotización, el dock y el mensaje */
@@ -838,6 +1129,31 @@ function avisar(texto) {
   relojToast = setTimeout(() => t.classList.remove('ver'), 3200);
 }
 
+/* Cambia una foto sin parpadeo: espera a que la nueva esté lista */
+function cambiarFoto(img, src) {
+  if (!img || img.dataset.pide === src || (!img.dataset.pide && img.getAttribute('src') === src)) return;
+  img.dataset.pide = src;
+  const nueva = new Image();
+  nueva.src = src;
+  (nueva.decode ? nueva.decode() : Promise.resolve()).catch(() => {}).then(() => { if (img.dataset.pide === src) { delete img.dataset.respaldo; img.src = src; } });
+}
+const vibrar = () => { try { navigator.vibrate?.(8); } catch (e) {} };
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* La foto vuela hasta el carrito al añadir un par */
+function volarAlCarrito(img) {
+  if (quieto || !img?.animate) return;
+  const a = img.getBoundingClientRect(), copia = img.cloneNode();
+  const destino = [...document.querySelectorAll('[data-accion="carrito"]')].map(x => x.getBoundingClientRect()).filter(x => x.width).pop();
+  if (!destino) return;
+  copia.className = 'vuela'; copia.alt = ''; copia.removeAttribute('loading');
+  Object.assign(copia.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+  document.body.append(copia);
+  const x = destino.left + 26 - a.left - a.width / 2, y = destino.top + destino.height / 2 - a.top - a.height / 2;
+  copia.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x * .4}px, ${Math.min(y * .3, -40)}px) scale(.8)`, opacity: 1, offset: .4 }, { transform: `translate(${x}px, ${y}px) scale(.12)`, opacity: .4 }], { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.catch(() => {}).then(() => copia.remove());
+  document.querySelectorAll('.contador').forEach(c => { c.classList.remove('salta'); void c.offsetWidth; c.classList.add('salta'); });
+}
+
 function abrirWhatsApp(texto) {
   const a = document.createElement('a');
   a.href = enlaceWA(texto); a.target = '_blank'; a.rel = 'noopener';
@@ -851,7 +1167,24 @@ const opcion = (name, valor, marcado, texto = valor, nota = '') =>
   `<label class="opcion"><input type="radio" name="${name}" value="${esc(valor)}"${marcado ? ' checked' : ''}><span>${esc(texto)}${nota ? `<small>${esc(nota)}</small>` : ''}</span></label>`;
 const muestra = (name, nombre, hex, marcado) =>
   `<label class="opcion" title="${esc(nombre)}" style="--tono:${hex}"><input type="radio" name="${name}" value="${esc(nombre)}" aria-label="${esc(nombre)}"${marcado ? ' checked' : ''}><span></span></label>`;
-const fotoDe = p => `<img src="${p.img}" alt="${esc(p.nombre)} en ${esc(p.cuero)}" width="900" height="900" loading="lazy" decoding="async">`;
+/* Cueros con textura real y nombre visible */
+const cuerosHTML = (name, elegido) => `<div class="pieles">${CUEROS.map(c => `<label class="opcion piel" style="--tono:${c.hex}"><input type="radio" name="${name}" value="${esc(c.nombre)}"${c.nombre === elegido ? ' checked' : ''}><span><i><img src="${c.img}" data-tipo="cuero" width="120" height="120" alt="" decoding="async"></i>${esc(c.nombre.replace('Cuero ', ''))}</span></label>`).join('')}</div>`;
+/* Etiqueta y muestra ampliada que acompañan a la foto grande */
+function mostrarCuero(caja, p, nombre) {
+  const c = CUEROS.find(x => x.nombre === nombre), hay = !!p.fotos?.[nombre] || nombre === p.cuero;
+  cambiarFoto($('img', caja), fotoEn(p, nombre));
+  let m = $('.lupa', caja);
+  if (!m) { m = document.createElement('div'); m.className = 'lupa'; m.innerHTML = '<i><img data-tipo="cuero" alt=""></i><b></b><small></small>'; caja.append(m); }
+  const img = $('img', m);
+  m.style.setProperty('--tono', c.hex);
+  img.hidden = false; delete img.dataset.respaldo; img.src = c.img;
+  $('b', m).textContent = c.nombre;
+  $('small', m).textContent = hay ? c.nota : `Tu par se hace en este tono. La foto muestra ${p.cuero}.`;
+  m.classList.toggle('grande-lupa', !hay);
+  if (m.dataset.c && m.dataset.c !== nombre && !quieto) m.animate([{ transform: 'scale(.9)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+  m.dataset.c = nombre;
+}
+const fotoDe = (p, cuero = p.cuero) => `<img src="${fotoEn(p, cuero)}" alt="${esc(p.nombre)} en ${esc(p.fotos?.[cuero] ? cuero : p.cuero)}" width="900" height="900" loading="lazy" decoding="async">`;
 const pasoHTML = (valor, extra) => `<div class="paso">
   <button class="icono" type="button" data-paso="-1" aria-label="Quitar un par">−</button>
   <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="${valor}" aria-label="Cantidad de pares" ${extra}>
@@ -888,6 +1221,7 @@ function pintarCatalogo() {
       </button>
       <h3>${esc(p.nombre)}</h3>
       <p class="precio num">${cop(p.estandar)}${p.personalizado > p.estandar ? `<span class="nota-precio">${p.estudio ? 'Con logo' : 'Personalizada'} ${cop(p.personalizado)}</span>` : ''}</p>
+      ${p.fotos ? `<div class="tonos" role="group" aria-label="Ver ${esc(p.nombre)} en otro cuero">${CUEROS.filter(c => c.nombre === p.cuero || p.fotos[c.nombre]).map(c => `<button class="tono" type="button" data-tono="${esc(c.nombre)}" data-id="${p.id}" style="--tono:${c.hex}" aria-label="${esc(c.nombre)}" title="${esc(c.nombre)}" aria-pressed="${c.nombre === p.cuero}"></button>`).join('')}</div>` : ''}
       <p class="desc">${esc(p.desc)}</p>
       <div class="acciones">
         <button class="btn btn-cuero" type="button" data-accion="pedir" data-id="${p.id}">Pedir rápido</button>
@@ -912,6 +1246,17 @@ function pintarCatalogo() {
   document.head.append(ld);
 }
 
+/* Transición nativa del navegador (si no existe, el cambio es inmediato) */
+function transicion(cambio, tarjetas) {
+  if (quieto || !document.startViewTransition) { cambio(); return null; }
+  const lista = tarjetas ? PRODUCTOS.map(p => $('#m-' + p.id)) : [];
+  const nombrar = si => lista.forEach(t => { t.style.viewTransitionName = si ? t.id : ''; });
+  nombrar(true);
+  const v = document.startViewTransition(cambio);
+  v.finished.catch(() => {}).then(() => nombrar(false));
+  return v;
+}
+
 let categoria = 'todos';
 function filtrar() {
   const q = plano($('#buscar').value.trim());
@@ -929,7 +1274,8 @@ function filtrar() {
 $('#filtros').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]');
   if (!b) return;
-  categoria = b.dataset.cat; filtrar();
+  vibrar();
+  transicion(() => { categoria = b.dataset.cat; filtrar(); }, true);
   b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 });
 $('#buscar').addEventListener('input', filtrar);
@@ -978,19 +1324,15 @@ function abrirPedido(id, previo = {}) {
 
   $('#pedTitulo').textContent = p.nombre;
   $('#pedCuerpo').innerHTML = `
-    <div class="resumen-foto">
-      <figure class="foto">${fotoDe(p).replace('loading="lazy" ', '')}</figure>
-      <div><p>${esc(p.desc)}</p></div>
+    <div class="visor"><figure class="foto foto-pedido">${fotoDe(p, s.cuero).replace('loading="lazy" ', '')}</figure></div>
+    <div class="grupo" role="radiogroup" aria-label="Cuero">
+      <p class="titulo">Toca un cuero para verlo</p>
+      ${cuerosHTML('cuero', s.cuero)}
     </div>
     <fieldset class="grupo">
       <legend class="titulo" style="margin-bottom:6px">Talla</legend>
       <div class="tallas">${tallas.map(t => opcion('talla', t, t === +s.talla)).join('')}</div>
     </fieldset>
-    <div class="grupo" role="radiogroup" aria-label="Cuero">
-      <p class="titulo">Cuero <span id="pedCuero"></span></p>
-      <div class="muestras">${CUEROS.map(c => muestra('cuero', c.nombre, c.hex, c.nombre === s.cuero)).join('')}</div>
-      <p class="suave" style="font-size:14px">La foto es de referencia; tu par se hace en el cuero que elijas.</p>
-    </div>
     ${p.siempreCustom ? '' : `<div class="grupo" role="radiogroup" aria-label="Versión">
       <p class="titulo">Versión</p>
       <div class="opciones">
@@ -1007,13 +1349,14 @@ function abrirPedido(id, previo = {}) {
       <div class="grupo" role="radiogroup" aria-label="Cierre"><p class="titulo">Cierre</p><div class="opciones">${cierres.map(o => opcion('cierre', o.nombre, o.nombre === s.cierre, o.nombre, o.nota)).join('')}</div></div>
       <div class="grupo" role="radiogroup" aria-label="Horma"><p class="titulo">Horma</p><div class="opciones">${HORMAS.map(h => opcion('horma', h, h === s.horma)).join('')}</div></div>
     </details>
+    <p class="suave" style="font-size:15px">${esc(p.desc)}</p>
     <div class="fila"><strong>Cantidad de pares</strong>${pasoHTML(s.cant, 'name="cant"')}</div>
     <div id="pedPago"></div>
     ${datosHTML()}`;
   $('#pedPago').innerHTML = pagoHTML('pago', calcular([{ ...s, id }], estado.pago));
 
   actualizarPedido();
-  if (!$('#dlgPedido').open) $('#dlgPedido').showModal();
+  abrirModal($('#dlgPedido'));
   $('#pedCuerpo').scrollTop = 0;
   const caja = $('.tallas'), t = $('.tallas input:checked').parentElement;
   caja.scrollLeft = t.offsetLeft - caja.clientWidth / 2 + t.offsetWidth / 2;
@@ -1033,7 +1376,7 @@ function leerPedido() {
 function actualizarPedido() {
   const i = leerPedido(), p = estado.actual, form = $('#formPedido');
   const c = calcular([i], form.elements.pago?.value);
-  $('#pedCuero').textContent = i.cuero;
+  if ($('.lupa', $('#pedCuerpo'))?.dataset.c !== i.cuero) mostrarCuero($('#pedCuerpo .visor'), p, i.cuero);
   $('#pedDetalle').textContent = [i.suela, i.cierre, i.horma].join(' · ');
   $('#zonaCustom').hidden = !i.custom;
   if (p.estudio) {
@@ -1075,7 +1418,7 @@ function pintarCarrito() {
   $('#carItems').innerHTML = hay ? estado.carrito.map((i, n) => {
     const p = producto(i.id);
     return `<article class="item" data-n="${n}">
-      <figure class="foto">${fotoDe(p)}</figure>
+      <figure class="foto">${fotoDe(p, i.cuero)}</figure>
       <div class="grupo" style="gap:6px">
         <h3>${esc(p.nombre)}</h3>
         <p>${detalle(i)}</p>
@@ -1091,7 +1434,7 @@ function pintarCarrito() {
 }
 
 function abrirCarrito() {
-  $('#dlgCarrito').showModal();
+  abrirModal($('#dlgCarrito'));
   $('#carDatos').innerHTML = datosHTML();
   pintarCarrito();
 }
@@ -1116,7 +1459,7 @@ function mensaje(items, pago) {
   l.push(`Entrega de fabricación: ${c.dias} días hábiles`, 'Envío: Inter Rapidísimo, flete a cargo del comprador');
   if (items.some(i => producto(i.id).grasa)) l.push('Obsequio: Grasa Premium en botas y botines');
   l.push('', '*Datos de envío*', `Nombre: ${d.nombre}`, `Ciudad: ${d.ciudad}`, `Cédula: ${d.cedula}`);
-  if (items.some(i => i.diseno.includes('Logo'))) l.push('', 'Adjunto la imagen de mi diseño.');
+  if (items.some(i => i.diseno)) l.push('', 'Adjunto la imagen de mi diseño.');
   return l.join('\n');
 }
 
@@ -1124,6 +1467,9 @@ function mensaje(items, pago) {
    JS 9 · EVENTOS GENERALES
    ================================================================== */
 const cerrar = d => d.close();
+/* Marca la página mientras hay un modal: frena el fondo y las animaciones */
+const abrirModal = d => { if (!d.open) d.showModal(); document.documentElement.classList.add('modal'); };
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => document.documentElement.classList.toggle('modal', !!$('dialog[open]'))));
 
 document.addEventListener('click', e => {
   /* Tocar fuera del modal lo cierra */
@@ -1143,18 +1489,27 @@ document.addEventListener('click', e => {
     } else actualizarPedido();
     return;
   }
+  /* Puntos de color de la tarjeta: cambian la foto y quedan elegidos para el pedido */
+  const tono = e.target.closest('[data-tono]');
+  if (tono) {
+    const p = producto(tono.dataset.id), t = tono.closest('.tarjeta');
+    cambiarFoto($('.foto img', t), fotoEn(p, tono.dataset.tono));
+    t.dataset.cuero = tono.dataset.tono; vibrar();
+    tono.parentElement.querySelectorAll('.tono').forEach(b => b.setAttribute('aria-pressed', b === tono));
+    return;
+  }
   const quitar = e.target.closest('[data-quitar]');
   if (quitar) { estado.carrito.splice(+quitar.dataset.quitar, 1); sincronizar(); avisar('Par retirado'); return; }
 
   const b = e.target.closest('[data-accion]');
   if (!b) return;
   switch (b.dataset.accion) {
-    case 'pedir': estado.diseno = ''; abrirPedido(b.dataset.id); break;
+    case 'pedir': estado.diseno = ''; abrirPedido(b.dataset.id, { cuero: b.closest('.tarjeta')?.dataset.cuero }); break;
     case 'cerrar': cerrar(b.closest('dialog')); break;
     case 'carrito': abrirCarrito(); break;
     case 'ir-catalogo': cerrar($('#dlgCarrito')); $('#catalogo').scrollIntoView(); break;
     case 'agregar': {
-      agregar(leerPedido()); cerrar($('#dlgPedido')); avisar('Par añadido a tu cotización'); break;
+      agregar(leerPedido()); volarAlCarrito($('#pedCuerpo .foto img')); cerrar($('#dlgPedido')); vibrar(); avisar('Par añadido a tu cotización'); break;
     }
     case 'compartir': compartirModelo(); break;
     case 'dock-wa': {
@@ -1204,11 +1559,16 @@ function rotularTema() {
   $('meta[name="theme-color"]').content = oscuro ? '#150e0a' : '#f6efe4';
 }
 $('#btnTema').addEventListener('click', () => {
+  const r = document.documentElement, b = $('#btnTema').getBoundingClientRect();
+  const x = b.left + b.width / 2, y = b.top + b.height / 2;
+  transicion(() => { r.dataset.tema = r.dataset.tema === 'nocturno' ? 'crema' : 'nocturno'; guardarTema(); })?.ready.then(() =>
+    r.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(innerWidth, innerHeight)}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' }), () => {});
+});
+function guardarTema() {
   const r = document.documentElement;
-  r.dataset.tema = r.dataset.tema === 'nocturno' ? 'crema' : 'nocturno';
   try { localStorage.setItem('ts-tema', r.dataset.tema); } catch (e) {}
   rotularTema();
-});
+}
 
 /* ==================================================================
    JS 10 · ENLACES DIRECTOS  ?modelo=slug
@@ -1240,7 +1600,8 @@ async function compartirModelo() {
 let estudio = null;
 function abrirEstudio() {
   if (!estudio) estudio = crearEstudio();
-  $('#dlgEstudio').showModal();
+  abrirModal($('#dlgEstudio'));
+  estudio.ponerCuero(estado.borrador?.cuero || $('#m-onix-sin-personalizar').dataset.cuero || producto('onix-sin-personalizar').cuero);
   estudio.refrescar();
 }
 
@@ -1257,23 +1618,59 @@ function crearEstudio() {
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&family=Rye&family=Playfair+Display:wght@700&display=swap';
-  css.onload = () => Promise.all(FUENTES.map(f => document.fonts.load(`${PESO[f]} 60px "${f}"`))).then(() => capas.texto.contenido && hacerTexto(), () => {});
+  css.onload = () => pedirFuente(capas.texto.fuente);
   document.head.append(css);
 
   const ENCUADRE = { y: 0.1, lado: 0.8 };   /* mismo recorte que usa el CSS de .escenario img */
-  const caja = $('#escenario');
+  const caja = $('#escenario'), onix = producto('onix-sin-personalizar');
   const nueva = (y, w) => ({ mascara: null, lienzo: null, hilo: HILOS[0], x: .235, y, w, giro: 0 });
-  const capas = { logo: nueva(.29, .2), texto: { ...nueva(.42, .2), contenido: '', fuente: FUENTES[0] } };
-  let activa = 'logo';
+  const capas = { logo: { ...nueva(.29, .17), nombre: '' }, texto: { ...nueva(.42, .2), contenido: '', fuente: FUENTES[0] } };
+  let activa = 'logo', cuero = onix.cuero, ancho = 0;   /* ancho se mide solo cuando cambia el tamaño */
 
-  $('#estPrecio').textContent = cop(producto('onix-sin-personalizar').personalizado);
+  $('#estPrecio').textContent = cop(onix.personalizado);
+  $('#estCueros').innerHTML = cuerosHTML('est-cuero', '');
   $('#estHilos').innerHTML = HILOS.map(([n, h]) => muestra('hilo', n, h, false)).join('');
+  $('#estDisenos').innerHTML = DISENOS.map(([n, id]) => `<label class="opcion" title="${n}"><input type="radio" name="diseno" value="${id}" aria-label="${n}"><span><svg aria-hidden="true"><use href="#${id}"/></svg></span></label>`).join('');
   $('#estFuentes').innerHTML = FUENTES.map((f, i) => `<label class="opcion"><input type="radio" name="fuente" value="${f}"${i ? '' : ' checked'}><span style="font-family:'${f}',serif;font-weight:${PESO[f]}">${f}</span></label>`).join('');
+  /* Navegadores dentro de TikTok, Instagram y Facebook a veces bloquean la galería */
+  $('#avisoApp').hidden = !/BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+
+  function ponerCuero(nombre) {
+    cuero = nombre;
+    const hay = onix.fotos[nombre] || nombre === onix.cuero;
+    cambiarFoto($('#estFoto'), fotoEn(onix, nombre));
+    $('#estFoto').alt = `Bota Ónix en ${hay ? nombre : onix.cuero}`;
+    $('#estCuero').textContent = nombre;
+    $('#estNota').textContent = hay ? '' : ` Foto de referencia en ${onix.cuero}.`;
+    document.querySelectorAll('#estCueros input').forEach(i => { i.checked = i.value === nombre; });
+  }
+
+  /* Junta varios cambios seguidos en un solo dibujo por cuadro: así no se traba al escribir */
+  let pendiente = 0;
+  const pedirTexto = () => { if (!pendiente) pendiente = requestAnimationFrame(() => { pendiente = 0; hacerTexto(); }); };
+  /* Dibuja ya con lo que haya y repite cuando la letra termine de llegar */
+  function pedirFuente(f) {
+    pedirTexto();
+    document.fonts.load(`${PESO[f]} 60px "${f}"`).then(() => { if (capas.texto.fuente === f) pedirTexto(); }, () => {});
+  }
+
+  /* Convierte una figura del sprite en bordado */
+  function usarFigura(id) {
+    const sim = document.getElementById(id), [nombre] = DISENOS.find(d => d[1] === id), img = new Image();
+    img.onload = () => ponerLogo(img, nombre);
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="${sim.getAttribute('viewBox')}">${sim.innerHTML}</svg>`);
+  }
+  function ponerLogo(img, nombre) {
+    const m = mascaraLogo(img);
+    if (!m) { avisar('No se distingue el logo del fondo. Prueba otra imagen.'); return; }
+    Object.assign(capas.logo, { mascara: m, nombre });
+    bordar(capas.logo); refrescar();
+  }
 
   /* Mueve la capa con CSS transform: la foto nunca se vuelve a dibujar */
   function ubicar(c) {
     if (!c.lienzo) return;
-    const W = caja.clientWidth;
+    const W = ancho;
     c.lienzo.style.transform = `translate3d(${c.x * W}px,${c.y * W}px,0) translate(-50%,-50%) rotate(${c.giro}deg) scale(${c.w * W / c.lienzo.width})`;
   }
   const refrescar = () => {
@@ -1283,7 +1680,7 @@ function crearEstudio() {
     document.querySelectorAll('#estHilos input').forEach(i => { i.checked = i.value === c.hilo[0]; });
     $('#panelLogo').hidden = activa !== 'logo'; $('#panelTexto').hidden = activa !== 'texto';
     $('#estQuitar').hidden = !c.lienzo;
-    $('#subirTxt').textContent = capas.logo.lienzo ? 'Cambiar logo' : 'Subir logo';
+    document.querySelectorAll('#estDisenos input').forEach(i => { i.checked = DISENOS.some(d => d[1] === i.value && d[0] === capas.logo.nombre); });
     ubicar(capas.logo); ubicar(capas.texto);
   };
 
@@ -1308,7 +1705,7 @@ function crearEstudio() {
 
   /* Quita el fondo del logo UNA vez por archivo, en un canvas de máximo 500 px */
   function mascaraLogo(img) {
-    const iw = img.naturalWidth || 500, ih = img.naturalHeight || 500, k = Math.min(1, 500 / iw, 500 / ih);
+    const iw = img.naturalWidth || img.width || 500, ih = img.naturalHeight || img.height || 500, k = Math.min(1, 500 / iw, 500 / ih);
     const w = Math.max(1, Math.round(iw * k)), h = Math.max(1, Math.round(ih * k));
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -1345,42 +1742,52 @@ function crearEstudio() {
 
   function hacerTexto() {
     const c = capas.texto;
-    if (!c.contenido) { quitar(c); return; }
+    if (!c.contenido) { c.lienzo?.remove(); c.lienzo = c.mascara = null; refrescar(); return; }
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
     const letra = px => `${PESO[c.fuente]} ${px}px "${c.fuente}", serif`;
     ctx.font = letra(100);
-    const px = Math.min(130, 100 * 720 / Math.max(1, ctx.measureText(c.contenido).width));
-    cv.width = 800; cv.height = Math.ceil(px * 2.2);
+    const px = Math.min(96, 100 * 450 / Math.max(1, ctx.measureText(c.contenido).width));
+    cv.width = 500; cv.height = Math.ceil(px * 2.2);
     ctx.font = letra(px); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(c.contenido, 400, cv.height / 2);
+    ctx.fillText(c.contenido, 250, cv.height / 2);
     const d = ctx.getImageData(0, 0, cv.width, cv.height).data, a = new Uint8ClampedArray(cv.width * cv.height);
     for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
     c.mascara = recortar(a, cv.width, cv.height);
     if (c.mascara) bordar(c); else quitar(c);
     refrescar();
   }
-  function quitar(c) { c.lienzo?.remove(); c.lienzo = c.mascara = null; if ('contenido' in c) { c.contenido = ''; $('#estTexto').value = ''; } refrescar(); }
+  function quitar(c) { c.lienzo?.remove(); c.lienzo = c.mascara = null; if ('nombre' in c) c.nombre = ''; if ('contenido' in c) { c.contenido = ''; $('#estTexto').value = ''; } refrescar(); }
 
-  $('#archivo').addEventListener('change', e => {
+  $('#archivo').addEventListener('change', async e => {
     const f = e.target.files[0];
     e.target.value = '';
     if (!f) return;
-    const url = URL.createObjectURL(f), img = new Image();
-    img.onload = () => {
-      const m = mascaraLogo(img); URL.revokeObjectURL(url);
-      if (!m) { avisar('No se distingue el logo del fondo. Prueba otra imagen.'); return; }
-      capas.logo.mascara = m; bordar(capas.logo); refrescar();
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); avisar('No se pudo leer esa imagen. Usa JPG o PNG.'); };
-    img.src = url;
+    caja.classList.add('cargando');
+    try {
+      /* createImageBitmap abre la foto fuera del hilo principal: la página no se congela */
+      let img;
+      try { img = await createImageBitmap(f); if (!img.width) throw 0; }
+      catch (x) {
+        const url = URL.createObjectURL(f);
+        img = new Image(); img.src = url;
+        await new Promise((ok, no) => { img.onload = ok; img.onerror = no; });
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+      ponerLogo(img, 'Logo propio');
+      img.close?.();
+    } catch (x) { avisar('No se pudo leer esa imagen. Usa JPG o PNG.'); }
+    caja.classList.remove('cargando');
   });
 
-  $('#estTexto').addEventListener('input', e => { capas.texto.contenido = e.target.value.trim(); if (capas.texto.contenido) hacerTexto(); else { capas.texto.lienzo?.remove(); capas.texto.lienzo = capas.texto.mascara = null; refrescar(); } });
+  $('#estTexto').addEventListener('input', e => { capas.texto.contenido = e.target.value.trim(); pedirTexto(); });
   $('#dlgEstudio').addEventListener('change', e => {
     const { name, value } = e.target;
     if (name === 'capa') { activa = value; refrescar(); }
     if (name === 'hilo') { const c = capas[activa]; c.hilo = HILOS.find(h => h[0] === value); if (c.mascara) bordar(c); refrescar(); }
-    if (name === 'fuente') { capas.texto.fuente = value; document.fonts.load(`${PESO[value]} 60px "${value}"`).then(hacerTexto, hacerTexto); }
+    if (name === 'fuente') { capas.texto.fuente = value; pedirFuente(value); }
+    if (name === 'diseno') usarFigura(value);
+    if (name === 'est-cuero') ponerCuero(value);
+    if (e.target.type === 'radio') vibrar();
   });
   $('#estTam').addEventListener('input', e => { capas[activa].w = e.target.value / 100; ubicar(capas[activa]); });
   $('#estGiro').addEventListener('input', e => { capas[activa].giro = +e.target.value; ubicar(capas[activa]); });
@@ -1392,7 +1799,7 @@ function crearEstudio() {
   caja.addEventListener('pointerdown', e => { previo = [e.clientX, e.clientY]; caja.setPointerCapture(e.pointerId); });
   caja.addEventListener('pointermove', e => {
     if (!previo) return;
-    const c = capas[activa], W = caja.clientWidth;
+    const c = capas[activa], W = ancho || 1;
     c.x = lim(c.x + (e.clientX - previo[0]) / W); c.y = lim(c.y + (e.clientY - previo[1]) / W);
     previo = [e.clientX, e.clientY]; ubicar(c);
   });
@@ -1403,13 +1810,13 @@ function crearEstudio() {
     e.preventDefault();
     const c = capas[activa]; c.x = lim(c.x + m[0] * .01); c.y = lim(c.y + m[1] * .01); ubicar(c);
   });
-  new ResizeObserver(() => { ubicar(capas.logo); ubicar(capas.texto); }).observe(caja);
+  new ResizeObserver(([m]) => { ancho = m.contentRect.width; ubicar(capas.logo); ubicar(capas.texto); }).observe(caja);
 
   const hayDiseno = () => capas.logo.lienzo || capas.texto.lienzo;
 
   /* Composición final de 1080 px: solo se crea al pulsar Guardar HD */
   $('#estGuardar').addEventListener('click', async () => {
-    if (!hayDiseno()) { avisar('Primero sube un logo o escribe un texto'); return; }
+    if (!hayDiseno()) { avisar('Primero elige una figura, sube tu logo o escribe un texto'); return; }
     const foto = $('#estFoto'), cv = document.createElement('canvas'); cv.width = cv.height = 1080;
     const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = '#f4f1ee'; ctx.fillRect(0, 0, 1080, 1080);
@@ -1435,16 +1842,18 @@ function crearEstudio() {
   });
 
   $('#estUsar').addEventListener('click', () => {
-    if (!hayDiseno()) { avisar('Primero sube un logo o escribe un texto'); return; }
+    if (!hayDiseno()) { avisar('Primero elige una figura, sube tu logo o escribe un texto'); return; }
     const t = capas.texto, partes = [];
-    if (capas.logo.lienzo) partes.push(`Logo en hilo ${capas.logo.hilo[0]}`);
+    if (capas.logo.lienzo) partes.push(`${capas.logo.nombre === 'Logo propio' ? 'Logo propio' : 'Figura ' + capas.logo.nombre} en hilo ${capas.logo.hilo[0]}`);
     if (t.lienzo) partes.push(`Texto "${t.contenido}" en letra ${t.fuente}, hilo ${t.hilo[0]}`);
     estado.diseno = partes.join('. ');
-    estado.borrador = { ...estado.borrador, custom: true };
+    estado.borrador = { ...estado.borrador, custom: true, cuero };
     cerrar($('#dlgEstudio'));
   });
 
-  return { refrescar };
+  /* Al abrir ya hay una herradura bordada: cualquier color o tamaño se ve de inmediato */
+  usarFigura('d-herradura');
+  return { refrescar, ponerCuero };
 }
 
 /* ==================================================================
@@ -1462,6 +1871,30 @@ if ('IntersectionObserver' in window) {
   const ojo = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('ver'); ojo.unobserve(x.target); } }), { rootMargin: '0px 0px -5% 0px' });
   document.querySelectorAll('.rev').forEach(x => ojo.observe(x));
 } else document.querySelectorAll('.rev').forEach(x => x.classList.add('ver'));
+
+/* Las escenas animadas solo trabajan mientras se ven */
+if ('IntersectionObserver' in window) {
+  const vista = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('activa', x.isIntersecting)));
+  document.querySelectorAll('.anima').forEach(x => vista.observe(x));
+}
+
+/* Mapa y TikTok pesan mucho: se cargan únicamente si la persona los pide */
+$('#verMapa').addEventListener('click', e => {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.google.com/maps?q=Tame%2C%20Arauca%2C%20Colombia&z=13&hl=es&output=embed';
+  f.title = 'Mapa de Tame, Arauca'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+  $('#mapaMarco').append(f); e.target.remove();
+});
+$('#verTiktok').addEventListener('click', e => {
+  const b = e.target;
+  b.textContent = 'Cargando videos'; b.disabled = true;
+  $('#tiktokMarco').innerHTML = '<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@terrasabana" data-unique-id="terrasabana" data-embed-type="creator"><section></section></blockquote>';
+  const js = document.createElement('script');
+  js.src = 'https://www.tiktok.com/embed.js'; js.async = true;
+  js.onload = () => b.remove();
+  js.onerror = () => { b.textContent = 'No cargó. Ábrelo en TikTok'; $('#tiktokMarco').textContent = ''; };
+  document.body.append(js);
+});
 
 /* Enlace compartido: ?modelo=slug abre ese modelo */
 const slug = new URLSearchParams(location.search).get('modelo');
