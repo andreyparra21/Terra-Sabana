@@ -439,11 +439,15 @@ details .grupo { padding: 4px 16px 18px; }
 .escenario { contain: layout paint; position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radio); background: #f1f4fa; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .escenario:active { cursor: grabbing; }
 /* La foto queda fija (encuadre 80% desde la izquierda); solo se mueve la capa del bordado */
+.tela { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.lupa-btn { position: absolute; right: 10px; bottom: 10px; z-index: 1; min-height: 44px; padding: 8px 16px; border-radius: 99px; background: #030407; color: #fff; font-size: 14px; font-weight: 600; }
+.lupa-btn[aria-pressed="true"] { background: var(--lima); color: #030407; }
+#estTexto { min-height: 92px; line-height: 1.4; }
 .escenario img { position: absolute; left: 0; top: -12.5%; width: 125%; max-width: none; height: 125%; object-fit: cover; pointer-events: none; }
-.capa { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+.capa { position: absolute; left: 0; top: 0; pointer-events: none; }
 /* La vista previa queda a la mano mientras se ajusta el diseño */
 .vista { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-block: 8px; align-self: start; }
-@media (max-width: 699px) { .vista { margin: 0 calc(var(--margen) * -1); padding-inline: var(--margen); } .vista .escenario { width: min(100%, 250px); margin-inline: auto; } .vista p { text-align: center; } }
+@media (max-width: 699px) { .vista { margin: 0 calc(var(--margen) * -1); padding-inline: var(--margen); } .vista .escenario { width: min(100%, 44svh); margin-inline: auto; } .escribiendo-est .vista .escenario { width: 190px; } .escribiendo-est .lupa-btn { display: none; } .vista p { text-align: center; } }
 .controles { display: grid; gap: 20px; align-content: start; }
 input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-primary); margin: 0; }
 .subir { position: relative; }
@@ -1159,7 +1163,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     <div class="est-cuerpo">
       <div class="vista">
         <div class="escenario" id="escenario" tabindex="0" role="group" aria-label="Vista previa. Arrastra el diseño o usa las flechas del teclado para moverlo.">
-          <img id="estFoto" src="img/onix-conac.webp" width="1400" height="1400" alt="Bota Ónix Sin Personalizar en Cuero Coñac">
+          <div class="tela" id="tela"><img id="estFoto" src="img/onix-conac.webp" width="1728" height="1728" alt="Bota Ónix Sin Personalizar en Cuero Coñac"></div>
+          <button class="lupa-btn" type="button" id="estZoom" aria-pressed="false">Ver de cerca</button>
         </div>
         <p class="suave" style="font-size:14px;margin-top:8px">Arrastra el diseño para ubicarlo.<span id="estNota"></span></p>
       </div>
@@ -1179,7 +1184,12 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
           <p class="aviso" id="avisoApp" hidden>Si no se abre tu galería, abre esta página en Chrome o Safari.</p>
         </div>
         <div class="grupo" id="panelTexto" hidden>
-          <label class="campo">Texto<input type="text" id="estTexto" maxlength="22" placeholder="Ej: La Esperanza" autocomplete="off"></label>
+          <label class="campo">Texto<textarea id="estTexto" rows="3" maxlength="72" placeholder="La Esperanza&#10;Ganadería" autocomplete="off" enterkeyhint="enter"></textarea></label>
+          <p class="suave" style="font-size:14px">Toca Enter para escribir debajo. Caben hasta 3 líneas.</p>
+          <div class="opciones" id="estLineas" role="radiogroup" aria-label="Tamaño de las líneas de abajo" hidden>
+            <label class="opcion"><input type="radio" name="linea" value="1" checked><span>Todas iguales</span></label>
+            <label class="opcion"><input type="radio" name="linea" value="0.6"><span>Las de abajo más pequeñas</span></label>
+          </div>
           <div class="opciones" id="estFuentes" role="radiogroup" aria-label="Tipo de letra"></div>
         </div>
         <div class="grupo">
@@ -2100,7 +2110,8 @@ function crearEstudio() {
   const ENCUADRE = { y: 0.1, lado: 0.8 };   /* mismo recorte que usa el CSS de .escenario img */
   const caja = $('#escenario'), onix = producto('onix-sin-personalizar');
   const nueva = (y, w) => ({ mascara: null, lienzo: null, hilo: HILOS[0], x: .235, y, w, giro: 0 });
-  const capas = { logo: { ...nueva(.29, .17), nombre: '' }, texto: { ...nueva(.42, .2), contenido: '', fuente: FUENTES[0] } };
+  const capas = { logo: { ...nueva(.29, .17), nombre: '' }, texto: { ...nueva(.395, .18), contenido: '', fuente: FUENTES[0], abajo: 1 } };
+  const lim = v => Math.max(0, Math.min(1, v));
   let activa = 'logo', cuero = onix.cuero, ancho = 0;   /* ancho se mide solo cuando cambia el tamaño */
 
   $('#estPrecio').textContent = cop(onix.personalizado);
@@ -2115,7 +2126,13 @@ function crearEstudio() {
   function ponerCuero(nombre) {
     cuero = nombre;
     const hay = onix.fotos[nombre] || nombre === onix.cuero;
-    cambiarFoto($('#estFoto'), fotoEn(onix, nombre)); caja.style.background = '';
+    /* Primero la foto normal y, apenas llegue, la de alta definición */
+    const foto = $('#estFoto'), base = fotoEn(onix, nombre), hd = base.replace('.webp', '-hd.webp'), carga = new Image();
+    if (foto.getAttribute('src') !== hd) {
+      foto.src = base; foto.dataset.quiere = hd;
+      carga.onload = () => { if (foto.dataset.quiere === hd) { foto.src = hd; } };
+      carga.src = hd;
+    }
     $('#estFoto').alt = `Bota Ónix en ${hay ? nombre : onix.cuero}`;
     $('#estCuero').textContent = nombre;
     $('#estNota').textContent = hay ? '' : ` Foto de referencia en ${onix.cuero}.`;
@@ -2135,7 +2152,7 @@ function crearEstudio() {
   function usarFigura(id) {
     const sim = document.getElementById(id), [nombre] = DISENOS.find(d => d[1] === id), img = new Image();
     img.onload = () => ponerLogo(img, nombre);
-    img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="${sim.getAttribute('viewBox')}">${sim.innerHTML}</svg>`);
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="${sim.getAttribute('viewBox')}">${sim.innerHTML}</svg>`);
   }
   function ponerLogo(img, nombre) {
     const m = mascaraLogo(img);
@@ -2145,11 +2162,20 @@ function crearEstudio() {
   }
 
   /* Mueve la capa con CSS transform: la foto nunca se vuelve a dibujar */
+  let zoom = 1;
   function ubicar(c) {
     if (!c.lienzo) return;
-    const W = ancho;
-    c.lienzo.style.transform = `translate3d(${c.x * W}px,${c.y * W}px,0) translate(-50%,-50%) rotate(${c.giro}deg) scale(${c.w * W / c.lienzo.width})`;
+    const W = ancho * zoom;
+    c.lienzo.style.transform = `translate3d(${c.x * W}px,${c.y * W}px,0) translate(-50%,-50%) rotate(${c.giro}deg)`;
   }
+  /* Mientras nadie lo mueva, el texto se acomoda justo debajo del logo */
+  function acomodar() {
+    const l = capas.logo, t = capas.texto, alto = c => c.w * c.mascara.height / c.mascara.width;
+    if (l.mascara && t.mascara && !t.movido) { t.x = l.x; t.y = lim(l.y + alto(l) / 2 + alto(t) / 2 + .022); }
+  }
+  /* Vuelve a bordar cuando cambia el tamaño en pantalla, una vez por cuadro */
+  let turno = 0;
+  const rebordar = () => { if (!turno) turno = requestAnimationFrame(() => { turno = 0; for (const c of [capas.logo, capas.texto]) if (c.mascara) bordar(c); }); };
   const refrescar = () => {
     const c = capas[activa];
     $('#estTam').value = Math.round(c.w * 100); $('#estGiro').value = c.giro;
@@ -2161,28 +2187,52 @@ function crearEstudio() {
     ubicar(capas.logo); ubicar(capas.texto);
   };
 
-  /* Pinta la máscara con el color del hilo y una textura de puntadas */
-  function bordar(c) {
-    const { w, h, a } = c.mascara, hex = c.hilo[1];
-    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-    if (!c.lienzo) { c.lienzo = document.createElement('canvas'); c.lienzo.className = 'capa'; caja.append(c.lienzo); }
-    c.lienzo.width = w; c.lienzo.height = h;
-    const ctx = c.lienzo.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
-    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
-      if (!a[i]) continue;
-      const puntada = Math.abs(((x * .8 + y * 1.2) % 6) / 3 - 1);                 /* diagonal del hilo */
-      const luz = x && y ? (a[i] - a[i - w - 1]) / 255 : 1;                       /* filo iluminado */
-      const sombra = x < w - 1 && y < h - 1 ? (a[i] - a[i + w + 1]) / 255 : 1;    /* filo en sombra */
-      const k = .84 + .2 * puntada + .22 * Math.max(0, luz) - .3 * Math.max(0, sombra), j = i * 4;
-      d[j] = r * k; d[j + 1] = g * k; d[j + 2] = b * k; d[j + 3] = a[i];
+  /* Reduce la máscara por mitades: así los bordes quedan limpios y no dentados */
+  function reducir(m, w, h) {
+    let de = m;
+    while (de.width / 2 > w) {
+      const cv = document.createElement('canvas'); cv.width = Math.ceil(de.width / 2); cv.height = Math.max(1, Math.ceil(de.height / 2));
+      const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(de, 0, 0, cv.width, cv.height); de = cv;
     }
-    ctx.putImageData(img, 0, 0);
-    ubicar(c);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const x = cv.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(de, 0, 0, w, h);
+    return x.getImageData(0, 0, w, h);
   }
 
-  /* Quita el fondo del logo UNA vez por archivo, en un canvas de máximo 500 px */
+  /* Borda la máscara a un ancho exacto en píxeles: color del hilo, puntadas, relieve y sombra */
+  function puntadas(c, ancho) {
+    const w = Math.max(8, Math.round(ancho)), h = Math.max(4, Math.round(w * c.mascara.height / c.mascara.width)), img = reducir(c.mascara, w, h), d = img.data;
+    const a = new Uint8ClampedArray(w * h); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(c.hilo[1].slice(i, i + 2), 16)), claro = (r * 3 + g * 6 + b) / 10;
+    const paso = Math.max(2.6, w / 95), filo = Math.max(1, Math.round(w / 170)), fuerza = Math.min(1, w / 160);
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+      if (!a[i]) continue;
+      const hilo = Math.abs((((x * .5 + y) % paso) / paso) * 2 - 1);                              /* cada hebra */
+      const A = (y >= filo && x >= filo) ? a[i - w * filo - filo] : 0, B = (y < h - filo && x < w - filo) ? a[i + w * filo + filo] : 0;
+      const k = 1 - .2 * fuerza * (1 - hilo) + .16 * Math.max(0, a[i] - A) / 255 - .3 * Math.max(0, a[i] - B) / 255, suma = claro < 60 ? 26 * hilo * fuerza : 0, j = i * 4;
+      d[j] = r * k + suma; d[j + 1] = g * k + suma; d[j + 2] = b * k + suma; d[j + 3] = a[i];
+    }
+    const plano = document.createElement('canvas'); plano.width = w; plano.height = h; plano.getContext('2d').putImageData(img, 0, 0);
+    /* Sombra corta: hace que el hilo se vea levantado sobre el cuero */
+    const m = Math.ceil(w * .03) + 3, fin = document.createElement('canvas'); fin.width = w + m * 2; fin.height = h + m * 2;
+    const x = fin.getContext('2d'); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = Math.max(1.2, w / 90); x.shadowOffsetY = Math.max(.8, w / 160); x.drawImage(plano, m, m);
+    fin.margen = m;
+    return fin;
+  }
+
+  /* En pantalla se borda a la resolución real del celular, por eso se ve nítido */
+  function bordar(c) {
+    if (!ancho) return;
+    const css = c.w * ancho * zoom, px = Math.min(Math.max(2, window.devicePixelRatio || 1), 3, 1500 / css), n = puntadas(c, css * px);
+    n.className = 'capa'; n.style.width = n.width / px + 'px'; n.style.height = n.height / px + 'px';
+    if (c.lienzo) c.lienzo.replaceWith(n); else $('#tela').append(n);
+    c.lienzo = n;
+    acomodar(); ubicar(capas.logo); ubicar(capas.texto);
+  }
+
+  /* Quita el fondo del logo UNA vez por archivo, en un canvas de máximo 1000 px */
   function mascaraLogo(img) {
-    const iw = img.naturalWidth || img.width || 500, ih = img.naturalHeight || img.height || 500, k = Math.min(1, 500 / iw, 500 / ih);
+    const iw = img.naturalWidth || img.width || 1000, ih = img.naturalHeight || img.height || 1000, k = Math.min(1, 1000 / iw, 1000 / ih);
     const w = Math.max(1, Math.round(iw * k)), h = Math.max(1, Math.round(ih * k));
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -2212,28 +2262,32 @@ function crearEstudio() {
       if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
     }
     if (x1 < 0) return null;
-    const W = x1 - x0 + 1, H = y1 - y0 + 1, r = new Uint8ClampedArray(W * H);
-    for (let y = 0; y < H; y++) r.set(a.subarray((y + y0) * w + x0, (y + y0) * w + x1 + 1), y * W);
-    return { w: W, h: H, a: r };
+    const W = x1 - x0 + 1, H = y1 - y0 + 1, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'), im = ctx.createImageData(W, H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) im.data[(y * W + x) * 4 + 3] = a[(y + y0) * w + x + x0];
+    ctx.putImageData(im, 0, 0);
+    return cv;
   }
 
   function hacerTexto() {
     const c = capas.texto;
     if (!c.contenido) { c.lienzo?.remove(); c.lienzo = c.mascara = null; refrescar(); return; }
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
-    const letra = px => `${PESO[c.fuente]} ${px}px "${c.fuente}", serif`;
+    const lineas = c.contenido.split('\n'), escala = i => i ? c.abajo : 1, letra = px => `${PESO[c.fuente]} ${px}px "${c.fuente}", serif`;
     ctx.font = letra(100);
-    const px = Math.min(96, 100 * 450 / Math.max(1, ctx.measureText(c.contenido).width));
-    cv.width = 500; cv.height = Math.ceil(px * 2.2);
-    ctx.font = letra(px); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(c.contenido, 250, cv.height / 2);
+    const px = Math.min(220, 100 * 900 / Math.max(1, ...lineas.map((t, i) => ctx.measureText(t).width * escala(i))));
+    const altos = lineas.map((t, i) => px * escala(i) * 1.16);
+    cv.width = 1000; cv.height = Math.ceil(altos.reduce((x, y) => x + y, 0) + px * 1.2);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let y = px * .6;
+    lineas.forEach((t, i) => { ctx.font = letra(px * escala(i)); ctx.fillText(t, 500, y + altos[i] / 2); y += altos[i]; });
     const d = ctx.getImageData(0, 0, cv.width, cv.height).data, a = new Uint8ClampedArray(cv.width * cv.height);
     for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
     c.mascara = recortar(a, cv.width, cv.height);
     if (c.mascara) bordar(c); else quitar(c);
     refrescar();
   }
-  function quitar(c) { c.lienzo?.remove(); c.lienzo = c.mascara = null; if ('nombre' in c) c.nombre = ''; if ('contenido' in c) { c.contenido = ''; $('#estTexto').value = ''; } refrescar(); }
+  function quitar(c) { c.lienzo?.remove(); c.lienzo = c.mascara = null; if ('nombre' in c) c.nombre = ''; if ('contenido' in c) { c.contenido = ''; c.movido = false; $('#estTexto').value = ''; $('#estLineas').hidden = true; } refrescar(); }
 
   $('#archivo').addEventListener('change', async e => {
     const f = e.target.files[0];
@@ -2256,58 +2310,80 @@ function crearEstudio() {
     caja.classList.remove('cargando');
   });
 
-  $('#estTexto').addEventListener('input', e => { capas.texto.contenido = e.target.value.trim(); pedirTexto(); });
+  $('#estTexto').addEventListener('input', e => {
+    /* Máximo 3 líneas de 24 letras; las líneas vacías no cuentan */
+    const todo = e.target.value.split('\n');
+    if (todo.length > 3 || todo.some(t => t.length > 24)) e.target.value = todo.slice(0, 3).map(t => t.slice(0, 24)).join('\n');
+    const l = e.target.value.split('\n').map(t => t.trim()).filter(Boolean);
+    capas.texto.contenido = l.join('\n');
+    $('#estLineas').hidden = l.length < 2;
+    pedirTexto();
+  });
+  $('#estTexto').addEventListener('focus', () => $('#pagEstudio').classList.add('escribiendo-est'));
+  $('#estTexto').addEventListener('blur', () => $('#pagEstudio').classList.remove('escribiendo-est'));
+  $('#estZoom').addEventListener('pointerdown', e => e.stopPropagation());
+  $('#estZoom').addEventListener('click', e => {
+    /* Se acerca al punto medio entre el logo y el texto para que quepan los dos */
+    const con = [capas.logo, capas.texto].filter(c => c.lienzo), medio = k => con.length ? con.reduce((s, c) => s + c[k], 0) / con.length : .3;
+    const x = Math.max(0, medio('x') - .1), y = medio('y');
+    zoom = zoom > 1 ? 1 : 2.2;
+    /* Agranda la foto real en vez de estirarla: así Safari la muestra nítida */
+    Object.assign($('#tela').style, { width: zoom * 100 + '%', height: zoom * 100 + '%', left: -x * (zoom - 1) * 100 + '%', top: -y * (zoom - 1) * 100 + '%' });
+    e.target.setAttribute('aria-pressed', zoom > 1); e.target.textContent = zoom > 1 ? 'Alejar' : 'Ver de cerca';
+    rebordar();
+  });
   $('#pagEstudio').addEventListener('change', e => {
     const { name, value } = e.target;
     if (name === 'capa') { activa = value; refrescar(); }
     if (name === 'hilo') { const c = capas[activa]; c.hilo = HILOS.find(h => h[0] === value); if (c.mascara) bordar(c); refrescar(); }
     if (name === 'fuente') { capas.texto.fuente = value; pedirFuente(value); }
+    if (name === 'linea') { capas.texto.abajo = +value; pedirTexto(); }
     if (name === 'diseno') usarFigura(value);
     if (name === 'est-cuero') ponerCuero(value);
     if (e.target.type === 'radio') vibrar();
   });
-  $('#estTam').addEventListener('input', e => { capas[activa].w = e.target.value / 100; ubicar(capas[activa]); });
+  $('#estTam').addEventListener('input', e => { capas[activa].w = e.target.value / 100; rebordar(); });
   $('#estGiro').addEventListener('input', e => { capas[activa].giro = +e.target.value; ubicar(capas[activa]); });
   $('#estQuitar').addEventListener('click', () => quitar(capas[activa]));
 
   /* Arrastrar con el dedo o el mouse */
-  const lim = v => Math.max(0, Math.min(1, v));
   let previo = null;
   caja.addEventListener('pointerdown', e => { previo = [e.clientX, e.clientY]; caja.setPointerCapture(e.pointerId); });
   caja.addEventListener('pointermove', e => {
     if (!previo) return;
-    const c = capas[activa], W = ancho || 1;
+    const c = capas[activa], W = (ancho || 1) * zoom;
     c.x = lim(c.x + (e.clientX - previo[0]) / W); c.y = lim(c.y + (e.clientY - previo[1]) / W);
-    previo = [e.clientX, e.clientY]; ubicar(c);
+    previo = [e.clientX, e.clientY]; c.movido = true; acomodar(); ubicar(capas.logo); ubicar(capas.texto);
   });
   for (const t of ['pointerup', 'pointercancel']) caja.addEventListener(t, () => { previo = null; });
   caja.addEventListener('keydown', e => {
     const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!m) return;
     e.preventDefault();
-    const c = capas[activa]; c.x = lim(c.x + m[0] * .01); c.y = lim(c.y + m[1] * .01); ubicar(c);
+    const c = capas[activa]; c.x = lim(c.x + m[0] * .01); c.y = lim(c.y + m[1] * .01); c.movido = true; acomodar(); ubicar(capas.logo); ubicar(capas.texto);
   });
-  new ResizeObserver(([m]) => { if (!m.contentRect.width) return; ancho = m.contentRect.width; ubicar(capas.logo); ubicar(capas.texto); }).observe(caja);
+  new ResizeObserver(([m]) => { if (!m.contentRect.width) return; ancho = m.contentRect.width; rebordar(); }).observe(caja);
 
-  const hayDiseno = () => capas.logo.lienzo || capas.texto.lienzo;
+  const hayDiseno = () => capas.logo.mascara || capas.texto.mascara;
 
-  /* Une la bota y el bordado en una sola imagen de 1080 px */
+  /* Une la bota y el bordado en una sola imagen de 1600 px, bordada a ese tamaño */
+  const HD = 1600;
   function componer() {
-    const foto = $('#estFoto'), cv = document.createElement('canvas'); cv.width = cv.height = 1080;
+    const foto = $('#estFoto'), cv = document.createElement('canvas'); cv.width = cv.height = HD;
     const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
-    ctx.fillStyle = '#f1f4fa'; ctx.fillRect(0, 0, 1080, 1080);
+    ctx.fillStyle = '#f1f4fa'; ctx.fillRect(0, 0, HD, HD);
     const nw = foto.naturalWidth, nh = foto.naturalHeight, lado = Math.min(nw, nh), ox = (nw - lado) / 2, oy = (nh - lado) / 2;
-    ctx.drawImage(foto, ox, oy + lado * ENCUADRE.y, lado * ENCUADRE.lado, lado * ENCUADRE.lado, 0, 0, 1080, 1080);
-      for (const c of [capas.logo, capas.texto]) {
-        if (!c.lienzo) continue;
-        const w = c.w * 1080, h = w * c.lienzo.height / c.lienzo.width;
-        ctx.save(); ctx.translate(c.x * 1080, c.y * 1080); ctx.rotate(c.giro * Math.PI / 180);
-        ctx.drawImage(c.lienzo, -w / 2, -h / 2, w, h); ctx.restore();
-      }
+    ctx.drawImage(foto, ox, oy + lado * ENCUADRE.y, lado * ENCUADRE.lado, lado * ENCUADRE.lado, 0, 0, HD, HD);
+    for (const c of [capas.logo, capas.texto]) {
+      if (!c.mascara) continue;
+      const n = puntadas(c, c.w * HD);
+      ctx.save(); ctx.translate(c.x * HD, c.y * HD); ctx.rotate(c.giro * Math.PI / 180);
+      ctx.drawImage(n, -n.width / 2, -n.height / 2); ctx.restore();
+    }
     return cv;
   }
 
-  /* Composición final de 1080 px: solo se crea al pulsar Guardar HD */
+  /* Composición final: solo se crea al pulsar Guardar HD */
   $('#estGuardar').addEventListener('click', async () => {
     if (!hayDiseno()) { avisar('Primero elige una figura, sube tu logo o escribe un texto'); return; }
     try {
@@ -2328,7 +2404,7 @@ function crearEstudio() {
     if (!hayDiseno()) { avisar('Primero elige una figura, sube tu logo o escribe un texto'); return; }
     const t = capas.texto, partes = [];
     if (capas.logo.lienzo) partes.push(`${capas.logo.nombre === 'Logo propio' ? 'Logo propio' : 'Figura ' + capas.logo.nombre} en hilo ${capas.logo.hilo[0]}`);
-    if (t.lienzo) partes.push(`Texto "${t.contenido}" en letra ${t.fuente}, hilo ${t.hilo[0]}`);
+    if (t.lienzo) partes.push(`Texto "${t.contenido.replace(/\n/g, ' / ')}" en letra ${t.fuente}, hilo ${t.hilo[0]}`);
     estado.diseno = partes.join('. ');
     /* Con el receptor activo, la imagen viaja con el pedido: el cliente no tiene que adjuntarla */
     if (RECEPTOR) try { (estado.imagenes ||= {})[estado.diseno] = componer().toDataURL('image/jpeg', .82); } catch (e) {}
