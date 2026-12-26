@@ -634,11 +634,15 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .reales figcaption { padding-top: 10px; line-height: 1.35; }
 .reales figcaption b { display: block; font: 700 20px/1.2 var(--serif); }
 .reales figcaption span { font-size: 14px; color: var(--text-muted); }
-.resenas { display: grid; gap: 14px; margin-top: 34px; }
-.resenas .promedio { font: 700 26px/1.2 var(--serif); font-variant-numeric: lining-nums; }
-.resena { padding: 22px; border-radius: var(--radio); background: var(--surface-solid); border: 1px solid var(--linea); display: grid; gap: 8px; align-content: start; }
+.tit-res { margin-top: 56px; }
+.resenas { columns: 1; column-gap: 16px; }
+.resenas .promedio { font: 700 26px/1.2 var(--serif); font-variant-numeric: lining-nums; margin-bottom: 14px; }
+.resena { break-inside: avoid; margin-bottom: 14px; overflow: hidden; border-radius: 6px 24px 24px 24px; background: var(--surface-solid); border: 1px solid var(--linea); }
+.resena img { width: 100%; height: auto; }
+.resena > div { padding: 18px 20px 20px; display: grid; gap: 9px; }
+.resena p { font-size: 17px; font-weight: 600; line-height: 1.45; }
+.resena small { font-size: 14px; color: var(--text-muted); }
 .resena .est { color: var(--accent-gold); letter-spacing: 2px; font-size: 18px; }
-.resena footer { all: unset; font-size: 14px; color: var(--text-muted); }
 .opinar { margin-top: 40px; padding: 28px 22px; border-radius: 28px; background: var(--azul); color: #fff; display: grid; gap: 24px; }
 .opinar h3 { font-size: clamp(27px, 5vw, 38px); margin-bottom: 10px; }
 .opinar .campo :is(input, textarea) { background: #fff; color: #030407; border-color: transparent; }
@@ -648,7 +652,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .estrellas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .estrellas label:has(input:checked), .estrellas label:has(input:checked) ~ label { color: var(--lima); }
 .estrellas label:focus-within { outline: 2px solid #fff; border-radius: 10px; }
-@media (min-width: 760px) { .opinar { grid-template-columns: 1fr 1.2fr; gap: 50px; padding: 44px; } .resenas { grid-template-columns: repeat(3, minmax(0, 1fr)); } .resenas .promedio { grid-column: 1 / -1; } }
+@media (min-width: 760px) { .opinar { grid-template-columns: 1fr 1.2fr; gap: 50px; padding: 44px; } .resenas { columns: 3; } .resenas .promedio { column-span: all; } }
 
 /* Tonos con foto real en la tarjeta */
 .tonos { display: flex; gap: 0; margin: -6px 0 -4px -7px; }
@@ -917,9 +921,13 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <section class="opiniones" id="resenas" aria-labelledby="tituloRes">
     <div class="banda">
       <h2 id="tituloRes">Pedidos reales de clientes</h2>
-      <p class="suave op-intro">Hierros, nombres y emblemas que ya bordamos por encargo.</p>
+      <p class="suave op-intro">Hierros, nombres y emblemas que ya hicimos por encargo.</p>
       <div class="reales" id="reales"></div>
-      <div class="resenas" id="listaResenas" hidden></div>
+      <div id="bloqueResenas" hidden>
+        <h2 class="tit-res">Lo que nos escriben</h2>
+        <p class="suave op-intro">Mensajes reales que nos llegaron por WhatsApp. No ponemos nombres para cuidar su privacidad.</p>
+        <div class="resenas" id="listaResenas"></div>
+      </div>
       <form class="opinar" id="formResena" novalidate>
         <div>
           <h3>¿Ya tienes tus Terra Sabana?</h3>
@@ -1166,10 +1174,17 @@ const FUENTES = ['Playfair Display', 'Rye', 'Great Vibes', 'Cinzel'];
 const DISENOS = [['Herradura', 'd-herradura'], ['Caballo', 'd-caballo'], ['Jinete', 'd-jinete'], ['Res', 'd-res'], ['Palma', 'd-palma'], ['Lazo', 'd-lazo'], ['Estrella', 'd-estrella']];
 const PESO = { 'Playfair Display': 700, 'Rye': 400, 'Great Vibes': 400, 'Cinzel': 700 };
 
-/* RESEÑAS REALES. Cuando un cliente te mande la suya por WhatsApp, agrégala así (una por línea):
-   { nombre: 'Nombre', ciudad: 'Ciudad', estrellas: 5, modelo: 'Riat', texto: 'Lo que escribió, tal cual.' },
-   Con la lista vacía, el bloque de reseñas no aparece. */
+/* RESEÑAS REALES: mensajes que escribieron los clientes por WhatsApp (solo se corrigió la ortografía).
+   Para agregar otra copia una línea. Son opcionales: nombre, ciudad, foto y estrellas (de 1 a 5, solo si el cliente las puso). */
 const RESENAS = [
+  { texto: 'Panita, ya reclamé las botas, muchas gracias. Tal cual las quería, excelente.', producto: 'Botas', fecha: 'Noviembre de 2026', foto: 'img/cliente-tal-cual.webp' },
+  { texto: 'Eso me quedaron fue finas. Mano, muchas gracias.', producto: 'Botas', fecha: 'Noviembre de 2026', foto: 'img/cliente-finas.webp' },
+  { texto: 'Sí es la talla correcta y están muy lindas. Le mandé videos y fotos y quedó encantado.', producto: 'Regalo para su papá', ciudad: 'Cali', fecha: 'Diciembre de 2026' },
+  { texto: 'Me llegaron las botas, me gustaron harto, mano. Buenas, algo caras pero buenas.', producto: 'Botas', fecha: 'Diciembre de 2026' },
+  { texto: 'Lindas, lindas. Gracias por todo. Son profesionales. Las voy a lucir muy lejos, si Dios quiere.', producto: 'Calzado por encargo', fecha: 'Agosto de 2026' },
+  { texto: 'Ya llegaron. Qué chimba. Muy bacanas, bacanas.', producto: 'Compra por WhatsApp', fecha: 'Noviembre de 2026' },
+  { texto: 'Están muy bonitas. Le dije a él: hechas a la medida.', producto: 'Compra por WhatsApp', fecha: 'Agosto de 2026' },
+  { texto: 'Hola, gracias, ya llegaron las sandalias. Están bien lindas.', producto: 'Sandalias', fecha: 'Abril de 2026' }
 ];
 /* Trabajos hechos por encargo que se muestran como «Pedidos reales» */
 const REALES = [
@@ -1178,7 +1193,8 @@ const REALES = [
   { titulo: 'Ganadería El Palmar', nota: 'Ónix, emblema ganadero', img: 'img/pedido-el-palmar.webp' },
   { titulo: 'Castro', nota: 'Ónix, apellido dorado', img: 'img/pedido-castro.webp' },
   { titulo: 'Motivo floral', nota: 'Ónix en Cuero Miel', img: 'img/pedido-floral.webp' },
-  { titulo: 'TP', nota: 'Hart, corona e iniciales', img: 'img/pedido-hart-tp.webp' }
+  { titulo: 'TP', nota: 'Hart, corona e iniciales', img: 'img/pedido-hart-tp.webp' },
+  { titulo: 'Recién llegada', nota: 'Foto que nos mandó un cliente', img: 'img/cliente-puesta.webp' }
 ];
 
 const REGLAS = {
@@ -2165,9 +2181,10 @@ verRuta('Bogotá');
 /* Pedidos reales y reseñas */
 $('#reales').innerHTML = REALES.map(x => `<figure><div class="foto"><img src="${x.img}" width="640" height="640" loading="lazy" decoding="async" alt="${esc(x.titulo)}: ${esc(x.nota)}"></div><figcaption><b>${esc(x.titulo)}</b><span>${esc(x.nota)}</span></figcaption></figure>`).join('');
 if (RESENAS.length) {
-  const prom = RESENAS.reduce((a, x) => a + x.estrellas, 0) / RESENAS.length;
-  $('#listaResenas').hidden = false;
-  $('#listaResenas').innerHTML = `<p class="promedio">${prom.toFixed(1).replace('.', ',')} de 5 en ${RESENAS.length} ${RESENAS.length === 1 ? 'reseña' : 'reseñas'}</p>` + RESENAS.map(x => `<article class="resena"><span class="est" role="img" aria-label="${x.estrellas} de 5 estrellas">${'★'.repeat(x.estrellas)}${'☆'.repeat(5 - x.estrellas)}</span><p>${esc(x.texto)}</p><footer>${esc([x.nombre, x.ciudad, x.modelo].filter(Boolean).join(' · '))}</footer></article>`).join('');
+  const conNota = RESENAS.filter(x => x.estrellas), prom = conNota.reduce((a, x) => a + x.estrellas, 0) / conNota.length;
+  $('#bloqueResenas').hidden = false;
+  /* El promedio solo sale si hay calificaciones reales */
+  $('#listaResenas').innerHTML = (conNota.length ? `<p class="promedio">${prom.toFixed(1).replace('.', ',')} de 5 en ${conNota.length} ${conNota.length === 1 ? 'calificación' : 'calificaciones'}</p>` : '') + RESENAS.map(x => `<article class="resena">${x.foto ? `<img src="${x.foto}" width="720" height="605" loading="lazy" decoding="async" alt="Foto enviada por el cliente">` : ''}<div>${x.estrellas ? `<span class="est" role="img" aria-label="${x.estrellas} de 5 estrellas">${'★'.repeat(x.estrellas)}${'☆'.repeat(5 - x.estrellas)}</span>` : ''}<p>${esc(x.texto)}</p><small>${esc([x.nombre, x.producto, x.ciudad, x.fecha].filter(Boolean).join(' · '))}</small></div></article>`).join('');
 }
 $('#estrellas').innerHTML = [5, 4, 3, 2, 1].map(n => `<label><input type="radio" name="r-estrellas" value="${n}" aria-label="${n} de 5 estrellas">★</label>`).join('');
 $('#formResena').addEventListener('submit', e => {
