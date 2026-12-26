@@ -1234,6 +1234,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
    - cierre: opción marcada al abrir el pedido (nombre exacto de CIERRES).
    - sinCierre: true = el modelo no lleva cierre lateral.
    - galeria: fotos extra que salen debajo de la principal: ['texto', 'archivo', opciones que se marcan al tocarla].
+   - colores: colores propios del modelo cuando no son un cuero de la lista (por ejemplo, bitonos).
+   - sinEstudio: cueros cuya foto no sirve para probar el logo.
    - soloSuela: true = la suela no se escoge, siempre lleva la indicada en suela.
    - fotosSuela: foto según la suela y el cuero. suela: la que abre marcada.
    - fotos: fotos del mismo modelo en otros cueros (la foto cambia al tocar el color).
@@ -1256,7 +1258,8 @@ const PRODUCTOS = [
     fotosSuela: { 'Suela Tres Tornillos': { 'Cuero Tabaco Petrolizado': 'img/onix-3t-petrolizado.webp', 'Cuero Negro': 'img/onix-3t-negro.webp', 'Cuero Miel': 'img/onix-3t-miel.webp' } },
     galeria: [['Tres Tornillos', 'img/onix-3t-petrolizado.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Tres Tornillos' }], ['Tres Tornillos negra', 'img/onix-3t-negro.webp', { cuero: 'Cuero Negro', suela: 'Suela Tres Tornillos' }], ['Tres Tornillos clara', 'img/onix-3t-miel.webp', { cuero: 'Cuero Miel', suela: 'Suela Tres Tornillos' }],
       ['Cordón claro', 'img/onix-miel-cordon.webp', { cuero: 'Cuero Miel', suela: 'Suela Atena' }], ['De lado', 'img/onix-3t-petrolizado-lado.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Tres Tornillos' }], ['Negra de lado', 'img/onix-3t-negro-lado.webp', { cuero: 'Cuero Negro', suela: 'Suela Tres Tornillos' }], ['Clara de lado', 'img/onix-3t-miel-lado.webp', { cuero: 'Cuero Miel', suela: 'Suela Tres Tornillos' }]],
-    fotos: { 'Cuero Negro': 'img/onix-negro.webp', 'Cuero Miel': 'img/onix-miel.webp', 'Cuero Tabaco Petrolizado': 'img/onix-petrolizado.webp' },
+    sinEstudio: ['Cuero Tabaco Claro'],
+    fotos: { 'Cuero Tabaco Claro': 'img/onix-tabaco-claro.webp', 'Cuero Negro': 'img/onix-negro.webp', 'Cuero Miel': 'img/onix-miel.webp', 'Cuero Tabaco Petrolizado': 'img/onix-petrolizado.webp' },
     desc: 'Base limpia en cuero 100% genuino con cordones y cierre lateral interno. Úsala estándar o abre el estudio para probar tu sello, logo o nombre en 15 colores de hilo.' },
   { id: 'onix-tres-tornillos', nombre: 'Ónix Tres Tornillos', cat: 'onix', estandar: 271000, personalizado: 309000, img: 'img/onix-3t-petrolizado.webp', cuero: 'Cuero Tabaco Petrolizado', estudio: true, grasa: true, etiqueta: 'Suela dentada', cierre: 'Sin orejita',
     suela: 'Suela Tres Tornillos', soloSuela: true,
@@ -1275,7 +1278,7 @@ const PRODUCTOS = [
     galeria: [['De lado', 'img/hart2-conac-lado.webp', { cuero: 'Cuero Coñac' }], ['Bordado', 'img/hart2-detalle.webp', { cuero: 'Cuero Coñac' }], ['Suela', 'img/hart2-conac-suela.webp', { cuero: 'Cuero Coñac' }], ['Negra de lado', 'img/hart2-negro-lado.webp', { cuero: 'Cuero Negro' }], ['Negra, suela', 'img/hart2-negro-suela.webp', { cuero: 'Cuero Negro' }]],
     desc: 'Bota de caña alta sin cordones, con espacio en la caña para bordar tu hierro o emblema, vira cosida y suela dentada color miel.' },
   /* estandar: 0 = sin precio todavía: se muestra y se pregunta por WhatsApp. Al poner los precios se puede pedir como los demás */
-  { id: 'lowely', nombre: 'Lowely', cat: 'botas', estandar: 0, personalizado: 0, img: 'img/bota-cierre-dorado.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Nuevo', cierre: 'Sin orejita',
+  { id: 'lowely', nombre: 'Lowely', cat: 'botas', estandar: 360000, personalizado: 360000, img: 'img/bota-cierre-dorado.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Nuevo', cierre: 'Sin orejita',
     desc: 'Bota de cordones con cierre lateral metálico a la vista, vira cosida y suela dentada color miel.' },
   { id: 'ts-horse-horus', nombre: 'TS Horse Horus', cat: 'botas', estandar: 420000, personalizado: 420000, img: 'img/ts-horse-horus-fucsia.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Edición insignia', sinCierre: true,
     desc: 'Bota vaquera de caña media-alta con elástico lateral reforzado, bordado artesanal en capellada, vira natural cosida y suela dentada.' },
@@ -1285,12 +1288,17 @@ const PRODUCTOS = [
     desc: 'Diseño femenino artesanal en cuero genuino con opción de bordados ecuestres y detalles personalizados.' },
   { id: 'suansi', nombre: 'Suansi', cat: 'botas', estandar: 341000, personalizado: 341000, img: 'img/suansi.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
     desc: 'Bota alta de cordones en cuero suave de acabado natural con costuras reforzadas y suela dentada.' },
-  { id: 'ercce', nombre: 'Ercce', cat: 'botas', estandar: 321000, personalizado: 321000, img: 'img/ercce.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: '', cierre: 'Con orejita',
+  { id: 'ercce', nombre: 'Ercce', cat: 'botas', estandar: 321000, personalizado: 321000, img: 'img/ercce.webp', cuero: 'Bitono café y miel', grasa: true, etiqueta: '', cierre: 'Con orejita',
+    fotos: { 'Un solo tono café': 'img/ercce-un-tono.webp' },
+    colores: [{ nombre: 'Bitono café y miel', hex: 'linear-gradient(90deg, #3a2822 50%, #c07a2c 50%)', nota: 'Café oscuro con contraste miel', img: 'img/ercce.webp' }, { nombre: 'Un solo tono café', hex: '#4a2f27', nota: 'Toda en café oscuro', img: 'img/ercce-un-tono.webp' }],
     desc: 'Bota vaquera de caña media con cierre lateral, pespuntes artesanales en caña y empeine.' },
   { id: 'botin-ts-chelsea', nombre: 'Botín TS Chelsea', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Clásico', sinCierre: true,
+    fotos: { 'Bitono café y negro': 'img/chelsea-bitono.webp' },
+    colores: [{ nombre: 'Cuero Miel', hex: '#8c6343', nota: 'Tono miel cálido · Brillo suave', img: 'img/chelsea-ts.webp' }, { nombre: 'Bitono café y negro', hex: 'linear-gradient(90deg, #5a3a2c 50%, #1c1b1b 50%)', nota: 'Caña café y capellada negra', img: 'img/chelsea-bitono.webp' }],
     desc: 'Botín Chelsea en cuero bitono o clásico con elástico lateral reforzado, tirador superior y suela cosida.' },
   { id: 'hart', nombre: 'Hart', cat: 'botas', estandar: 311000, personalizado: 321000, img: 'img/hart.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
-    galeria: [['TP, con corona', 'img/pedido-hart-tp.webp', { cuero: 'Cuero Tabaco Petrolizado' }]],
+    fotos: { 'Cuero Tabaco Petrolizado': 'img/pedido-hart-tp.webp', 'Cuero Tabaco Claro': 'img/hart-tabaco-claro.webp', 'Cuero Miel': 'img/hart-miel.webp', 'Cuero Negro': 'img/hart-colores.webp' },
+    galeria: [['Todos los colores', 'img/hart-colores.webp'], ['TP, con corona', 'img/pedido-hart-tp.webp', { cuero: 'Cuero Tabaco Petrolizado' }]],
     desc: 'Bota alta de cordones con herrajes en acero inoxidable y suela dentada miel.' },
   { id: 'magnate-ts', nombre: 'Magnate TS', cat: 'botas', estandar: 299000, personalizado: 315000, img: 'img/magnate-ts.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Bitono', cierre: 'Con orejita',
     galeria: [['Con león y nombre', 'img/magnate-rubio.webp']],
@@ -1478,7 +1486,9 @@ const opcion = (name, valor, marcado, texto = valor, nota = '') =>
 const muestra = (name, nombre, hex, marcado) =>
   `<label class="opcion" title="${esc(nombre)}" style="--tono:${hex}"><input type="radio" name="${name}" value="${esc(nombre)}" aria-label="${esc(nombre)}"${marcado ? ' checked' : ''}><span></span></label>`;
 /* Cueros con textura real y nombre visible */
-const cuerosHTML = (name, elegido) => `<div class="pieles">${CUEROS.map(c => `<label class="opcion piel" style="--tono:${c.hex}"><input type="radio" name="${name}" value="${esc(c.nombre)}"${c.nombre === elegido ? ' checked' : ''}><span><i><img src="${mini(c.img)}" data-tipo="cuero" width="120" height="120" alt="" decoding="async"></i>${esc(c.nombre.replace('Cuero ', ''))}</span></label>`).join('')}</div>`;
+/* Solo se ofrecen los colores que tienen foto. Si el modelo viene en uno solo, no hay selector */
+const coloresDe = p => p.colores || CUEROS.filter(c => c.nombre === p.cuero || p.fotos?.[c.nombre] || Object.values(p.fotosSuela || {}).some(f => f[c.nombre]));
+const cuerosHTML = (name, elegido, lista = CUEROS) => `<div class="pieles">${lista.map(c => `<label class="opcion piel" style="--tono:${c.hex}"><input type="radio" name="${name}" value="${esc(c.nombre)}"${c.nombre === elegido ? ' checked' : ''}><span><i><img src="${mini(c.img)}" data-tipo="cuero" width="120" height="120" alt="" decoding="async"></i>${esc(c.nombre.replace('Cuero ', ''))}</span></label>`).join('')}</div>`;
 /* Suela, cierre y horma: la imagen grande cambia con la opción que se toca */
 const hormaSVG = a => `<svg viewBox="0 0 320 200" role="img" aria-hidden="true"><g transform="translate(160 100)">
   <g class="horma-pie" style="transform:scaleY(${a})"><path class="bota" d="M-128 0C-128-32-104-40-76-37C-40-33-14-34 20-44C62-56 128-48 130-4C132 38 78 52 34 47C0 43-34 34-72 37C-104 40-128 32-128 0Z"/></g>
@@ -1508,12 +1518,13 @@ document.addEventListener('change', e => {
 });
 /* Etiqueta y muestra ampliada que acompañan a la foto grande */
 function mostrarCuero(caja, p, nombre, suela) {
-  const c = CUEROS.find(x => x.nombre === nombre), hay = !!p.fotos?.[nombre] || !!p.fotosSuela?.[suela]?.[nombre] || nombre === p.cuero;
+  const c = coloresDe(p).find(x => x.nombre === nombre) || CUEROS.find(x => x.nombre === nombre), hay = !!p.fotos?.[nombre] || !!p.fotosSuela?.[suela]?.[nombre] || nombre === p.cuero;
   cambiarFoto($('img', caja), fotoEn(p, nombre, suela));
   /* La primera miniatura es siempre la foto normal en el cuero elegido: así nunca se pierde */
   const normal = $('.galeria [data-n="-1"]', caja), fn = fotoEn(p, nombre, p.suela);
   if (normal && normal.dataset.foto !== fn) { normal.dataset.foto = fn; $('img', normal).src = mini(fn); }
-  caja.querySelectorAll('.galeria button').forEach(b => b.setAttribute('aria-pressed', b.dataset.foto === fotoEn(p, nombre, suela)));
+  const minis = [...caja.querySelectorAll('.galeria button')], marcada = minis.find(b => b.dataset.foto === fotoEn(p, nombre, suela));
+  minis.forEach(b => b.setAttribute('aria-pressed', b === marcada));
   let m = $('.lupa', caja);
   if (!m) { m = document.createElement('div'); m.className = 'lupa'; m.innerHTML = '<i><img data-tipo="cuero" alt=""></i><b></b><small></small>'; caja.append(m); }
   const img = $('img', m);
@@ -1591,7 +1602,7 @@ function pintarCatalogo() {
       </button>
       <h3>${esc(p.nombre)}</h3>
       <p class="precio num">${precioTxt(p)}${p.personalizado > p.estandar ? `<span class="nota-precio">${p.estudio ? 'Con logo' : 'Personalizada'} ${cop(p.personalizado)}</span>` : ''}</p>
-      ${p.fotos ? `<div class="tonos" role="group" aria-label="Ver ${esc(p.nombre)} en otro cuero">${CUEROS.filter(c => c.nombre === p.cuero || p.fotos[c.nombre]).map(c => `<button class="tono" type="button" data-tono="${esc(c.nombre)}" data-id="${p.id}" style="--tono:${c.hex}" aria-label="${esc(c.nombre)}" title="${esc(c.nombre)}" aria-pressed="${c.nombre === p.cuero}"></button>`).join('')}</div>` : ''}
+      ${coloresDe(p).length > 1 ? `<div class="tonos" role="group" aria-label="Ver ${esc(p.nombre)} en otro color">${coloresDe(p).map(c => `<button class="tono" type="button" data-tono="${esc(c.nombre)}" data-id="${p.id}" style="--tono:${c.hex}" aria-label="${esc(c.nombre)}" title="${esc(c.nombre)}" aria-pressed="${c.nombre === p.cuero}"></button>`).join('')}</div>` : ''}
       <p class="desc">${esc(p.desc)}</p>
       <div class="acciones">
         <button class="btn btn-cuero" type="button" data-accion="pedir" data-id="${p.id}">${p.estandar ? 'Pedir rápido' : 'Preguntar precio'}</button>
@@ -1669,7 +1680,7 @@ function pintarMateriales() {
       img.hidden = false; delete img.dataset.respaldo; img.src = c.img;
     }
 const g = estado.gustos, on = [g.suela, g.cierre].filter(Boolean);
-    $('#matAviso').textContent = [[g.cuero, g.horma].filter(Boolean).join(' · ') && `Tu pedido abrirá con ${[g.cuero, g.horma].filter(Boolean).join(' · ')}.`, on.length && `En la Ónix también: ${on.join(' · ')}.`].filter(Boolean).join(' ');
+    $('#matAviso').textContent = [[g.cuero, g.horma].filter(Boolean).join(' · ') && `Tu pedido abrirá con ${[g.cuero, g.horma].filter(Boolean).join(' · ')}${g.cuero ? ', si el modelo viene en ese color' : ''}.`, on.length && `En la Ónix también: ${on.join(' · ')}.`].filter(Boolean).join(' ');
   });
 }
 
@@ -1685,7 +1696,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
   const valido = (lista, ...v) => v.find(x => lista.some(o => o.nombre === x)) || lista[0].nombre;
   const s = {
     talla: previo.talla || TALLAS.inicial,
-    cuero: valido(CUEROS, previo.cuero, g.cuero, p.cuero),
+    cuero: valido(coloresDe(p), previo.cuero, g.cuero, p.cuero),
     suela: eligeAcabado(p) ? valido(suelas, previo.suela, g.suela, p.suela) : '',
     cierre: eligeAcabado(p) ? valido(cierres, previo.cierre, g.cierre, p.cierre) : '',
     horma: previo.horma || g.horma || HORMAS[0].nombre,
@@ -1699,10 +1710,10 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
     <div class="ped-col">
     <h1 class="ped-tit" id="pedTitulo">${esc(p.nombre)}</h1>
     <div class="visor"><figure class="foto foto-pedido" style="background:#f4f6fb url('${mini(fotoEn(p, s.cuero, s.suela))}') 50% 50% / cover"><img src="${fotoEn(p, s.cuero, s.suela)}" alt="${esc(p.nombre)}" width="1080" height="1080"></figure>${p.galeria ? `<div class="galeria" role="group" aria-label="Más fotos de ${esc(p.nombre)}"><button type="button" data-foto="" data-n="-1" aria-pressed="true"><img alt="" width="520" height="520" decoding="async">${p.cat === 'onix' && !p.soloSuela ? 'Suela Atena' : 'Principal'}</button>${p.galeria.map(([t, f], n) => `<button type="button" data-foto="${f}" data-n="${n}" aria-pressed="false"><img src="${mini(f)}" alt="" width="520" height="520" decoding="async">${esc(t)}</button>`).join('')}</div>` : ''}</div>
-    <div class="grupo" role="radiogroup" aria-label="Cuero">
-      <p class="titulo">Toca un cuero para verlo</p>
-      ${cuerosHTML('cuero', s.cuero)}
-    </div>
+    ${coloresDe(p).length > 1 ? `<div class="grupo" role="radiogroup" aria-label="Color">
+      <p class="titulo">Toca un color para verlo</p>
+      ${cuerosHTML('cuero', s.cuero, coloresDe(p))}
+    </div>` : `<input type="hidden" name="cuero" value="${esc(s.cuero)}">`}
     <p class="suave" style="font-size:15px">${esc(p.desc)}</p>
     </div>
     <div class="ped-col">
@@ -2161,7 +2172,6 @@ function crearEstudio() {
   let activa = 'logo', cuero = onix.cuero, ancho = 0;   /* ancho se mide solo cuando cambia el tamaño */
 
   $('#estPrecio').textContent = cop(onix.personalizado);
-  $('#estCueros').innerHTML = cuerosHTML('est-cuero', '');
   $('#estHilos').innerHTML = HILOS.map(([n, h]) => muestra('hilo', n, h, false)).join('');
   $('#estDisenos').innerHTML = DISENOS.map(([n, id]) => `<label class="opcion" title="${n}"><input type="radio" name="diseno" value="${id}" aria-label="${n}"><span><svg aria-hidden="true"><use href="#${id}"/></svg></span></label>`).join('');
   $('#estFuentes').innerHTML = FUENTES.map((f, i) => `<label class="opcion"><input type="radio" name="fuente" value="${f}"${i ? '' : ' checked'}><span style="font-family:'${f}',serif;font-weight:${PESO[f]}">${f}</span></label>`).join('');
@@ -2170,11 +2180,11 @@ function crearEstudio() {
   $('#avisoApp').hidden = !EN_APP;
 
   function ponerCuero(nombre, modelo, conSuela) {
-    if (modelo) { onix = modelo; suela = conSuela || modelo.suela; $('#estPrecio').textContent = cop(onix.personalizado); }
+    if (modelo) { onix = modelo; $('#estCueros').innerHTML = cuerosHTML('est-cuero', '', coloresDe(modelo)); suela = conSuela || modelo.suela; $('#estPrecio').textContent = cop(onix.personalizado); }
     cuero = nombre;
-    const hay = onix.fotos[nombre] || nombre === onix.cuero;
+    const hay = !onix.sinEstudio?.includes(nombre) && (onix.fotos[nombre] || nombre === onix.cuero);
     /* Primero la foto normal y, apenas llegue, la de alta definición */
-    const foto = $('#estFoto'), base = fotoEn(onix, nombre, suela), hd = base.replace('.webp', '-hd.webp'), carga = new Image();
+    const foto = $('#estFoto'), base = hay ? fotoEn(onix, nombre, suela) : onix.img, hd = base.replace('.webp', '-hd.webp'), carga = new Image();
     if (foto.getAttribute('src') !== hd) {
       foto.src = base; foto.dataset.quiere = hd;
       carga.onload = () => { if (foto.dataset.quiere === hd) { foto.src = hd; } };
