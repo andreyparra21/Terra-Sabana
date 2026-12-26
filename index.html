@@ -23,6 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="img/logo-terra-sabana.webp" type="image/webp">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="img/bota-cierre-dorado.webp" type="image/webp" fetchpriority="high">
 
 <!-- Fuentes: se cargan sin bloquear la página. Las de bordado NO van aquí: las pide el estudio al abrirse -->
@@ -432,7 +434,7 @@ details .grupo { padding: 4px 16px 18px; }
 .item { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--linea); }
 .item .foto { border-radius: 14px; }
 .item p { font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; }
-.item h3 { font-size: 19px; }
+.item h2 { font-size: 19px; }
 .quitar { min-height: 44px; padding: 0 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Estudio de bordado */
@@ -515,8 +517,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 /* ==================================================================
    CSS 12 · RESPONSIVE Y MOVIMIENTO REDUCIDO
    ================================================================== */
+@media (min-width: 960px) { .cabecera nav { display: flex; } }
 @media (min-width: 700px) {
-  .cabecera nav { display: flex; }
   .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 18px; }
   .bento:not(.filtrado) .grande { grid-row: span 2; }
   .bento:not(.filtrado) .grande .foto { flex: 1; aspect-ratio: auto; min-height: 0; }
@@ -696,6 +698,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .pie .sello-compra { margin-top: 22px; } .pie .sello-compra small { color: #aab5ca; }
 .sello-grande { width: clamp(78px, 12vw, 132px); height: clamp(88px, 13.5vw, 149px); }
 
+.ayuda-talla { margin-top: 10px; } .ayuda-talla summary { padding: 11px 16px; font-size: 15px; } .ayuda-talla .grupo { font-size: 15px; }
+
 /* Ficha de cada modelo */
 .gancho { font-size: 14.5px; line-height: 1.35; color: var(--text-muted); margin-top: -4px; }
 .ped-cab { display: grid; gap: 8px; }
@@ -737,6 +741,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .guia-video.abierto { grid-template-columns: 1fr; } .guia-video.abierto .video-play, .guia-video.abierto [data-video] { display: none; }
 .guia-video.abierto .video-marco { width: min(100%, 360px); margin-inline: auto; }
 .guia-video.abierto :is(.video-cap) { display: block; }
+.esconder { display: none; grid-column: 1 / -1; justify-self: end; min-height: 44px; padding: 8px 18px 8px 14px; } .guia-video.abierto .esconder { display: inline-flex; }
 .capitulos { list-style: none; margin: 0; padding: 0; gap: 8px; width: 100%; } .guia-video.abierto .capitulos { display: grid; }
 .capitulos button { width: 100%; min-height: 46px; padding: 8px 16px 8px 12px; display: flex; align-items: center; gap: 12px; text-align: left; font-weight: 600; font-size: 15px; border-radius: 14px; background: var(--campo); }
 .capitulos .num { min-width: 40px; font-size: 14px; color: var(--text-muted); }
@@ -802,7 +807,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cinta { overflow-x: auto; }
+  .cinta ul { flex-wrap: wrap; flex: 1; } .cinta ul[aria-hidden] { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .rev { opacity: 1; transform: none; }
 }
@@ -899,6 +904,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <!-- ================== EMPIEZA AQUÍ: VIDEO Y COMPRA SEGURA ================== -->
   <section class="banda empieza" aria-label="Cómo pedir y compra segura">
     <article class="guia-video" id="como-pedir" aria-labelledby="tituloVideo">
+      <button class="btn esconder" type="button" id="esconderVideo"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Esconder video</button>
       <!-- El video no se descarga hasta que la persona lo toca -->
       <div class="video-marco">
         <video id="videoGuia" playsinline preload="none" poster="video/como-pedir-portada.webp" width="720" height="1280" aria-label="Video guía narrado: cómo hacer tu pedido"><source src="video/como-pedir.mp4" type="video/mp4"></video>
@@ -910,14 +916,14 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
         <button class="btn btn-cuero" type="button" data-video>Ver el video</button>
         <p class="video-cap">O ve directo a un tema:</p>
         <ol class="capitulos" id="capitulos">
-          <li><button type="button" data-seg="5.73"><span class="num">0:05</span>Busca tu modelo</button></li>
-          <li><button type="button" data-seg="13.67"><span class="num">0:13</span>Mira los colores</button></li>
-          <li><button type="button" data-seg="21.13"><span class="num">0:21</span>Arma tu par</button></li>
-          <li><button type="button" data-seg="29.90"><span class="num">0:29</span>Escoge los acabados</button></li>
-          <li><button type="button" data-seg="36.13"><span class="num">0:36</span>Ponle tu logo</button></li>
-          <li><button type="button" data-seg="52.27"><span class="num">0:52</span>Escribe tus datos</button></li>
-          <li><button type="button" data-seg="64.13"><span class="num">1:04</span>Envía por WhatsApp</button></li>
-          <li><button type="button" data-seg="71.43"><span class="num">1:11</span>¿Varios pares?</button></li>
+          <li><button type="button" data-seg="5.83"><span class="num">0:05</span>Busca tu modelo</button></li>
+          <li><button type="button" data-seg="13.63"><span class="num">0:13</span>Mira los colores</button></li>
+          <li><button type="button" data-seg="21.03"><span class="num">0:21</span>Arma tu par</button></li>
+          <li><button type="button" data-seg="29.77"><span class="num">0:29</span>Escoge los acabados</button></li>
+          <li><button type="button" data-seg="36.27"><span class="num">0:36</span>Ponle tu logo</button></li>
+          <li><button type="button" data-seg="52.37"><span class="num">0:52</span>Escribe tus datos</button></li>
+          <li><button type="button" data-seg="65.30"><span class="num">1:05</span>Envía por WhatsApp</button></li>
+          <li><button type="button" data-seg="77.23"><span class="num">1:17</span>¿Varios pares?</button></li>
         </ol>
       </div>
     </article>
@@ -1110,6 +1116,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <details name="faq"><summary>¿Cuánto se demora?</summary><p>8 días hábiles para pares estándar y 10 para personalizados, contados desde el anticipo y sin sábados, domingos ni festivos. A eso súmale el tiempo de la transportadora hasta tu ciudad.</p></details>
       <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>El flete lo paga el comprador y depende de tu ciudad. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
       <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
+      <details name="faq"><summary>¿Cómo sé cuál es mi talla?</summary><p>Al pedir, toca «¿No sabes tu talla?» y escribe cuánto mide tu pie en centímetros. La confirmamos contigo antes de cortar el cuero.</p></details>
       <details name="faq" id="datos"><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Si aceptas la medición de anuncios, Meta y TikTok reciben qué modelos viste, sin tu nombre ni tu celular. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
       <details name="faq"><summary>¿Qué garantía tienen?</summary><p>60 días de garantía artesanal. Las botas y botines llevan Grasa Premium de obsequio para cuidar el cuero.</p></details>
     </div>
@@ -1130,7 +1137,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
      desplazamiento normal del celular. El botón «atrás» funciona en todas. -->
 
 <!-- PÁGINA 1 · PEDIDO DEL MODELO -->
-<section class="pag" id="pagPedido" aria-labelledby="pedTitulo" hidden>
+<section role="main" class="pag" id="pagPedido" aria-labelledby="pedTitulo" hidden>
   <div class="pag-cab">
     <button class="btn" type="button" data-accion="cerrar">Volver</button>
     <button class="btn" type="button" data-accion="compartir"><svg class="ico" aria-hidden="true"><use href="#i-compartir"/></svg>Compartir</button>
@@ -1160,9 +1167,9 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 </section>
 
 <!-- PÁGINA 2 · COTIZACIÓN MULTIPAR -->
-<section class="pag angosta" id="pagCarrito" aria-labelledby="carTitulo" hidden>
+<section role="main" class="pag angosta" id="pagCarrito" aria-labelledby="carTitulo" hidden>
   <div class="pag-cab"><button class="btn" type="button" data-accion="cerrar">Volver</button></div>
-  <h2 id="carTitulo">Tu cotización</h2>
+  <h2 role="heading" aria-level="1" id="carTitulo">Tu cotización</h2>
   <form id="formCarrito" novalidate>
     <div class="pag-cuerpo">
       <div id="carItems" class="grupo" style="gap:18px"></div>
@@ -1179,10 +1186,10 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 </section>
 
 <!-- PÁGINA 4 · PEDIDO RECIBIDO -->
-<section class="pag angosta" id="pagListo" aria-labelledby="listoTitulo" hidden>
+<section role="main" class="pag angosta" id="pagListo" aria-labelledby="listoTitulo" hidden>
   <div class="listo">
     <span class="listo-ok" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-    <h2 id="listoTitulo" tabindex="-1">Recibimos tu pedido</h2>
+    <h2 role="heading" aria-level="1" id="listoTitulo" tabindex="-1">Recibimos tu pedido</h2>
     <p class="listo-num num" id="listoNumero"></p>
     <p class="suave">Guarda este número. No tienes que enviar nada más.</p>
   </div>
@@ -1196,7 +1203,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 </section>
 
 <!-- PÁGINA 3 · ESTUDIO DE BORDADO (vacía hasta abrirla) -->
-<section class="pag" id="pagEstudio" aria-labelledby="estTitulo" hidden></section>
+<section role="main" class="pag" id="pagEstudio" aria-labelledby="estTitulo" hidden></section>
 <!-- ================== FOOTER ================== -->
 <footer>
   <div class="pie">
@@ -1221,7 +1228,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 <template id="tplEstudio">
   <div>
     <div class="pag-cab"><button class="btn" type="button" data-accion="cerrar">Volver</button></div>
-    <h2 id="estTitulo">Prueba tu logo en la Ónix</h2>
+    <h2 role="heading" aria-level="1" id="estTitulo">Prueba tu logo en la Ónix</h2>
     <div class="est-cuerpo">
       <div class="vista">
         <div class="escenario" id="escenario" tabindex="0" role="group" aria-label="Vista previa. Arrastra el diseño o usa las flechas del teclado para moverlo.">
@@ -1812,7 +1819,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
     cierre: eligeAcabado(p) ? valido(cierres, previo.cierre, g.cierre, p.cierre) : '',
     horma: previo.horma || g.horma || HORMAS[0].nombre,
     custom: p.siempreCustom || !!previo.custom,
-    nota: previo.nota || '', cant: previo.cant || 1
+    nota: previo.nota || '', pie: previo.pie || '', cant: previo.cant || 1
   };
   const tallas = Array.from({ length: TALLAS.max - TALLAS.min + 1 }, (_, i) => TALLAS.min + i);
   const extra = p.personalizado - p.estandar;
@@ -1840,6 +1847,9 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
     <fieldset class="grupo">
       <legend class="titulo" style="margin-bottom:6px">Talla</legend>
       <div class="tallas">${tallas.map(t => opcion('talla', t, t === +s.talla)).join('')}</div>
+      <details class="ayuda-talla"><summary>¿No sabes tu talla?</summary>
+        <div class="grupo"><p>Párate descalzo sobre una hoja, marca el talón y la punta del dedo más largo, y mide esa distancia. Mide los dos pies y escribe el más largo. Nosotros confirmamos tu talla antes de cortar.</p>
+        <label class="campo">Largo de tu pie en centímetros <em>(opcional)</em><input name="pie" inputmode="decimal" maxlength="5" placeholder="26,5" value="${esc(s.pie)}"></label></div></details>
     </fieldset>
     ${p.siempreCustom ? '' : `<div class="grupo" role="radiogroup" aria-label="Versión">
       <p class="titulo">Versión</p>
@@ -1936,7 +1946,7 @@ function confirmarPedido(form, items, pago, alTerminar) {
     try {
       const j = await mandar({
         tipo: 'pedido', acepta: true, web: form.elements.web.value, datos: { ...estado.datos }, imagenes,
-        items: items.map(i => ({ modelo: producto(i.id).nombre, talla: i.talla, cant: i.cant, cuero: i.cuero, suela: i.suela || 'Suela del modelo', cierre: i.cierre || 'Cierre del modelo', horma: i.horma, custom: i.custom, diseno: i.diseno, nota: i.nota, foto: enlaceFoto(i), valor: precioDe(i) * i.cant })),
+        items: items.map(i => ({ modelo: producto(i.id).nombre, talla: i.talla, cant: i.cant, cuero: i.cuero, suela: i.suela || 'Suela del modelo', cierre: i.cierre || 'Cierre del modelo', horma: i.horma, custom: i.custom, diseno: i.diseno, nota: [i.pie && `pie ${i.pie} cm`, i.nota].filter(Boolean).join('. '), foto: enlaceFoto(i), valor: precioDe(i) * i.cant })),
         total: c.total, anticipo: c.anticipo, modalidad: c.contra ? 'Contraentrega' : 'Fabricación'
       });
       semilla = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -1983,13 +1993,15 @@ function enviarPedido(form, texto, items = []) {
   abrirWhatsApp(texto);
 }
 
+/* Acepta 26,5 o 26.5 y descarta medidas imposibles */
+const medidaPie = v => { const n = parseFloat(String(v || '').replace(',', '.')); return n >= 9 && n <= 35 ? String(n).replace('.', ',') : ''; };
 /* Lee el formulario y lo convierte en un "par" */
 function leerPedido() {
   const f = new FormData($('#formPedido')), p = estado.actual;
   const custom = !!p.siempreCustom || f.get('version') === 'custom';
   return {
     id: p.id, talla: +f.get('talla'), cuero: f.get('cuero'), suela: f.get('suela') || '', cierre: f.get('cierre') || '', horma: f.get('horma'),
-    custom, nota: custom ? String(f.get('nota') || '').trim() : '', diseno: custom && p.estudio ? estado.diseno : '', foto: $('.foto-pedido img')?.getAttribute('src') || '', cant: cantidad(f.get('cant'))
+    pie: medidaPie(f.get('pie')), custom, nota: custom ? String(f.get('nota') || '').trim() : '', diseno: custom && p.estudio ? estado.diseno : '', foto: $('.foto-pedido img')?.getAttribute('src') || '', cant: cantidad(f.get('cant'))
   };
 }
 
@@ -2016,10 +2028,10 @@ function actualizarPedido() {
 /* ==================================================================
    JS 7 · COTIZACIÓN MULTIPAR Y DOCK
    ================================================================== */
-const detalle = i => [`Talla ${i.talla}`, i.cuero, i.suela, i.cierre, i.horma].filter(Boolean).map(esc).join(' · ');
+const detalle = i => [`Talla ${i.talla}`, i.pie && `pie ${i.pie} cm`, i.cuero, i.suela, i.cierre, i.horma].filter(Boolean).map(esc).join(' · ');
 
 function agregar(i) {
-  const clave = x => JSON.stringify([x.id, x.talla, x.cuero, x.suela, x.cierre, x.horma, x.custom, x.nota, x.diseno, x.foto]);
+  const clave = x => JSON.stringify([x.id, x.talla, x.cuero, x.suela, x.cierre, x.horma, x.custom, x.nota, x.diseno, x.foto, x.pie]);
   const igual = estado.carrito.find(x => clave(x) === clave(i));
   if (igual) igual.cant = cantidad(igual.cant + i.cant); else estado.carrito.push(i);
   sincronizar();
@@ -2043,7 +2055,7 @@ function pintarCarrito() {
     return `<article class="item" data-n="${n}">
       <figure class="foto"><img src="${mini(fotoItem(i))}" alt="${esc(p.nombre)}" width="520" height="520" loading="lazy" decoding="async"></figure>
       <div class="grupo" style="gap:6px">
-        <h3>${esc(p.nombre)}</h3>
+        <h2>${esc(p.nombre)}</h2>
         <p>${detalle(i)}</p>
         ${i.custom ? `<p>Personalizada. ${esc([i.diseno, i.nota].filter(Boolean).join('. '))}</p>` : ''}
         <strong class="num">${cop(precioDe(i) * i.cant)}</strong>
@@ -2071,7 +2083,7 @@ function mensaje(items, pago) {
   items.forEach((i, n) => {
     const p = producto(i.id);
     l.push(`*${n + 1}. ${p.nombre}*${i.custom ? ' (personalizada)' : ''}`,
-      `Talla: ${i.talla} | Pares: ${i.cant}`, i.cuero, ...(i.suela ? [i.suela] : []), ...(i.cierre ? [`Cierre: ${i.cierre}`] : []), `Horma: ${i.horma}`);
+      `Talla: ${i.talla} | Pares: ${i.cant}`, ...(i.pie ? [`Largo del pie: ${i.pie} cm (confirmar talla)`] : []), i.cuero, ...(i.suela ? [i.suela] : []), ...(i.cierre ? [`Cierre: ${i.cierre}`] : []), `Horma: ${i.horma}`);
     if (i.diseno) l.push(`Bordado: ${i.diseno}`);
     if (i.nota) l.push(`Nota: ${i.nota}`);
     l.push(`Valor: ${cop(precioDe(i) * i.cant)}`, ...(refFoto(i) ? [`Referencia: ${refFoto(i)}`] : []), '');
@@ -2778,6 +2790,11 @@ verRuta('Bogotá');
 {
   const v = $('#videoGuia'), botones = [...document.querySelectorAll('#capitulos button')];
   const marcarCap = () => { let act = null; botones.forEach(b => { if (v.currentTime >= +b.dataset.seg - .1) act = b; }); botones.forEach(b => { if (b === act && !v.paused) b.setAttribute('aria-current', 'true'); else if (b !== act) b.removeAttribute('aria-current'); }); };
+  $('#esconderVideo').addEventListener('click', () => {
+    v.pause(); v.controls = false; $('#como-pedir').classList.remove('abierto');
+    botones.forEach(b => b.removeAttribute('aria-current'));
+    $('#como-pedir').scrollIntoView({ behavior: 'instant', block: 'nearest' });
+  });
   const abrir = () => { $('#como-pedir').classList.add('abierto'); v.controls = true; };
   v.addEventListener('play', abrir);
   document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', e => {
