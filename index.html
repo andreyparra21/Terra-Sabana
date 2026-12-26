@@ -340,7 +340,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 /* ==================================================================
    CSS 9 · BENEFICIOS Y FOOTER
    ================================================================== */
-.beneficios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.beneficios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
 .beneficios li { padding: 22px 18px; border-radius: var(--radio); background: var(--surface-solid); display: grid; gap: 8px; align-content: start; font-size: 15px; }
 .beneficios strong { font: 700 clamp(22px, 3.6vw, 34px)/1.08 var(--serif); font-variant-numeric: lining-nums; }
 .beneficios li { border: 1px solid var(--linea); }
@@ -669,6 +669,28 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .permiso p { flex: 1 1 240px; }
 .pag .permiso { border-radius: 18px; padding: 14px 16px; margin-bottom: 24px; } .permiso .btn { min-height: 44px; padding: 8px 18px; font-size: 14px; }
 
+/* Tiempo de elaboración y confianza */
+.tiempo { background: var(--azul); color: #fff; }
+.tiempo .banda { display: grid; gap: 34px; }
+.tiempo-cab { display: grid; gap: 18px; justify-items: start; align-content: start; }
+.tiempo h2 { font-size: clamp(33px, 6vw, 58px); } .tiempo h2 span { color: var(--lima); display: inline-block; }
+.tiempo-cab > p { max-width: 52ch; }
+.tiempo .opcion > span { background: rgba(3, 4, 7, .28); color: #fff; } .tiempo .opcion input:checked + span { background: var(--lima); color: var(--negro); }
+.taller { list-style: none; margin: 0; padding: 0; display: grid; }
+.taller li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 0 0 22px 34px; }
+.taller li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--lima); }
+.taller li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 26px; bottom: 0; width: 2px; background: rgba(255, 255, 255, .4); }
+.taller b { font-size: 18px; } .taller time { font-weight: 700; color: var(--lima); white-space: nowrap; }
+.taller p { grid-column: 1 / -1; font-size: 15px; color: #e3ecff; }
+.confianza h2 { margin-bottom: 24px; }
+.confianza .beneficios strong { font-size: clamp(20px, 3vw, 27px); }
+.conf-res { margin-top: 22px; font-weight: 600; }
+.garantes { display: grid; gap: 9px; font-size: 14.5px; line-height: 1.4; padding-top: 14px; border-top: 1px solid var(--linea); }
+.garantes li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
+.garantes .ico { width: 18px; height: 18px; color: var(--accent-gold); stroke-width: 2.6; margin-top: 1px; }
+.cita { padding: 16px 18px; border-radius: 6px 20px 20px 20px; background: var(--campo); font-size: 15px; } .cita b { display: block; } .cita small { font-size: 13.5px; color: var(--text-muted); }
+@media (min-width: 760px) { .tiempo .banda { grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; } }
+
 /* Pedido dentro de la página */
 .campo select { width: 100%; min-height: 48px; padding: 11px 15px; border: 0; border-radius: 14px; background: #fff; color: #030407; font: 400 16px var(--sans); }
 .acepto { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 14.5px; line-height: 1.45; cursor: pointer; position: relative; }
@@ -772,6 +794,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   </a>
   <nav aria-label="Principal">
     <a href="#catalogo">Catálogo</a>
+    <a href="#tiempo">Tiempos</a>
     <a href="#materiales">Materiales</a>
     <a href="#envios">Envíos</a>
     <a href="#ubicacion">Ubicación</a>
@@ -840,6 +863,32 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     <noscript><p>Para ver el catálogo activa JavaScript o abre el <a href="https://wa.me/c/573125962533">catálogo de WhatsApp</a>.</p></noscript>
   </section>
 
+  <!-- ================== TIEMPO DE ELABORACIÓN Y CONFIANZA ================== -->
+  <section class="tiempo" id="tiempo" aria-labelledby="tituloTiempo">
+    <div class="banda">
+      <div class="tiempo-cab">
+        <h2 id="tituloTiempo">Si pides hoy, tu par queda listo el <span id="tiempoFecha"></span></h2>
+        <p>No sacamos tu bota de una bodega: la hacemos cuando la pides. Fecha estimada en días hábiles, contando desde que recibimos el anticipo.</p>
+        <div class="opciones" id="tiempoTipo" role="radiogroup" aria-label="Tipo de par">
+          <label class="opcion"><input type="radio" name="tiempo" value="8" checked><span>Estándar<small>8 días hábiles</small></span></label>
+          <label class="opcion"><input type="radio" name="tiempo" value="10"><span>Con bordado<small>10 días hábiles</small></span></label>
+        </div>
+      </div>
+      <ol class="taller" id="taller"></ol>
+    </div>
+  </section>
+
+  <section class="banda confianza" aria-labelledby="tituloConf">
+    <h2 id="tituloConf">Compra con confianza</h2>
+    <ul class="beneficios">
+      <li><strong>Garantía de 60 días</strong>Garantía artesanal sobre tu calzado. Las botas y botines llevan Grasa Premium de obsequio.</li>
+      <li><strong>Pagas la mitad para empezar</strong>50% de anticipo por Nequi, Daviplata o transferencia. Un solo par estándar también va contraentrega.</li>
+      <li><strong>Sigues tu envío</strong>Despachamos por Inter Rapidísimo a toda Colombia y te damos el número de guía. El flete lo paga el comprador.</li>
+      <li><strong>Sabes dónde estamos</strong>Tenemos sede en Tame, Arauca, y te atendemos directo en el +57 312 596 2533. <a href="#ubicacion">Ver ubicación</a></li>
+    </ul>
+    <p class="conf-res">¿Quieres ver a otros compradores? <a href="#resenas">Lee sus mensajes y mira sus pedidos</a></p>
+  </section>
+
   <!-- ================== CUERO, SUELA Y CIERRE ================== -->
   <section class="materiales" id="materiales" aria-labelledby="tituloMat">
     <div class="cuero rev" id="cuero" style="--tono:#6e3c2c">
@@ -862,17 +911,6 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <a class="btn btn-cuero" href="#catalogo">Elegir modelo</a>
       <p class="suave" id="matAviso" role="status">Lo que marques aquí queda puesto en tu pedido.</p>
     </div>
-  </section>
-
-  <!-- ================== BENEFICIOS ================== -->
-  <section class="banda" aria-labelledby="tituloBen">
-    <h2 id="tituloBen" class="oculto">Condiciones de compra</h2>
-    <ul class="beneficios rev">
-      <li><strong>8 a 10 días hábiles</strong>8 para pares estándar y 10 para personalizados.</li>
-      <li><strong>50% de anticipo</strong>Nequi, Daviplata o transferencia bancaria.</li>
-      <li><strong>Inter Rapidísimo</strong>A toda Colombia. El flete lo paga el comprador.</li>
-      <li><strong>60 días de garantía</strong>Garantía artesanal. Botas y botines incluyen Grasa Premium de obsequio.</li>
-    </ul>
   </section>
 
   <!-- ================== CÓMO PEDIR ================== -->
@@ -1006,7 +1044,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     <div>
       <details name="faq"><summary>¿Cómo pago?</summary><p>Con el 50% de anticipo empezamos a fabricar. Recibimos Nequi, Daviplata y transferencia bancaria.</p></details>
       <details name="faq"><summary>¿Hay contraentrega?</summary><p>Sí, para un solo par estándar, sin logo ni personalización. Pedimos un anticipo aproximado de $40.000 o $50.000 COP según el modelo.</p></details>
-      <details name="faq"><summary>¿Cuánto se demora?</summary><p>8 días hábiles para pares estándar y 10 para personalizados, más el tiempo de la transportadora.</p></details>
+      <details name="faq"><summary>¿Cuánto se demora?</summary><p>8 días hábiles para pares estándar y 10 para personalizados, contados desde el anticipo y sin sábados, domingos ni festivos. A eso súmale el tiempo de la transportadora hasta tu ciudad.</p></details>
       <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>El flete lo paga el comprador y depende de tu ciudad. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
       <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
       <details name="faq" id="datos"><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Si aceptas la medición de anuncios, Meta y TikTok reciben qué modelos viste, sin tu nombre ni tu celular. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
@@ -1045,6 +1083,12 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
         <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-texto="Confirmar pedido">Enviar pedido</span></button>
       </div>
       <div class="respaldo" hidden></div>
+      <ul class="garantes">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Garantía artesanal de 60 días</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Te damos la guía de Inter Rapidísimo para seguir tu envío</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Taller con sede en Tame, Arauca, y atención directa</li>
+      </ul>
+      <blockquote class="cita" id="cita" style="margin:0"></blockquote>
     </div>
   </form>
   <h2 class="mas-tit">Más opciones para ti</h2>
@@ -1266,12 +1310,12 @@ const DISENOS = [['Herradura', 'd-herradura'], ['Caballo', 'd-caballo'], ['Jinet
 const PESO = { 'Playfair Display': 700, 'Rye': 400, 'Great Vibes': 400, 'Cinzel': 700 };
 
 /* RESEÑAS REALES: mensajes que escribieron los clientes por WhatsApp (solo se corrigió la ortografía).
-   Para agregar otra copia una línea. Son opcionales: nombre, ciudad, foto y estrellas (de 1 a 5, solo si el cliente las puso). */
+   Para agregar otra copia una línea. soloLista: true = no sale junto al botón de pedir. Son opcionales: nombre, ciudad, foto y estrellas (de 1 a 5, solo si el cliente las puso). */
 const RESENAS = [
   { texto: 'Panita, ya reclamé las botas, muchas gracias. Tal cual las quería, excelente.', producto: 'Botas', fecha: 'Noviembre de 2026', foto: 'img/cliente-tal-cual.webp' },
   { texto: 'Eso me quedaron fue finas. Mano, muchas gracias.', producto: 'Botas', fecha: 'Noviembre de 2026', foto: 'img/cliente-finas.webp' },
   { texto: 'Sí es la talla correcta y están muy lindas. Le mandé videos y fotos y quedó encantado.', producto: 'Regalo para su papá', ciudad: 'Cali', fecha: 'Diciembre de 2026' },
-  { texto: 'Me llegaron las botas, me gustaron harto, mano. Buenas, algo caras pero buenas.', producto: 'Botas', fecha: 'Diciembre de 2026' },
+  { texto: 'Me llegaron las botas, me gustaron harto, mano. Buenas, algo caras pero buenas.', producto: 'Botas', fecha: 'Diciembre de 2026', soloLista: true },
   { texto: 'Lindas, lindas. Gracias por todo. Son profesionales. Las voy a lucir muy lejos, si Dios quiere.', producto: 'Calzado por encargo', fecha: 'Agosto de 2026' },
   { texto: 'Ya llegaron. Qué chimba. Muy bacanas, bacanas.', producto: 'Compra por WhatsApp', fecha: 'Noviembre de 2026' },
   { texto: 'Están muy bonitas. Le dije a él: hechas a la medida.', producto: 'Compra por WhatsApp', fecha: 'Agosto de 2026' },
@@ -1461,10 +1505,34 @@ const pagoHTML = (name, c) => `<div class="grupo">
     <label class="opcion"><input type="radio" name="${name}" value="contraentrega"${c.contra ? ' checked' : ''}${c.permiteContra ? '' : ' disabled'}><span>Contraentrega<small>1 par estándar</small></span></label>
   </div>
   <p class="aviso" data-bloqueo${c.permiteContra ? ' hidden' : ''}>${REGLAS.bloqueo}</p></div>`;
+/* ---------- DÍAS HÁBILES EN COLOMBIA (sin sábados, domingos ni festivos) ---------- */
+function festivos(y) {
+  const a = y % 19, b = y / 100 | 0, c = y % 100, h = (19 * a + b - (b >> 2) - ((b - ((b + 8) / 25 | 0) + 1) / 3 | 0) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * (c >> 2) - h - c % 4) % 7, m = (a + 11 * h + 22 * l) / 451 | 0, n = h + l - 7 * m + 114;
+  const pascua = [n / 31 | 0, n % 31 + 1], f = new Set();
+  const fijo = (mes, dia) => f.add(new Date(y, mes - 1, dia).toDateString());
+  const lunes = d => { d.setDate(d.getDate() + (8 - d.getDay()) % 7); f.add(d.toDateString()); };   /* se corre al lunes siguiente */
+  const de = k => new Date(y, pascua[0] - 1, pascua[1] + k);
+  [[1, 1], [5, 1], [7, 20], [8, 7], [12, 8], [12, 25]].forEach(x => fijo(...x));
+  [[1, 6], [3, 19], [6, 29], [8, 15], [10, 12], [11, 1], [11, 11]].forEach(([mes, dia]) => lunes(new Date(y, mes - 1, dia)));
+  [-3, -2, 43, 64, 71].forEach(k => f.add(de(k).toDateString()));
+  return f;
+}
+const esHabil = d => d.getDay() % 6 !== 0 && !festivos(d.getFullYear()).has(d.toDateString());
+function sumarHabiles(n, desde = new Date()) {
+  const d = new Date(desde.getFullYear(), desde.getMonth(), desde.getDate());
+  while (n > 0) { d.setDate(d.getDate() + 1); if (esHabil(d)) n--; }
+  return d;
+}
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const fechaCorta = d => `${d.getDate()} de ${MESES[d.getMonth()]}`;
+const fechaLarga = d => `${DIAS[d.getDay()]} ${fechaCorta(d)}`;
+
 const totalesHTML = c => `
   <div class="fila"><span>Total</span><span class="num">${cop(c.total)}</span></div>
   <div class="fila"><span>${c.contra ? 'Anticipo aproximado' : 'Anticipo 50%'}</span><strong class="num">${cop(c.anticipo)}</strong></div>
-  <div class="fila suave plazo"><span>Listo en ${c.dias} días hábiles</span><span>Flete aparte</span></div>`;
+  <div class="fila suave plazo"><span>Listo en ${c.dias} días hábiles</span><span>Flete aparte</span></div>
+  <div class="fila"><span>Si abonas hoy, queda listo</span><strong>${fechaCorta(sumarHabiles(c.dias))}</strong></div>`;
 
 /* ==================================================================
    JS 4 · CATÁLOGO, FILTROS Y BUSCADOR
@@ -1616,6 +1684,10 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
 
   actualizarPedido();
   $('.respaldo', $('#formPedido')).hidden = true;
+  /* Un mensaje real de un comprador, distinto en cada modelo */
+  const con = RESENAS.filter(x => x.producto === 'Botas' && !x.soloLista), cit = con[PRODUCTOS.indexOf(p) % con.length];
+  $('#cita').hidden = !cit || p.cat === 'cotizas';
+  if (cit) $('#cita').innerHTML = `<b>«${esc(cit.texto)}»</b><small>Mensaje de un comprador por WhatsApp, ${esc(cit.fecha.toLowerCase())}</small>`;
   $('#tira').innerHTML = PRODUCTOS.map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"${x.id === id ? ' aria-current="true"' : ''}><i><img src="${mini(x.img)}" alt="" width="92" height="92"></i>${esc(x.nombre)}</button>`).join('');
   $('#mas').innerHTML = [...PRODUCTOS.filter(x => x.cat === p.cat), ...PRODUCTOS.filter(x => x.cat !== p.cat)].filter(x => x.id !== id && !SIN_MINI.includes(x.img)).slice(0, 8).map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"><span class="foto">${fotoDe(x)}</span><b>${esc(x.nombre)}</b><span class="precio num">${cop(x.estandar)}</span></button>`).join('');
   mostrarPagina('pagPedido', { id, reemplaza });
@@ -1874,7 +1946,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && paginaActual()) vol
 
 document.addEventListener('click', e => {
   /* Los enlaces del encabezado, desde una página interna, regresan primero a la portada */
-  const ancla = e.target.closest('.cabecera a[href^="#"], footer a[href^="#"], .opinar a[href^="#"]');
+  const ancla = e.target.closest('.cabecera a[href^="#"], .cierre-ped a[href^="#"], footer a[href^="#"], .opinar a[href^="#"]');
   if (ancla && paginaActual()) {
     e.preventDefault();
     mostrarInicio(0);
@@ -2397,6 +2469,22 @@ $('#formResena').addEventListener('submit', e => {
   abrirWhatsApp(`*Reseña para Terra Sabana*\nCalificación: ${f['r-estrellas'].value} de 5\nNombre: ${f['r-nombre'].value.trim()}\nCiudad: ${f['r-ciudad'].value.trim()}\n\n${f['r-texto'].value.trim()}\n\nAutorizo publicar esta reseña en la página.`);
 });
 $('#formResena').addEventListener('input', e => { if (e.target.value) marcar(e.target, ''); });
+
+/* Tiempo de elaboración: fechas reales según el día en que se mira la página */
+function pintarTiempo(dias) {
+  const bordado = dias === 10, inicio = sumarHabiles(1), fin = sumarHabiles(dias);
+  $('#tiempoFecha').textContent = fechaLarga(fin);
+  $('#taller').innerHTML = [
+    ['Confirmas y abonas la mitad', 'Hoy', 'Revisamos contigo talla, horma y cuero antes de cortar.'],
+    ['Corte del cuero', fechaCorta(inicio), 'Se cortan las piezas de tu par en el cuero que elegiste.'],
+    ...(bordado ? [['Bordado', '', 'Tu nombre, hierro o logo se borda en la pieza antes de armar la bota.']] : []),
+    ['Armado y montada', '', 'Se unen las piezas y se montan en la horma de tu talla.'],
+    ['Cosida a mano', '', 'Se cose la suela y se revisan los acabados.'],
+    ['Lista para despachar', fechaCorta(fin), 'La empacamos y sale por Inter Rapidísimo con número de guía.']
+  ].map(([t, f, x]) => `<li><b>${t}</b>${f ? `<time>${f}</time>` : '<span></span>'}<p>${x}</p></li>`).join('');
+}
+pintarTiempo(8);
+$('#tiempoTipo').addEventListener('change', e => pintarTiempo(+e.target.value));
 
 /* Con el receptor activo cambian los textos y aparece el formulario de ayuda */
 if (RECEPTOR) {
