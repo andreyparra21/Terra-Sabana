@@ -626,6 +626,30 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .capitulos [aria-current] { background: var(--leather-primary); color: var(--on-leather); } .capitulos [aria-current] .num { color: inherit; }
 @media (min-width: 760px) { .guia-video { grid-template-columns: 380px 1fr; gap: 50px; align-items: center; } }
 
+/* Pedidos reales y reseñas */
+.op-intro { margin: 8px 0 22px; }
+.reales { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--margen) * -1); padding: 4px var(--margen) 12px; scroll-padding-inline: var(--margen); scrollbar-width: none; }
+.reales::-webkit-scrollbar { display: none; }
+.reales figure { flex: 0 0 min(68vw, 290px); scroll-snap-align: start; }
+.reales figcaption { padding-top: 10px; line-height: 1.35; }
+.reales figcaption b { display: block; font: 700 20px/1.2 var(--serif); }
+.reales figcaption span { font-size: 14px; color: var(--text-muted); }
+.resenas { display: grid; gap: 14px; margin-top: 34px; }
+.resenas .promedio { font: 700 26px/1.2 var(--serif); font-variant-numeric: lining-nums; }
+.resena { padding: 22px; border-radius: var(--radio); background: var(--surface-solid); border: 1px solid var(--linea); display: grid; gap: 8px; align-content: start; }
+.resena .est { color: var(--accent-gold); letter-spacing: 2px; font-size: 18px; }
+.resena footer { all: unset; font-size: 14px; color: var(--text-muted); }
+.opinar { margin-top: 40px; padding: 28px 22px; border-radius: 28px; background: var(--azul); color: #fff; display: grid; gap: 24px; }
+.opinar h3 { font-size: clamp(27px, 5vw, 38px); margin-bottom: 10px; }
+.opinar .campo :is(input, textarea) { background: #fff; color: #030407; border-color: transparent; }
+.opinar .error { color: var(--lima) !important; }
+.estrellas > div { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+.estrellas label { position: relative; width: 46px; height: 46px; display: grid; place-items: center; font-size: 34px; line-height: 1; color: rgba(255, 255, 255, .38); cursor: pointer; }
+.estrellas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.estrellas label:has(input:checked), .estrellas label:has(input:checked) ~ label { color: var(--lima); }
+.estrellas label:focus-within { outline: 2px solid #fff; border-radius: 10px; }
+@media (min-width: 760px) { .opinar { grid-template-columns: 1fr 1.2fr; gap: 50px; padding: 44px; } .resenas { grid-template-columns: repeat(3, minmax(0, 1fr)); } .resenas .promedio { grid-column: 1 / -1; } }
+
 /* Tonos con foto real en la tarjeta */
 .tonos { display: flex; gap: 0; margin: -6px 0 -4px -7px; }
 .tono { width: 34px; height: 40px; display: grid; place-items: center; }
@@ -714,6 +738,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     <a href="#materiales">Materiales</a>
     <a href="#envios">Envíos</a>
     <a href="#ubicacion">Ubicación</a>
+    <a href="#resenas">Reseñas</a>
   </nav>
   <button class="icono" type="button" id="btnTema" aria-label="Cambiar a tema oscuro">
     <svg class="ico luna"><use href="#i-luna"/></svg><svg class="ico sol"><use href="#i-sol"/></svg>
@@ -886,6 +911,31 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       </div>
       <div id="tiktokMarco"></div>
     </article>
+  </section>
+
+  <!-- ================== PEDIDOS REALES Y RESEÑAS ================== -->
+  <section class="opiniones" id="resenas" aria-labelledby="tituloRes">
+    <div class="banda">
+      <h2 id="tituloRes">Pedidos reales de clientes</h2>
+      <p class="suave op-intro">Hierros, nombres y emblemas que ya bordamos por encargo.</p>
+      <div class="reales" id="reales"></div>
+      <div class="resenas" id="listaResenas" hidden></div>
+      <form class="opinar" id="formResena" novalidate>
+        <div>
+          <h3>¿Ya tienes tus Terra Sabana?</h3>
+          <p>Cuéntanos cómo te fue. Tu reseña nos llega por WhatsApp y la publicamos aquí con tu nombre y ciudad.</p>
+        </div>
+        <div class="grupo">
+          <fieldset class="estrellas"><legend class="titulo">Tu calificación</legend><div id="estrellas"></div></fieldset>
+          <div class="dos">
+            <label class="campo">Nombre<input name="r-nombre" autocomplete="given-name" maxlength="40"></label>
+            <label class="campo">Ciudad<input name="r-ciudad" autocomplete="address-level2" maxlength="40"></label>
+          </div>
+          <label class="campo">Tu opinión<textarea name="r-texto" maxlength="400"></textarea></label>
+          <button class="btn btn-lima" type="submit">Enviar mi reseña por WhatsApp</button>
+        </div>
+      </form>
+    </div>
   </section>
 
   <!-- ================== PREGUNTAS ================== -->
@@ -1115,6 +1165,21 @@ const FUENTES = ['Playfair Display', 'Rye', 'Great Vibes', 'Cinzel'];
 /* Figuras listas para probar en el estudio: [nombre, id del dibujo] */
 const DISENOS = [['Herradura', 'd-herradura'], ['Caballo', 'd-caballo'], ['Jinete', 'd-jinete'], ['Res', 'd-res'], ['Palma', 'd-palma'], ['Lazo', 'd-lazo'], ['Estrella', 'd-estrella']];
 const PESO = { 'Playfair Display': 700, 'Rye': 400, 'Great Vibes': 400, 'Cinzel': 700 };
+
+/* RESEÑAS REALES. Cuando un cliente te mande la suya por WhatsApp, agrégala así (una por línea):
+   { nombre: 'Nombre', ciudad: 'Ciudad', estrellas: 5, modelo: 'Riat', texto: 'Lo que escribió, tal cual.' },
+   Con la lista vacía, el bloque de reseñas no aparece. */
+const RESENAS = [
+];
+/* Trabajos hechos por encargo que se muestran como «Pedidos reales» */
+const REALES = [
+  { titulo: 'La Cotiza', nota: 'Ónix, bordado dorado', img: 'img/pedido-la-cotiza.webp' },
+  { titulo: 'Quiroga', nota: 'Ónix, hierro y apellido en blanco', img: 'img/pedido-quiroga.webp' },
+  { titulo: 'Ganadería El Palmar', nota: 'Ónix, emblema ganadero', img: 'img/pedido-el-palmar.webp' },
+  { titulo: 'Castro', nota: 'Ónix, apellido dorado', img: 'img/pedido-castro.webp' },
+  { titulo: 'Motivo floral', nota: 'Ónix en Cuero Miel', img: 'img/pedido-floral.webp' },
+  { titulo: 'TP', nota: 'Hart, corona e iniciales', img: 'img/pedido-hart-tp.webp' }
+];
 
 const REGLAS = {
   diasEstandar: 8, diasCustom: 10,
@@ -2096,6 +2161,23 @@ verRuta('Bogotá');
   /* Se pausa al salir de la portada */
   new MutationObserver(() => { if (document.documentElement.classList.contains('en-pag')) v.pause(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 }
+
+/* Pedidos reales y reseñas */
+$('#reales').innerHTML = REALES.map(x => `<figure><div class="foto"><img src="${x.img}" width="640" height="640" loading="lazy" decoding="async" alt="${esc(x.titulo)}: ${esc(x.nota)}"></div><figcaption><b>${esc(x.titulo)}</b><span>${esc(x.nota)}</span></figcaption></figure>`).join('');
+if (RESENAS.length) {
+  const prom = RESENAS.reduce((a, x) => a + x.estrellas, 0) / RESENAS.length;
+  $('#listaResenas').hidden = false;
+  $('#listaResenas').innerHTML = `<p class="promedio">${prom.toFixed(1).replace('.', ',')} de 5 en ${RESENAS.length} ${RESENAS.length === 1 ? 'reseña' : 'reseñas'}</p>` + RESENAS.map(x => `<article class="resena"><span class="est" role="img" aria-label="${x.estrellas} de 5 estrellas">${'★'.repeat(x.estrellas)}${'☆'.repeat(5 - x.estrellas)}</span><p>${esc(x.texto)}</p><footer>${esc([x.nombre, x.ciudad, x.modelo].filter(Boolean).join(' · '))}</footer></article>`).join('');
+}
+$('#estrellas').innerHTML = [5, 4, 3, 2, 1].map(n => `<label><input type="radio" name="r-estrellas" value="${n}" aria-label="${n} de 5 estrellas">★</label>`).join('');
+$('#formResena').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target.elements, falta = [['r-nombre', 'Escribe tu nombre'], ['r-ciudad', 'Escribe tu ciudad'], ['r-texto', 'Cuéntanos tu opinión']].filter(([k, m]) => { const v = !f[k].value.trim(); marcar(f[k], v ? m : ''); return v; });
+  if (!f['r-estrellas'].value) { avisar('Toca las estrellas para calificar'); return; }
+  if (falta.length) { f[falta[0][0]].focus(); return; }
+  abrirWhatsApp(`*Reseña para Terra Sabana*\nCalificación: ${f['r-estrellas'].value} de 5\nNombre: ${f['r-nombre'].value.trim()}\nCiudad: ${f['r-ciudad'].value.trim()}\n\n${f['r-texto'].value.trim()}\n\nAutorizo publicar esta reseña en la página.`);
+});
+$('#formResena').addEventListener('input', e => { if (e.target.value) marcar(e.target, ''); });
 
 /* Mapa y TikTok pesan mucho: se cargan únicamente si la persona los pide */
 $('#verMapa').addEventListener('click', e => {
