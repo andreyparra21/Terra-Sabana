@@ -592,6 +592,16 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   .preguntas details[open]::details-content { height: auto; }
 }
 
+/* Video guía con capítulos */
+.guia-video { display: grid; gap: 24px; margin: 28px 0 52px; }
+.guia-video video { width: 100%; max-width: 380px; height: auto; aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 28px; background: #eef2fa; display: block; }
+.guia-video h3 { font-size: 28px; margin-bottom: 8px; }
+.capitulos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
+.capitulos button { width: 100%; min-height: 50px; padding: 10px 18px 10px 14px; display: flex; align-items: center; gap: 14px; text-align: left; font-weight: 600; border-radius: 16px; background: var(--campo); }
+.capitulos .num { min-width: 46px; font-size: 14px; color: var(--text-muted); }
+.capitulos [aria-current] { background: var(--leather-primary); color: var(--on-leather); } .capitulos [aria-current] .num { color: inherit; }
+@media (min-width: 760px) { .guia-video { grid-template-columns: 380px 1fr; gap: 50px; align-items: center; } }
+
 /* Tonos con foto real en la tarjeta */
 .tonos { display: flex; gap: 0; margin: -6px 0 -4px -7px; }
 .tono { width: 34px; height: 40px; display: grid; place-items: center; }
@@ -699,7 +709,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     </div>
     <div class="hero-texto">
       <h1 id="tituloHero">Calzado artesanal en cuero 100% genuino, hecho a tu medida</h1>
-      <p>Botas, botines y cotizas cosidos a mano, con envíos a toda Colombia.</p>
+      <p>Botas, botines y cotizas cosidos a mano, con envíos a toda Colombia. <a href="#como-pedir" style="font-weight:600;color:var(--text-primary);text-underline-offset:4px">Mira cómo pedir</a></p>
       <div class="acciones">
         <a class="btn btn-cuero" href="#catalogo">Ver catálogo</a>
         <a class="btn btn-wa" data-wa="Hola Terra Sabana, quiero hacer un pedido." href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
@@ -767,8 +777,26 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   </section>
 
   <!-- ================== CÓMO PEDIR ================== -->
-  <section class="banda pasos-sec" aria-labelledby="tituloPasos">
+  <section class="banda pasos-sec" id="como-pedir" aria-labelledby="tituloPasos">
     <h2 id="tituloPasos">Así pides tu par</h2>
+    <!-- Video guía narrado: no se descarga hasta que la persona lo toca -->
+    <div class="guia-video">
+      <video id="videoGuia" controls playsinline preload="none" poster="video/como-pedir-portada.webp" width="720" height="1280" aria-label="Video guía narrado: cómo hacer tu pedido"><source src="video/como-pedir.mp4" type="video/mp4"></video>
+      <div>
+        <h3>Mira la guía en video</h3>
+        <p class="suave">Dura minuto y medio y tiene voz. Toca un tema para ir directo a esa parte.</p>
+        <ol class="capitulos" id="capitulos">
+          <li><button type="button" data-seg="5.67"><span class="num">0:05</span>Busca tu modelo</button></li>
+          <li><button type="button" data-seg="13.97"><span class="num">0:13</span>Mira los colores</button></li>
+          <li><button type="button" data-seg="21.47"><span class="num">0:21</span>Arma tu par</button></li>
+          <li><button type="button" data-seg="30.33"><span class="num">0:30</span>Escoge los acabados</button></li>
+          <li><button type="button" data-seg="36.40"><span class="num">0:36</span>Ponle tu logo</button></li>
+          <li><button type="button" data-seg="52.67"><span class="num">0:52</span>Escribe tus datos</button></li>
+          <li><button type="button" data-seg="64.57"><span class="num">1:04</span>Envía por WhatsApp</button></li>
+          <li><button type="button" data-seg="71.90"><span class="num">1:11</span>¿Varios pares?</button></li>
+        </ol>
+      </div>
+    </div>
     <ol class="pasos rev">
       <li><h3>Elige modelo y talla</h3><p>Toca «Pedir rápido» y marca talla, cuero, suela y cierre. En la Ónix puedes probar tu logo.</p></li>
       <li><h3>Envía por WhatsApp</h3><p>El pedido se escribe solo, con el total y el anticipo. Tú solo lo envías.</p></li>
@@ -1968,6 +1996,23 @@ function verRuta(n) {
 }
 $('#ciudades').addEventListener('click', e => { const b = e.target.closest('[data-ciudad]'); if (b) { vibrar(); verRuta(b.dataset.ciudad); } });
 verRuta('Bogotá');
+
+/* Video guía: cada capítulo salta a su parte y se marca el que está sonando */
+{
+  const v = $('#videoGuia'), botones = [...document.querySelectorAll('#capitulos button')];
+  const marcarCap = () => { let act = null; botones.forEach(b => { if (v.currentTime >= +b.dataset.seg - .1) act = b; }); botones.forEach(b => { if (b === act && !v.paused) b.setAttribute('aria-current', 'true'); else if (b !== act) b.removeAttribute('aria-current'); }); };
+  $('#capitulos').addEventListener('click', e => {
+    const b = e.target.closest('[data-seg]');
+    if (!b) return;
+    const ir = () => { v.currentTime = +b.dataset.seg; };
+    if (v.readyState >= 1) ir(); else v.addEventListener('loadedmetadata', ir, { once: true });
+    v.play().catch(() => {});
+    if (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > innerHeight) v.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+  v.addEventListener('timeupdate', marcarCap);
+  /* Se pausa al salir de la portada */
+  new MutationObserver(() => { if (document.documentElement.classList.contains('en-pag')) v.pause(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+}
 
 /* Mapa y TikTok pesan mucho: se cargan únicamente si la persona los pide */
 $('#verMapa').addEventListener('click', e => {
