@@ -661,6 +661,24 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .estrellas label:focus-within { outline: 2px solid #fff; border-radius: 10px; }
 @media (min-width: 760px) { .opinar { grid-template-columns: 1fr 1.2fr; gap: 50px; padding: 44px; } .resenas { columns: 3; } .resenas .promedio { column-span: all; } }
 
+/* Pedido dentro de la página */
+.campo select { width: 100%; min-height: 48px; padding: 11px 15px; border: 0; border-radius: 14px; background: #fff; color: #030407; font: 400 16px var(--sans); }
+.acepto { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 14.5px; line-height: 1.45; cursor: pointer; position: relative; }
+.acepto input { width: 26px; height: 26px; margin: 0; accent-color: var(--leather-primary); }
+.opinar .acepto input { accent-color: #030407; }
+.acepto .error { grid-column: 2; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ayuda-sec { padding-top: 0; } .ayuda-sec .opinar { margin-top: 0; } .ayuda-sec h2 { font-size: clamp(27px, 5vw, 38px); margin-bottom: 10px; }
+.btn[aria-busy="true"] { opacity: .65; pointer-events: none; }
+.listo { display: grid; gap: 8px; justify-items: start; }
+.listo h2 { font-size: clamp(32px, 7vw, 46px); outline: 0; }
+.listo-ok { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--lima); color: var(--negro); }
+.listo-ok .ico { width: 34px; height: 34px; stroke-width: 2.6; }
+.listo-num { font-size: 30px; font-weight: 700; }
+.listo-sub { font-size: 24px; margin: 34px 0 14px; }
+.listo-pasos { margin: 0 0 30px; padding-left: 22px; display: grid; gap: 10px; }
+#listoResumen p { overflow-wrap: anywhere; }
+
 /* Tonos con foto real en la tarjeta */
 .tonos { display: flex; gap: 0; margin: -6px 0 -4px -7px; }
 .tono { width: 34px; height: 40px; display: grid; place-items: center; }
@@ -775,9 +793,9 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <div class="carro-ctl">
         <div class="puntos" id="puntos" aria-hidden="true"></div>
         <span class="cuenta num" id="cuenta" aria-hidden="true"></span>
-        <button class="icono" type="button" id="carroPausa" aria-label="Pausar carrusel"><svg class="ico" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
-        <button class="icono flecha" type="button" data-carro="-1" aria-label="Modelo anterior"><svg class="ico" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-        <button class="icono flecha" type="button" data-carro="1" aria-label="Modelo siguiente"><svg class="ico" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        <button class="icono" type="button" id="carroPausa" aria-label="Pausar carrusel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+        <button class="icono flecha" type="button" data-carro="-1" aria-label="Modelo anterior"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <button class="icono flecha" type="button" data-carro="1" aria-label="Modelo siguiente"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="hero-texto">
@@ -938,7 +956,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <form class="opinar" id="formResena" novalidate>
         <div>
           <h3>¿Ya tienes tus Terra Sabana?</h3>
-          <p>Cuéntanos cómo te fue. Tu reseña nos llega por WhatsApp y la publicamos aquí con tu nombre y ciudad.</p>
+          <p>Cuéntanos cómo te fue. <span data-texto="Revisamos tu reseña y la publicamos">Tu reseña nos llega por WhatsApp y la publicamos</span> aquí con tu nombre y ciudad.</p>
         </div>
         <div class="grupo">
           <fieldset class="estrellas"><legend class="titulo">Tu calificación</legend><div id="estrellas"></div></fieldset>
@@ -947,10 +965,31 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
             <label class="campo">Ciudad<input name="r-ciudad" autocomplete="address-level2" maxlength="40"></label>
           </div>
           <label class="campo">Tu opinión<textarea name="r-texto" maxlength="400"></textarea></label>
-          <button class="btn btn-lima" type="submit">Enviar mi reseña por WhatsApp</button>
+          <button class="btn btn-lima" type="submit" data-texto="Enviar mi reseña">Enviar mi reseña por WhatsApp</button>
         </div>
       </form>
     </div>
+  </section>
+
+  <!-- ================== TE AYUDAMOS (interesados) ================== -->
+  <section class="banda ayuda-sec" id="ayuda" aria-labelledby="tituloAyuda" hidden>
+    <form class="opinar" id="formAyuda" novalidate>
+      <div>
+        <h2 id="tituloAyuda">¿Aún no te decides?</h2>
+        <p>Déjanos tu celular y te ayudamos con la talla, el logo o el envío. Sin compromiso.</p>
+      </div>
+      <div class="grupo">
+        <div class="dos">
+          <label class="campo">Nombre<input name="a-nombre" autocomplete="given-name" maxlength="60"></label>
+          <label class="campo">Celular<input name="a-celular" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="22"></label>
+        </div>
+        <label class="campo">Modelo que te gustó<select name="a-modelo"></select></label>
+        <label class="campo">¿Qué necesitas?<textarea name="a-mensaje" maxlength="400"></textarea></label>
+        <label class="acepto"><input type="checkbox" name="a-acepta"><span>Acepto que Terra Sabana use estos datos para contactarme. <a href="#datos">Ver cómo los usamos</a></span></label>
+        <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-lima" type="submit">Quiero que me ayuden</button>
+      </div>
+    </form>
   </section>
 
   <!-- ================== PREGUNTAS ================== -->
@@ -962,6 +1001,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <details name="faq"><summary>¿Cuánto se demora?</summary><p>8 días hábiles para pares estándar y 10 para personalizados, más el tiempo de la transportadora.</p></details>
       <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>El flete lo paga el comprador y depende de tu ciudad. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
       <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
+      <details name="faq" id="datos" hidden><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
       <details name="faq"><summary>¿Qué garantía tienen?</summary><p>60 días de garantía artesanal. Las botas y botines llevan Grasa Premium de obsequio para cuidar el cuero.</p></details>
     </div>
   </section>
@@ -994,7 +1034,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <div class="totales" id="pedTotales" aria-live="polite"></div>
       <div class="acciones">
         <button class="btn" type="button" data-accion="agregar">Añadir a cotización</button>
-        <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido</button>
+        <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-texto="Confirmar pedido">Enviar pedido</span></button>
       </div>
       <div class="respaldo" hidden></div>
     </div>
@@ -1015,10 +1055,27 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     </div>
     <div class="cierre-ped" id="carPie">
       <div class="totales" id="carTotales" aria-live="polite"></div>
-      <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar cotización por WhatsApp</button>
+      <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-texto="Confirmar pedido">Enviar cotización por WhatsApp</span></button>
       <div class="respaldo" hidden></div>
     </div>
   </form>
+</section>
+
+<!-- PÁGINA 4 · PEDIDO RECIBIDO -->
+<section class="pag angosta" id="pagListo" aria-labelledby="listoTitulo" hidden>
+  <div class="listo">
+    <span class="listo-ok" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <h2 id="listoTitulo" tabindex="-1">Recibimos tu pedido</h2>
+    <p class="listo-num num" id="listoNumero"></p>
+    <p class="suave">Guarda este número. No tienes que enviar nada más.</p>
+  </div>
+  <div class="cierre-ped" id="listoResumen"></div>
+  <h3 class="listo-sub">Lo que sigue</h3>
+  <ol class="listo-pasos" id="listoPasos"></ol>
+  <div class="acciones">
+    <button class="btn btn-cuero" type="button" data-accion="seguir">Seguir viendo modelos</button>
+    <a class="btn" id="listoWa" target="_blank" rel="noopener">Tengo una pregunta</a>
+  </div>
 </section>
 
 <!-- PÁGINA 3 · ESTUDIO DE BORDADO (vacía hasta abrirla) -->
@@ -1079,7 +1136,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
           <label class="campo">Giro<input type="range" id="estGiro" min="-180" max="180" step="1"></label>
         </div>
         <button class="quitar" type="button" id="estQuitar" style="justify-self:start;padding:0">Quitar este bordado</button>
-        <p class="aviso">Guarda la imagen HD antes de enviar. Al abrirse WhatsApp, adjunta la imagen guardada si incluiste tu logo.</p>
+        <p class="aviso" id="avisoHD">Guarda la imagen HD antes de enviar. Al abrirse WhatsApp, adjunta la imagen guardada si incluiste tu logo.</p>
       </div>
     </div>
     <div class="cierre-ped">
@@ -1107,6 +1164,9 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
    - siempreCustom: true = la referencia siempre es personalizada.
    ================================================================== */
 const TELEFONO = '573125962533';
+/* RECEPTOR DE PEDIDOS: pega aquí la dirección de tu aplicación web de Google (termina en /exec).
+   Con la dirección puesta, los pedidos se hacen dentro de la página. Vacío = se envían por WhatsApp. */
+const RECEPTOR = '';
 const URL_TIENDA = 'https://andreyparra21.github.io/Terra-Sabana/';
 
 const PRODUCTOS = [
@@ -1243,7 +1303,7 @@ const cantidad = v => Math.min(99, Math.max(1, parseInt(v, 10) || 1));
 const guardados = leer('ts-datos', {});
 const estado = {
   carrito: leer('ts-carrito', []).filter(i => i && producto(i.id)).map(i => ({ ...i, cant: cantidad(i.cant) })),
-  datos: { nombre: String(guardados.nombre || ''), ciudad: String(guardados.ciudad || ''), cedula: '' },
+  datos: { nombre: String(guardados.nombre || ''), ciudad: String(guardados.ciudad || ''), cedula: '', celular: String(guardados.celular || ''), direccion: '', correo: '' },
   pago: 'fabricacion',
   gustos: {},          /* lo marcado en la sección de materiales */
   actual: null,        /* modelo abierto en Pedido rápido */
@@ -1376,7 +1436,11 @@ const datosHTML = () => `<fieldset class="grupo">
     <label class="campo">Ciudad<input name="ciudad" data-dato="ciudad" autocomplete="address-level2" required value="${esc(estado.datos.ciudad)}"></label>
     <label class="campo">Cédula<input name="cedula" data-dato="cedula" inputmode="numeric" pattern="[0-9]{5,11}" title="Solo números, sin puntos" maxlength="11" autocomplete="off" required value="${esc(estado.datos.cedula)}"></label>
   </div>
-  <p class="suave" style="font-size:14px">La cédula la pide Inter Rapidísimo para la guía. No se guarda en esta página.</p></fieldset>`;
+  ${RECEPTOR ? `<label class="campo">Celular<input name="celular" data-dato="celular" type="tel" inputmode="tel" maxlength="22" autocomplete="tel-national" value="${esc(estado.datos.celular)}"></label>
+  <label class="campo">Dirección o sede de Inter Rapidísimo<input name="direccion" data-dato="direccion" autocomplete="street-address" maxlength="160" value="${esc(estado.datos.direccion)}"></label>
+  <label class="campo"><span>Correo <em>(opcional, para enviarte la confirmación)</em></span><input name="correo" data-dato="correo" type="email" autocomplete="email" maxlength="110" value="${esc(estado.datos.correo)}"></label>
+  <label class="acepto"><input type="checkbox" name="acepta"><span>Acepto que Terra Sabana use estos datos para mi pedido y su envío. No se comparten con nadie más que la transportadora.</span></label>
+  <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">` : '<p class="suave" style="font-size:14px">La cédula la pide Inter Rapidísimo para la guía. No se guarda en esta página.</p>'}</fieldset>`;
 const pagoHTML = (name, c) => `<div class="grupo">
   <p class="titulo">Forma de pago</p>
   <div class="opciones">
@@ -1549,14 +1613,18 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
 }
 
 /* Revisa los datos y explica en español qué falta, junto al campo */
-const FALTA = { nombre: 'Escribe tu nombre', ciudad: 'Escribe tu ciudad', cedula: 'Escribe tu cédula, solo números' };
+const FALTA = { nombre: 'Escribe tu nombre', ciudad: 'Escribe tu ciudad', cedula: 'Escribe tu cédula, solo números', celular: 'Escribe tu celular de 10 números', direccion: 'Escribe la dirección o la sede', correo: 'Revisa el correo' };
+const VALE = { cedula: v => /^\d{5,11}$/.test(v), celular: v => /^3\d{9}$/.test(v), correo: v => !v || /^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(v) };
+const soloCelular = v => v.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
 function validar(form) {
   let primero = null;
   form.querySelectorAll('[data-dato]').forEach(c => {
-    const k = c.dataset.dato, v = c.value.trim(), ok = k === 'cedula' ? /^\d{5,11}$/.test(v) : v.length > 1;
+    const k = c.dataset.dato, v = c.value.trim(), ok = VALE[k] ? VALE[k](k === 'celular' ? soloCelular(v) : v) : v.length > 1;
     marcar(c, ok ? '' : FALTA[k]);
     if (!ok) primero ||= c;
   });
+  const ac = form.elements.acepta;
+  if (ac) { marcar(ac, ac.checked ? '' : 'Marca esta casilla para poder tomar tu pedido'); if (!ac.checked) primero ||= ac; }
   if (primero) { primero.focus({ preventScroll: true }); primero.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   return !primero;
 }
@@ -1565,6 +1633,59 @@ function marcar(c, texto) {
   if (!texto) { e?.remove(); c.removeAttribute('aria-invalid'); return; }
   if (!e) { e = document.createElement('span'); e.className = 'error'; e.setAttribute('role', 'alert'); c.parentElement.append(e); }
   e.textContent = texto; c.setAttribute('aria-invalid', 'true');
+}
+
+/* ---------- PEDIDO DENTRO DE LA PÁGINA ----------
+   Envía a tu hoja de Google. El código evita pedidos dobles si la persona toca dos veces
+   o si falla la señal y vuelve a intentar. */
+let semilla = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const huella = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+const origen = (() => { try { const q = new URLSearchParams(location.search).get('utm_source'); return q || (document.referrer ? new URL(document.referrer).hostname : 'directo'); } catch (e) { return 'directo'; } })();
+async function mandar(datos) {
+  const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 25000);
+  try {
+    const cuerpo = { ...datos, origen, codigo: semilla + huella(JSON.stringify(datos)) };
+    /* text/plain evita una consulta previa que Google no responde */
+    const res = await fetch(RECEPTOR, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo), signal: corte.signal });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || 'sin respuesta');
+    return j;
+  } finally { clearTimeout(reloj); }
+}
+async function ocupado(boton, tarea) {
+  if (boton.getAttribute('aria-busy') === 'true') return;
+  const antes = boton.innerHTML;
+  boton.setAttribute('aria-busy', 'true'); boton.textContent = 'Enviando';
+  try { await tarea(); } finally { boton.removeAttribute('aria-busy'); boton.innerHTML = antes; }
+}
+function confirmarPedido(form, items, pago, alTerminar) {
+  const c = calcular(items, pago), texto = mensaje(items, pago);
+  const imagenes = [...new Set(items.map(i => estado.imagenes?.[i.diseno]).filter(Boolean))].slice(0, 4);
+  ocupado($('[type=submit]', form), async () => {
+    try {
+      const j = await mandar({
+        tipo: 'pedido', acepta: true, web: form.elements.web.value, datos: { ...estado.datos }, imagenes,
+        items: items.map(i => ({ modelo: producto(i.id).nombre, talla: i.talla, cant: i.cant, cuero: i.cuero, suela: i.suela, cierre: i.cierre, horma: i.horma, custom: i.custom, diseno: i.diseno, nota: i.nota, valor: precioDe(i) * i.cant })),
+        total: c.total, anticipo: c.anticipo, modalidad: c.contra ? 'Contraentrega' : 'Fabricación'
+      });
+      semilla = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      alTerminar();
+      mostrarListo(j.numero, items, c);
+    } catch (e) {
+      /* Nunca se pierde el pedido: si falla la señal queda la salida por WhatsApp */
+      const caja = $('.respaldo', form);
+      caja.innerHTML = `<p class="aviso">No pudimos confirmar tu pedido. Revisa tu internet y toca otra vez, o envíalo por WhatsApp.</p><a class="btn" href="${enlaceWA(texto)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`;
+      caja.hidden = false;
+    }
+  });
+}
+function mostrarListo(numero, items, c) {
+  $('#listoNumero').textContent = 'Pedido ' + numero;
+  $('#listoResumen').innerHTML = items.map(i => `<div><strong>${esc(producto(i.id).nombre)}</strong><p class="suave">${detalle(i)} · ${i.cant} ${i.cant === 1 ? 'par' : 'pares'}</p></div>`).join('') + `<div class="totales">${totalesHTML(c)}</div>`;
+  $('#listoPasos').innerHTML = [`Te escribimos al ${esc(estado.datos.celular)} para confirmar el flete y recibir el anticipo de ${cop(c.anticipo)}.`, `Con el anticipo empezamos a hacer tu par: ${c.dias} días hábiles.`, 'Lo despachamos por Inter Rapidísimo y te damos el número de guía.'].map(x => `<li>${x}</li>`).join('');
+  $('#listoWa').href = enlaceWA(`Hola Terra Sabana, tengo una pregunta sobre mi pedido ${numero}.`);
+  mostrarPagina('pagListo', { reemplaza: true });
+  $('#listoTitulo').focus({ preventScroll: true });
 }
 
 /* Envía y deja siempre a la vista otra salida por si WhatsApp no se abre */
@@ -1624,6 +1745,7 @@ function agregar(i) {
 function sincronizar() {
   guardar('ts-carrito', estado.carrito);
   const c = calcular(estado.carrito, estado.pago);
+  if (RECEPTOR) { const b = $('[data-accion="dock-wa"]'); b.innerHTML = c.pares ? 'Hacer pedido' : '<svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar'; }
   document.querySelectorAll('[data-contador]').forEach(b => { b.hidden = !c.pares; b.textContent = c.pares; });
   $('#dockTexto').innerHTML = c.pares
     ? `<b>${cop(c.total)}</b><small>${c.contra ? 'Anticipo aprox.' : '50%:'} ${cop(c.anticipo)}</small>`
@@ -1686,7 +1808,7 @@ function mensaje(items, pago) {
    ================================================================== */
 /* Páginas internas: se cambia qué se ve y se anota en el historial, así el gesto
    o botón «atrás» del celular regresa sin salir de la tienda */
-const PAGINAS = ['pagPedido', 'pagCarrito', 'pagEstudio'];
+const PAGINAS = ['pagPedido', 'pagCarrito', 'pagEstudio', 'pagListo'];
 let alturaInicio = 0, viendoHistorial = false;
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 const subir = y => scrollTo({ top: y, behavior: 'instant' });
@@ -1720,6 +1842,7 @@ addEventListener('popstate', () => {
   if (h?.pagina === 'pagPedido' && producto(h.id)) { const b = estado.borrador; estado.borrador = null; abrirPedido(h.id, b?.id === h.id ? b : {}); }
   else if (h?.pagina === 'pagCarrito') abrirCarrito();
   else if (h?.pagina === 'pagEstudio') abrirEstudio();
+  else if (h?.pagina === 'pagListo' && $('#listoNumero').textContent) mostrarPagina('pagListo');
   else mostrarInicio();
   viendoHistorial = false;
 });
@@ -1776,9 +1899,11 @@ document.addEventListener('click', e => {
       agregar(leerPedido()); volarAlCarrito($('#pedCuerpo .foto img')); volver(); vibrar(); avisar('Par añadido a tu cotización'); break;
     }
     case 'compartir': compartirModelo(); break;
+    case 'seguir': mostrarInicio(0); try { history.replaceState(null, '', direccion()); } catch (x) {} $('#catalogo').scrollIntoView(); break;
     case 'dock-wa': {
       const d = estado.datos;
-      if (!estado.carrito.length) abrirWhatsApp('Hola Terra Sabana, quiero hacer un pedido.');
+      if (RECEPTOR && estado.carrito.length) { if (paginaActual() !== 'pagCarrito') abrirCarrito(); }
+      else if (!estado.carrito.length) abrirWhatsApp('Hola Terra Sabana, quiero hacer un pedido.');
       else if (d.nombre && d.ciudad && /^\d{5,11}$/.test(d.cedula)) abrirWhatsApp(mensaje(estado.carrito, estado.pago));
       else { abrirCarrito(); $('#carDatos').scrollIntoView(); avisar('Completa tus datos de envío'); }
       break;
@@ -1798,15 +1923,18 @@ document.addEventListener('input', e => {
   if (!k) return;
   if (k === 'cedula') e.target.value = e.target.value.replace(/\D/g, '');
   marcar(e.target, '');
-  estado.datos[k] = e.target.value.trim();
-  guardar('ts-datos', { nombre: estado.datos.nombre, ciudad: estado.datos.ciudad });
+  estado.datos[k] = k === 'celular' ? soloCelular(e.target.value) : e.target.value.trim();
+  guardar('ts-datos', { nombre: estado.datos.nombre, ciudad: estado.datos.ciudad, celular: estado.datos.celular });
 });
 
 $('#formPedido').addEventListener('input', e => { if (!e.target.dataset.dato && e.target.name !== 'nota') actualizarPedido(); });
 $('#formPedido').addEventListener('change', e => { if (e.target.name === 'cant') { e.target.value = cantidad(e.target.value); actualizarPedido(); } });
 $('#formPedido').addEventListener('submit', e => {
   e.preventDefault();
-  if (validar(e.target)) enviarPedido(e.target, mensaje([leerPedido()], e.target.elements.pago.value));
+  if (!validar(e.target)) return;
+  const i = leerPedido(), pago = e.target.elements.pago.value;
+  if (RECEPTOR) confirmarPedido(e.target, [i], pago, () => { estado.diseno = ''; });
+  else enviarPedido(e.target, mensaje([i], pago));
 });
 $('#formCarrito').addEventListener('change', e => {
   if (e.target.name === 'pago') { estado.pago = e.target.value; sincronizar(); $('#carPago input:checked').focus(); }
@@ -1814,7 +1942,9 @@ $('#formCarrito').addEventListener('change', e => {
 });
 $('#formCarrito').addEventListener('submit', e => {
   e.preventDefault();
-  if (estado.carrito.length && validar(e.target)) enviarPedido(e.target, mensaje(estado.carrito, estado.pago));
+  if (!estado.carrito.length || !validar(e.target)) return;
+  if (RECEPTOR) confirmarPedido(e.target, [...estado.carrito], estado.pago, () => { estado.carrito = []; sincronizar(); });
+  else enviarPedido(e.target, mensaje(estado.carrito, estado.pago));
 });
 
 /* Tema claro / oscuro */
@@ -1882,6 +2012,7 @@ function crearEstudio() {
   $('#estHilos').innerHTML = HILOS.map(([n, h]) => muestra('hilo', n, h, false)).join('');
   $('#estDisenos').innerHTML = DISENOS.map(([n, id]) => `<label class="opcion" title="${n}"><input type="radio" name="diseno" value="${id}" aria-label="${n}"><span><svg aria-hidden="true"><use href="#${id}"/></svg></span></label>`).join('');
   $('#estFuentes').innerHTML = FUENTES.map((f, i) => `<label class="opcion"><input type="radio" name="fuente" value="${f}"${i ? '' : ' checked'}><span style="font-family:'${f}',serif;font-weight:${PESO[f]}">${f}</span></label>`).join('');
+  if (RECEPTOR) $('#avisoHD').textContent = 'Tu diseño se envía junto con el pedido. Si quieres una copia, toca Guardar HD.';
   /* Navegadores dentro de TikTok, Instagram y Facebook a veces bloquean la galería */
   $('#avisoApp').hidden = !EN_APP;
 
@@ -2064,21 +2195,27 @@ function crearEstudio() {
 
   const hayDiseno = () => capas.logo.lienzo || capas.texto.lienzo;
 
-  /* Composición final de 1080 px: solo se crea al pulsar Guardar HD */
-  $('#estGuardar').addEventListener('click', async () => {
-    if (!hayDiseno()) { avisar('Primero elige una figura, sube tu logo o escribe un texto'); return; }
+  /* Une la bota y el bordado en una sola imagen de 1080 px */
+  function componer() {
     const foto = $('#estFoto'), cv = document.createElement('canvas'); cv.width = cv.height = 1080;
     const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = '#f1f4fa'; ctx.fillRect(0, 0, 1080, 1080);
-    try {
-      const nw = foto.naturalWidth, nh = foto.naturalHeight, lado = Math.min(nw, nh), ox = (nw - lado) / 2, oy = (nh - lado) / 2;
-      ctx.drawImage(foto, ox, oy + lado * ENCUADRE.y, lado * ENCUADRE.lado, lado * ENCUADRE.lado, 0, 0, 1080, 1080);
+    const nw = foto.naturalWidth, nh = foto.naturalHeight, lado = Math.min(nw, nh), ox = (nw - lado) / 2, oy = (nh - lado) / 2;
+    ctx.drawImage(foto, ox, oy + lado * ENCUADRE.y, lado * ENCUADRE.lado, lado * ENCUADRE.lado, 0, 0, 1080, 1080);
       for (const c of [capas.logo, capas.texto]) {
         if (!c.lienzo) continue;
         const w = c.w * 1080, h = w * c.lienzo.height / c.lienzo.width;
         ctx.save(); ctx.translate(c.x * 1080, c.y * 1080); ctx.rotate(c.giro * Math.PI / 180);
         ctx.drawImage(c.lienzo, -w / 2, -h / 2, w, h); ctx.restore();
       }
+    return cv;
+  }
+
+  /* Composición final de 1080 px: solo se crea al pulsar Guardar HD */
+  $('#estGuardar').addEventListener('click', async () => {
+    if (!hayDiseno()) { avisar('Primero elige una figura, sube tu logo o escribe un texto'); return; }
+    try {
+      const cv = componer();
       const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('vacío')), 'image/png'));
       const file = new File([blob], 'mi-onix-terra-sabana.png', { type: 'image/png' });
       if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
@@ -2087,7 +2224,7 @@ function crearEstudio() {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 8000);
-      avisar('Imagen guardada. Adjúntala en WhatsApp.');
+      avisar(RECEPTOR ? 'Imagen guardada' : 'Imagen guardada. Adjúntala en WhatsApp.');
     } catch (e) { avisar('No se pudo guardar. Toma una captura de pantalla.'); }
   });
 
@@ -2097,6 +2234,8 @@ function crearEstudio() {
     if (capas.logo.lienzo) partes.push(`${capas.logo.nombre === 'Logo propio' ? 'Logo propio' : 'Figura ' + capas.logo.nombre} en hilo ${capas.logo.hilo[0]}`);
     if (t.lienzo) partes.push(`Texto "${t.contenido}" en letra ${t.fuente}, hilo ${t.hilo[0]}`);
     estado.diseno = partes.join('. ');
+    /* Con el receptor activo, la imagen viaja con el pedido: el cliente no tiene que adjuntarla */
+    if (RECEPTOR) try { (estado.imagenes ||= {})[estado.diseno] = componer().toDataURL('image/jpeg', .82); } catch (e) {}
     estado.borrador = { ...estado.borrador, custom: true, cuero };
     if (estado.borrador.id) history.back();                    /* venía del pedido: regresa a él con el diseño puesto */
     else { const b = estado.borrador; estado.borrador = null; abrirPedido(onix.id, b, true); }
@@ -2224,9 +2363,38 @@ $('#formResena').addEventListener('submit', e => {
   const f = e.target.elements, falta = [['r-nombre', 'Escribe tu nombre'], ['r-ciudad', 'Escribe tu ciudad'], ['r-texto', 'Cuéntanos tu opinión']].filter(([k, m]) => { const v = !f[k].value.trim(); marcar(f[k], v ? m : ''); return v; });
   if (!f['r-estrellas'].value) { avisar('Toca las estrellas para calificar'); return; }
   if (falta.length) { f[falta[0][0]].focus(); return; }
+  if (RECEPTOR) {
+    ocupado($('[type=submit]', e.target), async () => {
+      try { await mandar({ tipo: 'resena', estrellas: +f['r-estrellas'].value, nombre: f['r-nombre'].value.trim(), ciudad: f['r-ciudad'].value.trim(), texto: f['r-texto'].value.trim() }); e.target.reset(); avisar('Gracias. Recibimos tu reseña.'); }
+      catch (x) { avisar('No se pudo enviar. Intenta otra vez.'); }
+    });
+    return;
+  }
   abrirWhatsApp(`*Reseña para Terra Sabana*\nCalificación: ${f['r-estrellas'].value} de 5\nNombre: ${f['r-nombre'].value.trim()}\nCiudad: ${f['r-ciudad'].value.trim()}\n\n${f['r-texto'].value.trim()}\n\nAutorizo publicar esta reseña en la página.`);
 });
 $('#formResena').addEventListener('input', e => { if (e.target.value) marcar(e.target, ''); });
+
+/* Con el receptor activo cambian los textos y aparece el formulario de ayuda */
+if (RECEPTOR) {
+  document.querySelectorAll('[data-texto]').forEach(x => { x.textContent = x.dataset.texto; });
+  document.querySelectorAll('#pagPedido [type=submit] .ico, #pagCarrito [type=submit] .ico').forEach(x => x.remove());
+  $('#ayuda').hidden = $('#datos').hidden = false;
+  const pasos = document.querySelectorAll('.pasos li');
+  $('h3', pasos[1]).textContent = 'Confirma ahí mismo'; $('p', pasos[1]).textContent = 'Escribe tus datos, toca Confirmar pedido y te damos un número. No tienes que enviar mensajes.';
+  const f = $('#formAyuda').elements;
+  f['a-modelo'].innerHTML = '<option value="">Todavía no sé</option>' + PRODUCTOS.map(p => `<option>${esc(p.nombre)}</option>`).join('');
+  $('#formAyuda').addEventListener('input', e => marcar(e.target, ''));
+  $('#formAyuda').addEventListener('submit', e => {
+    e.preventDefault();
+    const cel = soloCelular(f['a-celular'].value), mal = [['a-nombre', f['a-nombre'].value.trim().length < 2 && 'Escribe tu nombre'], ['a-celular', !VALE.celular(cel) && FALTA.celular], ['a-acepta', !f['a-acepta'].checked && 'Marca esta casilla para poder contactarte']].filter(([k, m]) => { marcar(f[k], m || ''); return m; });
+    if (mal.length) { f[mal[0][0]].focus(); return; }
+    ocupado($('[type=submit]', e.target), async () => {
+      try { await mandar({ tipo: 'interesado', acepta: true, web: f.web.value, nombre: f['a-nombre'].value.trim(), celular: cel, modelo: f['a-modelo'].value, mensaje: f['a-mensaje'].value.trim() }); e.target.reset(); avisar('Listo. Te escribimos pronto.'); }
+      catch (x) { avisar('No se pudo enviar. Intenta otra vez.'); }
+    });
+  });
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#datos"]')) $('#datos').open = true; });
+}
 
 /* Mapa y TikTok pesan mucho: se cargan únicamente si la persona los pide */
 $('#verMapa').addEventListener('click', e => {
