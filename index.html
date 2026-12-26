@@ -261,7 +261,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 /* En celular: la bota completa bajo el encabezado, y nombre y controles en una franja aparte */
 @media (max-width: 959px) {
   .hero, main > .hero { min-height: 0; }
-  .hero-foto { height: calc(clamp(272px, 37svh, 460px) + 136px + env(safe-area-inset-top)); background: #f4f6fb; }
+  .hero-foto { height: calc(clamp(238px, 32svh, 460px) + 136px + env(safe-area-inset-top)); background: #f4f6fb; }
   .lamina { background-size: 100% auto; background-position: 50% 50%; }
   .lamina img { top: calc(74px + env(safe-area-inset-top)); bottom: 62px; height: auto; height: calc(100% - 136px - env(safe-area-inset-top)); object-position: 50% 52%; }
   .lamina-pie { left: 0; right: 0; bottom: 0; height: 62px; align-content: center; border-radius: 0; background: #f4f6fb; color: #030407; padding: 0 150px 0 var(--margen); }
@@ -702,6 +702,17 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 @media (min-width: 760px) { .tiempo .banda { grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; } }
 
 #legal:empty { display: none; }
+/* Sello de compra protegida */
+.sello-compra { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; justify-self: start; line-height: 1.3; }
+.sello-ico { width: 40px; height: 45px; flex: none; }
+.sello-compra b { display: block; font-size: 15.5px; } .sello-compra small { font-size: 13.5px; color: var(--text-muted); }
+@media (max-width: 959px) { .hero-texto .sello-compra small { display: none; } .hero-texto .sello-ico { width: 27px; height: 31px; } .hero-texto .sello-compra { gap: 10px; min-height: 34px; } }
+.pie .sello-compra { margin-top: 22px; } .pie .sello-compra small { color: #aab5ca; }
+.conf-cab { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; margin-bottom: 28px; }
+.confianza .conf-cab h2 { margin-bottom: 8px; } .conf-cab p { color: var(--text-muted); max-width: 62ch; }
+.sello-grande { width: clamp(78px, 12vw, 132px); height: clamp(88px, 13.5vw, 149px); }
+@media (max-width: 560px) { .conf-cab { grid-template-columns: 1fr; gap: 14px; } }
+
 /* Ficha de cada modelo */
 .gancho { font-size: 14.5px; line-height: 1.35; color: var(--text-muted); margin-top: -4px; }
 .ped-cab { display: grid; gap: 8px; }
@@ -791,6 +802,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
   <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7h14v-7"/></symbol>
+  <!-- Sello propio de Terra Sabana: escudo cosido con chulo -->
+  <symbol id="i-sello" viewBox="0 0 64 72"><path d="M32 2 60 11v25c0 17-12 28.5-28 34C16 64.5 4 53 4 36V11L32 2Z" fill="#1558c9"/><path d="M32 8.5 54 15.5V36c0 13.5-9.2 22.8-22 27.6C19.2 58.8 10 49.5 10 36V15.5L32 8.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="4.5 3.2" stroke-linecap="round"/><path d="m20.5 36 8.2 8.3L44.5 27.5" fill="none" stroke="#d4ff24" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500L8 5.500Z"/></symbol>
   <!-- Siluetas y diseños: Material Design Icons (Apache 2.0), Maki y Temaki (CC0), Fluent y Healthicons (MIT) -->
@@ -857,6 +870,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
         <a class="btn btn-cuero" href="#catalogo">Ver catálogo</a>
         <a class="btn btn-wa" data-wa="Hola Terra Sabana, quiero hacer un pedido." href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
       </div>
+      <a class="sello-compra" href="#confianza"><svg class="sello-ico" aria-hidden="true"><use href="#i-sello"/></svg><span><b>Compra protegida y garantizada</b><small>Por Terra Sabana, 60 días de garantía</small></span></a>
     </div>
   </section>
 
@@ -899,8 +913,9 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     </div>
   </section>
 
-  <section class="banda confianza" aria-labelledby="tituloConf">
-    <h2 id="tituloConf">Compra con confianza</h2>
+  <section class="banda confianza" id="confianza" aria-labelledby="tituloConf">
+    <div class="conf-cab"><svg class="sello-grande" aria-hidden="true"><use href="#i-sello"/></svg><div><h2 id="tituloConf">Compra protegida y garantizada</h2>
+      <p>Tu compra la respalda directamente Terra Sabana. Si tu calzado sale con un defecto de elaboración, nos escribes y respondemos por él durante 60 días.</p></div></div>
     <ul class="beneficios">
       <li><strong>Garantía de 60 días</strong>Garantía artesanal sobre tu calzado. Las botas y botines llevan Grasa Premium de obsequio.</li>
       <li><strong>Pagas la mitad para empezar</strong>50% de anticipo por Nequi, Daviplata o transferencia. Un solo par estándar también va contraentrega.</li>
@@ -1104,6 +1119,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
         <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-texto="Confirmar pedido">Enviar pedido</span></button>
       </div>
       <div class="respaldo" hidden></div>
+      <div class="sello-compra"><svg class="sello-ico" aria-hidden="true"><use href="#i-sello"/></svg><span><b>Compra protegida y garantizada</b><small>Por Terra Sabana, 60 días de garantía</small></span></div>
       <ul class="garantes">
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Garantía artesanal de 60 días</li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Te damos la guía de Inter Rapidísimo para seguir tu envío</li>
@@ -1130,6 +1146,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <div class="totales" id="carTotales" aria-live="polite"></div>
       <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-texto="Confirmar pedido">Enviar cotización por WhatsApp</span></button>
       <div class="respaldo" hidden></div>
+      <div class="sello-compra"><svg class="sello-ico" aria-hidden="true"><use href="#i-sello"/></svg><span><b>Compra protegida y garantizada</b><small>Por Terra Sabana, 60 días de garantía</small></span></div>
     </div>
   </form>
 </section>
@@ -1159,6 +1176,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     <div>
       <span class="marca"><img class="sello" src="img/logo-terra-sabana.webp" data-tipo="logo" width="52" height="52" loading="lazy" decoding="async" alt="">Terra Sabana</span>
       <p>Tienda virtual colombiana de calzado artesanal en cuero 100% genuino cosido a mano. Tame, Arauca.</p>
+      <a class="sello-compra" href="#confianza"><svg class="sello-ico" aria-hidden="true"><use href="#i-sello"/></svg><span><b>Compra protegida y garantizada</b><small>Por Terra Sabana, 60 días de garantía</small></span></a>
       <p id="legal"></p>
     </div>
     <ul>
@@ -1613,11 +1631,11 @@ const datosHTML = () => `<fieldset class="grupo">
     <label class="campo">Ciudad<input name="ciudad" data-dato="ciudad" autocomplete="address-level2" required value="${esc(estado.datos.ciudad)}"></label>
     <label class="campo">Cédula<input name="cedula" data-dato="cedula" inputmode="numeric" pattern="[0-9]{5,11}" title="Solo números, sin puntos" maxlength="11" autocomplete="off" required value="${esc(estado.datos.cedula)}"></label>
   </div>
-  ${RECEPTOR ? `<label class="campo">Celular<input name="celular" data-dato="celular" type="tel" inputmode="tel" maxlength="22" autocomplete="tel-national" value="${esc(estado.datos.celular)}"></label>
-  <label class="campo">Dirección o sede de Inter Rapidísimo<input name="direccion" data-dato="direccion" autocomplete="street-address" maxlength="160" value="${esc(estado.datos.direccion)}"></label>
+  <label class="campo">Celular<input name="celular" data-dato="celular" type="tel" inputmode="tel" maxlength="22" autocomplete="tel-national" value="${esc(estado.datos.celular)}"></label>
+  ${RECEPTOR ? `<label class="campo">Dirección o sede de Inter Rapidísimo<input name="direccion" data-dato="direccion" autocomplete="street-address" maxlength="160" value="${esc(estado.datos.direccion)}"></label>
   <label class="campo"><span>Correo <em>(opcional, para enviarte la confirmación)</em></span><input name="correo" data-dato="correo" type="email" autocomplete="email" maxlength="110" value="${esc(estado.datos.correo)}"></label>
   <label class="acepto"><input type="checkbox" name="acepta"><span>Acepto que Terra Sabana use estos datos para mi pedido y su envío. No se comparten con nadie más que la transportadora.</span></label>
-  <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">` : '<p class="suave" style="font-size:14px">La cédula la pide Inter Rapidísimo para la guía. No se guarda en esta página.</p>'}</fieldset>`;
+  <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">` : '<p class="suave" style="font-size:14px">Inter Rapidísimo pide la cédula y el celular para la guía y para avisarte cuando llegue. La cédula no se guarda en esta página.</p>'}</fieldset>`;
 const pagoHTML = (name, c) => `<div class="grupo">
   <p class="titulo">Forma de pago</p>
   <div class="opciones">
@@ -2036,7 +2054,7 @@ function mensaje(items, pago) {
   else l.push('Modalidad: Fabricación', `Anticipo 50%: ${cop(c.anticipo)}`, `Saldo: ${cop(c.saldo)}`);
   l.push(`Entrega de fabricación: ${c.dias} días hábiles`, 'Envío: Inter Rapidísimo, flete a cargo del comprador');
   if (items.some(i => producto(i.id).grasa)) l.push('Obsequio: Grasa Premium en botas y botines');
-  l.push('', '*Datos de envío*', `Nombre: ${d.nombre}`, `Ciudad: ${d.ciudad}`, `Cédula: ${d.cedula}`);
+  l.push('', '*Datos de envío*', `Nombre: ${d.nombre}`, `Ciudad: ${d.ciudad}`, `Cédula: ${d.cedula}`, `Celular: ${d.celular}`);
   if (origen !== 'directo') l.push('', `Llegué por: ${origen}`);
 
   return l.join('\n');
@@ -2089,7 +2107,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && paginaActual()) vol
 
 document.addEventListener('click', e => {
   /* Los enlaces del encabezado, desde una página interna, regresan primero a la portada */
-  const ancla = e.target.closest('.cabecera a[href^="#"], .cierre-ped a[href^="#"], footer a[href^="#"], .opinar a[href^="#"]');
+  const ancla = e.target.closest('.cabecera a[href^="#"], .sello-compra[href^="#"], .cierre-ped a[href^="#"], footer a[href^="#"], .opinar a[href^="#"]');
   if (ancla && paginaActual()) {
     e.preventDefault();
     mostrarInicio(0);
@@ -2151,7 +2169,7 @@ document.addEventListener('click', e => {
       const d = estado.datos;
       if (RECEPTOR && estado.carrito.length) { if (paginaActual() !== 'pagCarrito') abrirCarrito(); }
       else if (!estado.carrito.length) abrirWhatsApp('Hola Terra Sabana, quiero hacer un pedido.');
-      else if (d.nombre && d.ciudad && /^\d{5,11}$/.test(d.cedula)) abrirWhatsApp(mensaje(estado.carrito, estado.pago));
+      else if (d.nombre && d.ciudad && /^\d{5,11}$/.test(d.cedula) && VALE.celular(d.celular)) abrirWhatsApp(mensaje(estado.carrito, estado.pago));
       else { abrirCarrito(); $('#carDatos').scrollIntoView(); avisar('Completa tus datos de envío'); }
       break;
     }
