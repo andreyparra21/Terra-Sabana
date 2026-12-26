@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es-CO" data-tema="crema">
+<html lang="es-CO" data-tema="nocturno">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terra Sabana | Calzado artesanal en cuero 100% genuino</title>
 <meta name="description" content="Botas, botines y cotizas en cuero 100% genuino, cosidos a mano y hechos a tu medida. Pide por WhatsApp con envíos a toda Colombia.">
-<meta name="theme-color" content="#f6efe4">
+<meta name="theme-color" content="#030407">
 <link rel="canonical" href="https://andreyparra21.github.io/Terra-Sabana/">
 
 <!-- Vista previa al compartir en WhatsApp, TikTok y redes -->
@@ -58,11 +58,11 @@
    2) Vigila las imágenes: quita el brillo de carga y, si un archivo no existe,
       lo reemplaza UNA sola vez por un dibujo SVG incrustado (sin más peticiones). */
 (function () {
-  try { if (localStorage.getItem('ts-tema') === 'nocturno') document.documentElement.dataset.tema = 'nocturno'; } catch (e) {}
+  try { if (localStorage.getItem('ts-tema-2') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}
   var svg = function (s) { return 'data:image/svg+xml,' + encodeURIComponent(s); };
   var RESPALDO = {
-    foto: svg('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 400 400"><rect width="400" height="400" fill="#efe4d1"/><rect x="92" y="120" width="216" height="150" rx="26" fill="#e2d0b3"/><rect x="102" y="130" width="196" height="130" rx="18" fill="none" stroke="#8a6a4a" stroke-width="2.5" stroke-dasharray="9 7"/><text x="200" y="192" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" fill="#4a2c18">Terra Sabana</text><text x="200" y="220" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6e5847">Pide la foto por WhatsApp</text></svg>'),
-    logo: svg('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><text x="40" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#24160d">TS</text></svg>')
+    foto: svg('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 400 400"><rect width="400" height="400" fill="#e6ecf8"/><rect x="92" y="120" width="216" height="150" rx="26" fill="#ffffff"/><rect x="102" y="130" width="196" height="130" rx="18" fill="none" stroke="#1558c9" stroke-width="2.5" stroke-dasharray="9 7"/><text x="200" y="192" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" fill="#030407">Terra Sabana</text><text x="200" y="220" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#4a5468">Pide la foto por WhatsApp</text></svg>'),
+    logo: svg('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><text x="40" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#030407">TS</text></svg>')
   };
   document.addEventListener('error', function (e) {
     var i = e.target;
@@ -82,25 +82,25 @@
 /* ==================================================================
    CSS 1 · VARIABLES Y TEMAS
    ================================================================== */
-:root {
+:root {                                   /* TEMA CLARO */
   color-scheme: light;
-  --bg: #f6efe4;
-  --surface-glass: rgba(255, 253, 249, 0.58);
-  --surface-solid: #fffdf9;
-  --text-primary: #24160d;
-  --text-muted: #6e5847;
-  --leather-primary: #4a2c18;
-  --leather-deep: #2f1a0d;
-  --accent-gold: #c9922b;
-  --accent-whatsapp: #214e34;
+  --bg: #f3f6fc;
+  --surface-glass: rgba(255, 255, 255, 0.62);
+  --surface-solid: #ffffff;
+  --text-primary: #030407;
+  --text-muted: #4a5468;
+  --leather-primary: #1558c9;              /* botones y selección */
+  --accent-gold: #1558c9;                  /* contornos, foco y detalles */
+  --accent-whatsapp: #030407;
+  --on-leather: #ffffff;
+  --on-whatsapp: #d4ff24;
+  --glass-base: rgba(243, 246, 252, 0.5);
+  --velo: rgba(3, 4, 7, 0.5);
+  --ficha: #ffffff;
+  --linea: rgba(3, 4, 7, 0.12);
+  --campo: #e4eaf5;
 
-  --on-leather: #fffdf9;                      /* texto sobre botones de cuero */
-  --on-whatsapp: #ffffff;                     /* texto sobre botón de WhatsApp */
-  --glass-base: rgba(246, 239, 228, 0.45);    /* refuerza la lectura del vidrio */
-  --velo: rgba(246, 239, 228, 0.7);           /* fondo detrás de los modales */
-  --ficha: #f1e6d4;                           /* fondo de las fotos */
-  --linea: rgba(36, 22, 13, 0.1);
-  --campo: rgba(36, 22, 13, 0.05);
+  --negro: #030407; --azul: #1558c9; --lima: #d4ff24;   /* paleta de marca */
 
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -108,25 +108,23 @@
   --radio: 22px;
   --margen: max(18px, 4vw);
 }
-:root[data-tema="nocturno"] {
+:root[data-tema="nocturno"] {             /* TEMA NEGRO (el que abre por defecto) */
   color-scheme: dark;
-  --bg: #150e0a;
-  --surface-glass: rgba(38, 25, 17, 0.62);
-  --surface-solid: #21150e;
-  --text-primary: #f7efe3;
-  --text-muted: #bda894;
-  --leather-primary: #e2b254;
-  --leather-deep: #0f0906;
-  --accent-gold: #d89f34;
-  --accent-whatsapp: #259b56;
-
-  --on-leather: #24160d;
-  --on-whatsapp: #0a0603;
-  --glass-base: rgba(21, 14, 10, 0.5);
-  --velo: rgba(15, 9, 6, 0.74);
-  --ficha: #e6d9c4;
-  --linea: rgba(247, 239, 227, 0.13);
-  --campo: rgba(247, 239, 227, 0.07);
+  --bg: #030407;
+  --surface-glass: rgba(14, 19, 32, 0.66);
+  --surface-solid: #0e1320;
+  --text-primary: #f5f8ff;
+  --text-muted: #aab5ca;
+  --leather-primary: #d4ff24;
+  --accent-gold: #d4ff24;
+  --accent-whatsapp: #1558c9;
+  --on-leather: #030407;
+  --on-whatsapp: #ffffff;
+  --glass-base: rgba(3, 4, 7, 0.55);
+  --velo: rgba(3, 4, 7, 0.76);
+  --ficha: #eef2fa;
+  --linea: rgba(245, 248, 255, 0.14);
+  --campo: #1a2133;
 }
 
 /* ==================================================================
@@ -168,7 +166,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   backdrop-filter: blur(18px) saturate(145%);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 36px rgba(36, 22, 13, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: 0 14px 36px rgba(3, 4, 7, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   border-radius: var(--radio);
 }
 :root[data-tema="nocturno"] .vidrio { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
@@ -228,12 +226,12 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
   width: min(1240px, calc(100% - 24px)); display: flex; align-items: center; gap: 4px; padding: 7px 8px 7px 10px;
 }
 .marca { display: flex; align-items: center; gap: 10px; margin-right: auto; text-decoration: none; font: 700 20px/1 var(--serif); white-space: nowrap; }
-.sello { width: 42px; height: 42px; padding: 5px; border-radius: 50%; background: #fffdf9; flex: none; }
+.sello { width: 42px; height: 42px; padding: 5px; border-radius: 50%; background: #ffffff; flex: none; }
 .cabecera nav { display: none; gap: 4px; margin-right: 10px; }
 .cabecera nav a { padding: 11px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
 .contador {
   position: absolute; top: 1px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
-  background: var(--accent-gold); color: #24160d; font: 700 12px/20px var(--sans); text-align: center;
+  background: var(--lima); color: var(--negro); font: 700 12px/20px var(--sans); text-align: center;
 }
 .sol { display: none; }
 :root[data-tema="nocturno"] .sol { display: block; }
@@ -245,7 +243,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 .hero { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100svh - 96px); }
 .hero-foto {
   position: relative; overflow: hidden; min-height: 300px;
-  background: radial-gradient(90% 75% at 50% 42%, #fbf4e6 0%, #ecd9b6 62%, #d9b983 100%);
+  background: radial-gradient(90% 75% at 50% 42%, #ffffff 0%, #dfe9fc 60%, #a9c6fa 100%);
   border-radius: 0 0 34px 34px;
 }
 .hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; mix-blend-mode: multiply; }
@@ -286,7 +284,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 }
 @keyframes brillo { to { transform: translateX(100%); } }
 @media (hover: hover) { button.foto:hover img { transform: scale(1.035); } }
-.etiqueta { position: absolute; left: 10px; bottom: 10px; padding: 4px 11px; border-radius: 999px; background: #e0b155; color: #24160d; font-size: 13px; font-weight: 600; }
+.etiqueta { position: absolute; left: 10px; bottom: 10px; padding: 4px 11px; border-radius: 999px; background: var(--lima); color: var(--negro); font-size: 13px; font-weight: 600; }
 .tarjeta h3 { font-size: clamp(18px, 2.2vw, 22px); }
 .precio { font-weight: 700; font-size: 15.5px; }
 .nota-precio { display: block; white-space: normal; font-size: 13px; font-weight: 400; color: var(--text-muted); }
@@ -302,19 +300,16 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
    CSS 8 · MATERIALES (cuero, suela y cierre)
    ================================================================== */
 .materiales { padding: 0 var(--margen); max-width: 1320px; margin-inline: auto; }
-.cuero { position: relative; overflow: hidden; border-radius: 34px; background: var(--tono); color: #fffaf2; display: grid; transition: background-color .7s var(--curva); }
+.cuero { position: relative; overflow: hidden; border-radius: 34px; background: var(--tono); color: #ffffff; display: grid; transition: background-color .7s var(--curva); }
 .cuero-img { min-height: 220px; position: relative; }
 .cuero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cuero-txt { padding: 28px 24px 30px; display: grid; gap: 18px; align-content: center; background: linear-gradient(rgba(20,11,6,.22), rgba(20,11,6,.22)); }
+.cuero-txt { padding: 28px 24px 30px; display: grid; gap: 18px; align-content: center; background: linear-gradient(rgba(3,4,7,.22), rgba(3,4,7,.22)); }
 .cuero-txt .nombre { font: 700 clamp(26px, 4vw, 38px)/1.1 var(--serif); }
-.cuero-txt .muestras .opcion > span { box-shadow: inset 0 0 0 2px rgba(255,250,242,.7); }
-.cuero-txt .muestras .opcion input:checked + span { outline-color: #ffd98c; }
-.guias { display: grid; gap: 40px; margin-top: 44px; }
+.cuero-txt .muestras .opcion > span { box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
+.cuero-txt .muestras .opcion input:checked + span { outline-color: var(--lima); }
+.guias { display: grid; gap: 36px 24px; margin-top: 44px; }
 .guia { display: grid; gap: 16px; align-content: start; }
 .guia h3 { font-size: 26px; }
-.guia figure { background: #faf9fc; border-radius: var(--radio); overflow: hidden; aspect-ratio: 4 / 3; }
-.guia figure img { width: 100%; height: 100%; object-fit: contain; }
-.guia .opcion { flex: 1 1 150px; }
 .usar { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 
 /* ==================================================================
@@ -323,14 +318,15 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 .beneficios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .beneficios li { padding: 22px 18px; border-radius: var(--radio); background: var(--surface-solid); display: grid; gap: 8px; align-content: start; font-size: 15px; }
 .beneficios strong { font: 700 clamp(22px, 3.6vw, 34px)/1.08 var(--serif); font-variant-numeric: lining-nums; }
-.beneficios li:nth-child(2) { background: var(--leather-primary); color: var(--on-leather); }
-footer { background: #2f1a0d; color: #f7efe3; padding: 48px var(--margen); }
+.beneficios li { border: 1px solid var(--linea); }
+.beneficios li:nth-child(2) { background: var(--azul); color: #fff; border-color: transparent; }
+footer { background: var(--negro); color: #f5f8ff; border-top: 1px solid var(--linea); padding: 48px var(--margen); }
 .pie { max-width: 1240px; margin-inline: auto; display: grid; gap: 30px; }
 .pie .marca { font-size: 26px; }
 .pie .sello { width: 52px; height: 52px; }
-.pie p { color: #d9c6b1; max-width: 44ch; margin-top: 14px; }
+.pie p { color: #aab5ca; max-width: 44ch; margin-top: 14px; }
 .pie ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px 20px; }
-.pie li a { display: inline-block; padding: 10px 0; text-underline-offset: 4px; text-decoration-color: rgba(247,239,227,.4); }
+.pie li a { display: inline-block; padding: 10px 0; text-underline-offset: 4px; text-decoration-color: rgba(212,255,36,.6); }
 
 /* ==================================================================
    CSS 10 · DOCK INFERIOR (móvil)
@@ -397,7 +393,7 @@ details .grupo { padding: 4px 16px 18px; }
 .quitar { min-height: 44px; padding: 0 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Estudio de bordado */
-.escenario { contain: layout paint; position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radio); background: #f4f1ee; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.escenario { contain: layout paint; position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radio); background: #f1f4fa; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .escenario:active { cursor: grabbing; }
 /* La foto queda fija (encuadre 80% desde la izquierda); solo se mueve la capa del bordado */
 .escenario img { position: absolute; left: 0; top: -12.5%; width: 125%; max-width: none; height: 125%; object-fit: cover; pointer-events: none; }
@@ -431,6 +427,21 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .opcion.piel input:checked + span { background: none; color: inherit; font-weight: 700; }
 .piel input:checked + span i { outline: 3px solid var(--accent-gold); outline-offset: 2px; transform: scale(.94); }
 
+/* Suela, cierre y horma con imagen */
+.vista-op { border-radius: 18px; overflow: hidden; background: var(--surface-solid); border: 1px solid var(--linea); }
+.vista-img { aspect-ratio: 16 / 10; overflow: hidden; background: #eef2fa; color: #4a5468; display: grid; place-items: center; }
+.vista-img img, .vista-img svg { width: 100%; height: 100%; object-fit: cover; }
+.vista-op figcaption { padding: 11px 15px 13px; display: grid; line-height: 1.35; }
+.vista-op figcaption span { color: var(--text-muted); font-size: 14px; }
+.con-foto[data-tipo="cierre"] :is(.vista-img, .mini i) { aspect-ratio: 8 / 7; }
+.minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.opcion.mini > span { padding: 5px 5px 9px; gap: 7px; text-align: center; font-size: 13.5px; justify-content: flex-start; line-height: 1.2; }
+.mini i { display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #eef2fa; color: #4a5468; font-style: normal; font-size: 13px; }
+.mini i p { font-size: 0; } .mini i p::after { content: "Crepé"; font-size: 13px; }
+.mini img, .mini svg { width: 100%; height: 100%; object-fit: cover; }
+.bota { fill: #fff; stroke: #1558c9; stroke-width: 3.5; stroke-dasharray: 9 6; } .pie-f { fill: #030407; }
+.horma-pie { transition: transform .6s var(--curva); }
+
 /* Aviso tipo cápsula */
 .toast { position: fixed; inset: auto auto calc(104px + env(safe-area-inset-bottom)) 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 22px; border-radius: 999px; color: var(--text-primary); font-weight: 600; font-size: 15px; text-align: center; z-index: 90; }
 .toast:not(.ver) { display: none; }
@@ -455,7 +466,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   .cuero { grid-template-columns: 1.1fr 1fr; }
   .cuero-img { min-height: 400px; }
   .cuero-txt { padding: 44px; }
-  .guias { grid-template-columns: 1fr 1fr; }
+  .guias { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pie { grid-template-columns: 1fr 1.2fr; }
 
   /* Pedido y cotización: panel lateral derecho */
@@ -489,80 +500,34 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 @media (max-width: 370px) { .marca { font-size: 17px; } .dos { grid-template-columns: 1fr; } }
 
 /* ==================================================================
-   CSS 13 · CINTAS Y ESCENA LLANERA (solo se anima transform/opacity y
-   se pausa cuando no está en pantalla o hay un modal abierto)
+   CSS 13 · CINTA Y ENVÍOS NACIONALES
    ================================================================== */
-.cinta { display: flex; overflow: hidden; background: #2f1a0d; color: #f9ecd8; position: relative; }
-.cinta::before, .cinta::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 1.5px; background: repeating-linear-gradient(90deg, #d9a441 0 9px, transparent 9px 16px); }
-.cinta::before { top: 5px; } .cinta::after { bottom: 5px; }
-.cinta ul { display: flex; flex: none; animation: cinta 36s linear infinite; }
-.cinta li { padding: 13px 0 13px 26px; font-weight: 600; font-size: 15px; white-space: nowrap; }
-.cinta li::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 26px; vertical-align: 2px; border-radius: 50%; background: #d9a441; }
-.ciudades { background: #7a3f1c; }
-.ciudades ul { animation-duration: 60s; animation-direction: reverse; }
-.ciudades li { font: 600 20px/1.3 var(--serif); }
+.cinta { display: flex; overflow: hidden; background: var(--lima); color: var(--negro); }
+.cinta ul { display: flex; flex: none; animation: cinta 44s linear infinite; }
+.cinta li { padding: 12px 0 12px 26px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.cinta li::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 26px; vertical-align: 2px; border-radius: 50%; background: var(--azul); }
 @keyframes cinta { to { transform: translateX(-100%); } }
-@media (max-width: 959px) { .hero { min-height: calc(100svh - 148px); } }
+.anima:not(.activa) *, html.modal .anima * { animation-play-state: paused !important; }
+@media (max-width: 959px) { .hero { min-height: calc(100svh - 146px); } }
 
-.llano {
-  --sombra: #2a130a; --tinta: #2a130a; --ciel1: #fbe3b4; --ciel2: #f2b264; --ciel3: #d9743a; --astro: #fff3cf; --lejos: #a9532b; --piso: #2a130a;
-  position: relative; isolation: isolate; overflow: hidden; height: clamp(520px, 84vh, 700px);
-  background: linear-gradient(var(--ciel1), var(--ciel2) 52%, var(--ciel3) 86%); color: var(--tinta);
-}
-:root[data-tema="nocturno"] .llano { --tinta: #fdf0da; --ciel1: #120c18; --ciel2: #3a1c24; --ciel3: #a14a26; --astro: #f8e6bd; --lejos: #4a2018; --piso: #0d0604; --sombra: #0d0604; }
-.llano > * { position: absolute; }
-.cielo { inset: 0; }
-.astro { position: absolute; left: 62%; bottom: 20%; width: clamp(150px, 24vw, 280px); aspect-ratio: 1; border-radius: 50%; background: var(--astro); box-shadow: 0 0 0 26px rgba(255,243,207,.22), 0 0 0 64px rgba(255,243,207,.12); }
-.monte { left: 0; bottom: 19%; width: 100%; height: 9%; fill: var(--lejos); }
-.suelo { left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(var(--piso), var(--piso)); clip-path: polygon(0 12%, 6% 6%, 13% 10%, 22% 3%, 31% 9%, 42% 4%, 53% 10%, 64% 3%, 74% 8%, 86% 2%, 94% 8%, 100% 4%, 100% 100%, 0 100%); }
-.palmar { left: 0; right: 0; bottom: 19%; height: 46%; fill: var(--sombra); }
-.palmar svg { position: absolute; bottom: 0; width: auto; aspect-ratio: 1; transform-origin: 50% 100%; animation: mecer 6s ease-in-out infinite alternate; }
-.palmar svg:nth-child(even) { animation-duration: 7.5s; animation-delay: -3s; }
-@media (max-width: 699px) { .palmar svg:nth-child(2), .palmar svg:nth-child(3) { display: none; } .palmar { height: 34%; } .palmar svg:nth-child(4) { right: -4%; } }
-@keyframes mecer { from { transform: rotate(-1.6deg); } to { transform: rotate(2.2deg); } }
-.ganado { bottom: 18%; left: 0; display: flex; gap: 34px; fill: var(--sombra); animation: ganado 70s linear infinite; }
-.ganado svg { width: clamp(54px, 7vw, 84px); aspect-ratio: 1; animation: paso 1.4s ease-in-out infinite alternate; margin-bottom: -6px; }
-.ganado svg:nth-child(2) { width: clamp(40px, 5vw, 62px); align-self: end; animation-delay: -.7s; }
-@keyframes ganado { from { transform: translateX(104vw); } to { transform: translateX(-120%); } }
-@keyframes paso { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg) translateY(-2px); } }
-.tropa { bottom: 4%; left: 0; display: flex; align-items: flex-end; flex-direction: row; fill: #140804; animation: tropa 13s linear infinite; will-change: transform; }
-:root:not([data-tema="nocturno"]) .suelo { background: linear-gradient(#7a3a1b, #4a2010); }
-:root[data-tema="nocturno"] .tropa { fill: #000; }
-:root[data-tema="nocturno"] .suelo { background: linear-gradient(#5a2a17, #2a120a); }
-@keyframes tropa { from { transform: translateX(-105%); } to { transform: translateX(105vw); } }
-.caballo { width: clamp(150px, 21vw, 270px); overflow: visible; margin-right: -8px; }
-.caballo.b { width: clamp(120px, 17vw, 215px); margin-bottom: 14px; } .caballo.c { width: clamp(130px, 18vw, 230px); }
-.b { --f: .58s; } .c { --f: .66s; }
-.pata, .cana, .cuerpo, .cola, .lazo { transform-box: view-box; }
-.pata { animation: var(--k) var(--f, .62s) linear infinite var(--d); } .cana { animation: var(--kc) var(--f, .62s) linear infinite var(--d); }
-.t { --k: trasera; --kc: trasera-cana; } .f { --k: frontal; --kc: frontal-cana; }
-@keyframes trasera { 0%, 100% { transform: rotate(52deg); } 25% { transform: rotate(22deg); } 50% { transform: rotate(-38deg); } 70% { transform: rotate(-34deg); } }
-@keyframes trasera-cana { 0%, 100% { transform: rotate(10deg); } 25% { transform: rotate(75deg); } 50% { transform: rotate(48deg); } 70% { transform: rotate(6deg); } }
-@keyframes frontal { 0%, 100% { transform: rotate(-62deg); } 30% { transform: rotate(-20deg); } 55% { transform: rotate(38deg); } 80% { transform: rotate(-12deg); } }
-@keyframes frontal-cana { 0%, 100% { transform: rotate(8deg); } 30% { transform: rotate(0deg); } 55% { transform: rotate(28deg); } 80% { transform: rotate(88deg); } }
-.cuerpo { transform-origin: 120px 90px; animation: galope var(--f, .62s) ease-in-out infinite; }
-@keyframes galope { 0%, 100% { transform: rotate(-3deg) translateY(-3px); } 50% { transform: rotate(4deg) translateY(4px); } }
-.cola { transform-origin: 62px 70px; animation: cola var(--f, .62s) ease-in-out infinite; }
-@keyframes cola { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-9deg); } }
-.lazo { fill: none; stroke: #140804; stroke-width: 2.4; transform-origin: 152px -34px; animation: lazo .9s linear infinite; }
-@keyframes lazo { 0%, 100% { transform: rotate(-7deg); } 25% { transform: scaleX(.8); } 50% { transform: rotate(7deg); } 75% { transform: scaleX(.86); } }
-.polvo { position: absolute; left: 0; bottom: 6px; }
-.polvo i { position: absolute; bottom: 0; width: 34px; height: 22px; border-radius: 50%; background: #e6a76a; opacity: 0; animation: polvo 1.1s ease-out infinite; }
-.polvo i:nth-child(2) { animation-delay: -.4s; } .polvo i:nth-child(3) { animation-delay: -.75s; }
-@keyframes polvo { 0% { opacity: .5; transform: translateX(50px) scale(.3); } 100% { opacity: 0; transform: translate(-60px, -16px) scale(1.7); } }
-.garzas { inset: 0; pointer-events: none; }
-.hero-foto .garzas { position: absolute; }
-.garza { position: absolute; left: 0; top: var(--y); width: calc(62px * var(--e)); fill: #fffaf0; overflow: visible; animation: vuelo 19s linear infinite var(--r); }
-.hero-foto .garza { fill: #7a5230; opacity: .75; animation-duration: 24s; }
-@keyframes vuelo { from { transform: translate(-90px, 30px); } to { transform: translate(105vw, -60px); } }
-.ala { transform-box: view-box; transform-origin: 30px 16px; animation: ala .75s ease-in-out infinite alternate; }
-@keyframes ala { from { transform: scaleY(1); } to { transform: scaleY(-.65); } }
-.llano-texto { top: 0; left: 0; right: 0; max-width: 1320px; margin-inline: auto; padding: clamp(34px, 6vw, 72px) var(--margen); display: grid; gap: 14px; justify-items: start; }
-.llano-texto h2 { font-size: clamp(38px, 8vw, 84px); max-width: 11ch; }
-.llano-texto p { max-width: 40ch; font-size: 17px; font-weight: 500; }
-.btn-noche { background: #2a130a; color: #fdf0da; } :root[data-tema="nocturno"] .btn-noche { background: #e2b254; color: #24160d; }
-/* Pausa: fuera de pantalla o con un modal abierto */
-.anima:not(.activa) *, html.modal .anima *, html.modal .garzas * { animation-play-state: paused !important; }
+.envios { background: var(--azul); color: #fff; }
+.envios .banda { display: grid; gap: 30px; }
+.envios h2 { font-size: clamp(38px, 7vw, 76px); max-width: 10ch; }
+.envios-txt { display: grid; gap: 18px; align-content: center; justify-items: start; }
+.envios-txt > p { max-width: 42ch; font-size: 17px; }
+.ciudades { display: flex; flex-wrap: wrap; gap: 8px; }
+.ciudades .chip { background: rgba(3, 4, 7, .28); color: #fff; min-height: 44px; padding: 8px 15px; }
+.ciudades .chip[aria-pressed="true"] { background: var(--lima); color: var(--negro); }
+.btn-lima { background: var(--lima); color: var(--negro); }
+.colombia { width: 100%; max-height: 640px; overflow: visible; }
+.colombia .tierra { fill: #0d3f97; stroke: rgba(255,255,255,.35); stroke-width: 1.5; }
+.colombia .ruta { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1.6; }
+.colombia .ruta.on { stroke: var(--lima); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; animation: trazar .9s var(--curva) both; }
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.colombia circle { fill: #fff; } .colombia .on-c { fill: var(--lima); }
+.colombia .origen { fill: var(--lima); stroke: var(--negro); stroke-width: 5; }
+.colombia text { font: 700 24px var(--sans); fill: #fff; paint-order: stroke; stroke: #0d3f97; stroke-width: 6px; stroke-linejoin: round; }
+@media (min-width: 760px) { .envios .banda { grid-template-columns: 1.1fr 1fr; gap: 50px; } }
 
 /* ==================================================================
    CSS 14 · PASOS, UBICACIÓN, TIKTOK Y PREGUNTAS
@@ -574,28 +539,28 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .pasos li:not(:last-child)::after { content: ""; position: absolute; left: 24px; top: 52px; bottom: -28px; width: 2px; background: repeating-linear-gradient(var(--accent-gold) 0 9px, transparent 9px 16px); }
 .pasos h3 { font-size: 23px; margin-bottom: 6px; }
 .pasos p { color: var(--text-muted); }
-.nosotros { display: grid; gap: 16px; padding-top: 0; }
+.nosotros { display: grid; gap: 16px; }
 .mapa, .tiktok { border-radius: 34px; overflow: hidden; }
-.mapa { background: var(--surface-solid); display: flex; flex-direction: column; }
-.mapa-marco { position: relative; flex: 1; min-height: 270px; background: #e9d8b4; display: grid; place-items: end center; padding: 18px; }
+.mapa { background: var(--surface-solid); border: 1px solid var(--linea); display: flex; flex-direction: column; }
+.mapa-marco { position: relative; flex: 1; min-height: 270px; background: #dbe6fb; display: grid; place-items: end center; padding: 18px; }
 .mapa-marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .caminos { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
-.rio { stroke: #8fb3b0; stroke-width: 16; } .via { stroke: #fffaf0; stroke-width: 9; }
-.pin { position: absolute; left: 50%; top: 53%; color: #fffaf0; background: #8a3a1c; width: 54px; height: 54px; border-radius: 50% 50% 50% 0; display: grid; place-items: center; transform: translate(-50%, -100%) rotate(-45deg); }
+.rio { stroke: #7fa9f2; stroke-width: 16; } .via { stroke: #ffffff; stroke-width: 9; }
+.pin { position: absolute; left: 50%; top: 53%; color: var(--lima); background: var(--negro); width: 54px; height: 54px; border-radius: 50% 50% 50% 0; display: grid; place-items: center; transform: translate(-50%, -100%) rotate(-45deg); }
 .pin svg { transform: rotate(45deg); }
-.mapa-marco .btn { position: relative; background: #4a2c18; color: #fffdf9; }
+.mapa-marco .btn { position: relative; background: var(--azul); color: #fff; }
 .mapa-txt { padding: 26px 24px 28px; display: grid; gap: 12px; }
 .mapa-txt p { color: var(--text-muted); }
-.tiktok { background: #2f1a0d; color: #fbeeda; padding: 30px 24px; display: grid; gap: 12px; align-content: end; }
+.tiktok { background: var(--azul); color: #fff; padding: 30px 24px; display: grid; gap: 12px; align-content: end; }
 .tiktok h2 { font-size: clamp(32px, 8vw, 46px); }
 .telefonos { display: flex; justify-content: center; padding: 6px 0 18px; }
-.telefonos span { position: relative; width: 34%; max-width: 170px; aspect-ratio: 9 / 15; border-radius: 20px; overflow: hidden; background: #efe2cb; border: 4px solid #140a05; margin-inline: -8px; transform: rotate(-7deg) translateY(12px); transition: transform .8s var(--curva); }
+.telefonos span { position: relative; width: 34%; max-width: 170px; aspect-ratio: 9 / 15; border-radius: 20px; overflow: hidden; background: #eef2fa; border: 4px solid var(--negro); margin-inline: -8px; transform: rotate(-7deg) translateY(12px); transition: transform .8s var(--curva); }
 .telefonos span:nth-child(2) { transform: scale(1.08); z-index: 1; } .telefonos span:nth-child(3) { transform: rotate(7deg) translateY(12px); }
 .telefonos img { width: 100%; height: 100%; object-fit: cover; }
-.telefonos .ico { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; padding: 13px; border-radius: 50%; background: rgba(20,10,5,.72); color: #fff; }
+.telefonos .ico { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; padding: 13px; border-radius: 50%; background: var(--lima); color: var(--negro); }
 @media (hover: hover) { .tiktok:hover .telefonos span:nth-child(1) { transform: rotate(-12deg) translate(-10px, 8px); } .tiktok:hover .telefonos span:nth-child(3) { transform: rotate(12deg) translate(10px, 8px); } }
-.btn-claro { background: #fbeeda; color: #24160d; } .btn-linea { background: rgba(251,238,218,.14); color: #fbeeda; }
-.tiktok-embed { margin: 10px 0 0 !important; max-width: 100% !important; min-width: 0 !important; color: #24160d; }
+.btn-claro { background: var(--lima); color: var(--negro); } .btn-linea { background: rgba(3,4,7,.3); color: #fff; }
+.tiktok-embed { margin: 10px 0 0 !important; max-width: 100% !important; min-width: 0 !important; color: #030407; }
 .preguntas { display: grid; gap: 24px; padding-top: 0; }
 .preguntas details { background: none; border-radius: 0; border-bottom: 1px solid var(--linea); }
 .preguntas summary { padding: 18px 0; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; border-radius: 6px; }
@@ -620,8 +585,6 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 @supports (animation-timeline: scroll()) {
   .costura { display: block; position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px; background: repeating-linear-gradient(90deg, var(--accent-gold) 0 12px, transparent 12px 19px); animation: coser linear both; animation-timeline: scroll(); }
   @keyframes coser { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  .astro { animation: sol linear both; animation-timeline: view(); }
-  @keyframes sol { from { transform: translateY(75%); } to { transform: translateY(-55%); } }
 }
 /* Cambio de tema: el color entra en círculo desde el botón */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -637,7 +600,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .disenos .opcion { flex: none; }
 .disenos .opcion > span { width: 60px; height: 60px; padding: 9px; align-items: center; }
 .disenos svg, .disenos img { width: 40px; height: 40px; fill: currentColor; }
-.escenario.cargando::after { content: "Cargando"; position: absolute; inset: auto auto 12px 12px; padding: 6px 14px; border-radius: 99px; background: rgba(36,22,13,.82); color: #fff; font-size: 14px; font-weight: 600; }
+.escenario.cargando::after { content: "Cargando"; position: absolute; inset: auto auto 12px 12px; padding: 6px 14px; border-radius: 99px; background: rgba(3,4,7,.85); color: #fff; font-size: 14px; font-weight: 600; }
 
 /* Rendimiento: en celular y en el estudio los modales van opacos (sin desenfoque), y con
    un modal abierto la barra y el dock dejan de recalcular su vidrio */
@@ -655,7 +618,7 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tropa { transform: translateX(8vw); } .cinta { overflow-x: auto; }
+  .cinta { overflow-x: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .rev { opacity: 1; transform: none; }
 }
@@ -681,7 +644,6 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
   <symbol id="d-palma" viewBox="0 0 15 15"><path  d="M7 6.5s-1 1-1.5 3c-1.5-1.5.25-4 .25-4S4.5 6 2 8.5c-.5-2.5 3-4 3-4s-2 0-4 .5c0-2.5 4.5-2 4.5-2S4.5 2 2 1.5c3-2 5.5 1 5.5 1s.5-2 5-1.5c-2 1-3 2-3 2s4 0 4.5 3c-2-1-4.5-1.5-4.5-1.5s3 1.5 3 4.5C11 7.5 9 6 9 6s.5 2 .5 3.5s-.5 3-1 4.5c0 .5-2.5.5-2.5 0c.5-1.5 1.5-2.5 1.5-4.5s-.5-3-.5-3"/></symbol>
   <symbol id="d-lazo" viewBox="0 0 24 24"><path  d="M22 9c0-3.87-4.5-7-10-7S2 5.13 2 9v.025c.01 1.87 1.068 3.57 2.78 4.825l.003-.009q.61.445 1.321.81A3.5 3.5 0 0 0 6 15.5c0 1.26.67 2.37 1.67 3c-.21.61-.7 2.46.63 3.55c1.61 1.33 3.36.92 4.26.64c.252-.077.505-.182.78-.296c.716-.296 1.57-.649 2.88-.714c1.456-.08 2.712.13 3.345.237q.232.04.345.053s.95 0 1.06-.93c.11-.94-.94-1.07-.94-1.07s-1.6-.27-3.64-.26c-1.408.005-2.645.45-3.687.824c-1.26.453-2.233.803-2.873.146c-.65-.68-.44-1.32-.23-1.68a3.49 3.49 0 0 0 3.37-3.033a14 14 0 0 0 1.53-.187c4.175-.756 7.3-3.35 7.49-6.476Q22 9.154 22 9m-2 0c0 1.255-.743 2.405-1.968 3.284c-1.332.955-3.235 1.591-5.378 1.7A3.5 3.5 0 0 0 9.5 12c-.927 0-1.772.363-2.399.953a7.6 7.6 0 0 1-1.312-.802l.001-.001C4.688 11.303 4.021 10.224 4 9.056V9c0-2.76 3.58-5 8-5s8 2.24 8 5m-9.001 6.56q-.01.21-.07.4A1.5 1.5 0 0 1 9.5 17a1.5 1.5 0 0 1-1.498-1.584A1.5 1.5 0 0 1 11 15.56"/></symbol>
   <symbol id="d-estrella" viewBox="0 0 24 24"><path  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2L9.19 8.62L2 9.24l5.45 4.73L5.82 21z"/></symbol>
-  <symbol id="s-vaca" viewBox="0 0 48 48"><path  fill-rule="evenodd" d="M22 29h5q.001.591.157 1.143a.9.9 0 0 0-.49 1.172l.038.094a1 1 0 0 0 1.304.547l.111-.046c.346.402.762.76 1.233 1.06c-.261.487-.083 1.1.404 1.362a1 1 0 0 0 1.354-.408l.083-.154a7.1 7.1 0 0 0 2.024.227l.026.135a1 1 0 1 0 1.963-.38l-.018-.095a6.1 6.1 0 0 0 2.334-1.372l.311 3.729A1 1 0 0 0 38 38h3V20a6.12 6.12 0 0 0-1.27-3.754c.625.168 1.061.413 1.37.71c.557.535.9 1.436.9 3.044l.387 5.42c-.236.365-.387.937-.387 1.58c0 1.105.447 2 1 2s1-.895 1-2c0-.643-.152-1.215-.387-1.58L44 20c0-1.834-.383-3.4-1.514-4.487c-1.117-1.073-2.756-1.477-4.773-1.511C37.637 14 35.556 14 35.5 14v.007a6 6 0 0 0-.278-.007H20.5c-1.935 0-3.395-.288-4.621-.668l-.152-.206c.67-.17 1.345-.442 1.83-.8c1.269-.934 2.007-2.813.381-2.607c-.472.06-.814.072-1.092.082c-.679.023-.98.034-1.88.697c-.367.27-.689.56-.951.847C12.616 10.305 10.753 9.84 7.5 10a.5.5 0 0 0 0 1h1.737c.285.184.53.356.747.52L6.4 16h-.212a2 2 0 0 0-1.916 2.575l.3 1A2 2 0 0 0 6.488 21h3.361a2 2 0 0 1 1.177.383l2.19 1.592q.1.072.203.13c1.567 4.04 3.22 7.186 5.07 8.769l.345 4.14A1 1 0 0 0 19 38h3zm9.81 0H29c0 1.33 1.434 3 4 3c.951 0 1.747-.23 2.372-.586c-1.43-.57-2.539-1.418-3.561-2.414" clip-rule="evenodd"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.2 8.2 0 1 1 8.3 19L4 20Z"/><path d="M9 8.6c-.5 3 3.300 6.600 6.300 6.200l.7-1.700-2-1-.9.9c-1-.4-1.700-1.200-2.100-2.100l.9-.9-1-2L9 8.600Z"/></symbol>
 </svg>
 
@@ -714,7 +676,6 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
   <section class="hero" aria-labelledby="tituloHero">
     <div class="hero-foto">
       <img src="img/ts-horse-horus-fucsia.webp" width="1400" height="1400" fetchpriority="high" alt="Par de botas TS Horse Horus en cuero Tabaco Petrolizado con bordado fucsia">
-      <div class="garzas" aria-hidden="true"><svg class="garza" style="--r:0s;--y:16%;--e:0.8" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-1.2s;--y:20%;--e:0.6" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-2.6s;--y:13%;--e:0.5" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg></div>
       <button class="hero-pie vidrio" type="button" data-accion="pedir" data-id="ts-horse-horus">TS Horse Horus<br><span class="num">$420.000 COP</span></button>
     </div>
     <div class="hero-texto">
@@ -729,23 +690,6 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
 
   <!-- ================== CINTA DE ENVÍOS ================== -->
   <div class="cinta anima" role="region" aria-label="Envíos a nivel nacional por Inter Rapidísimo"><ul><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul><ul aria-hidden="true"><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul><ul aria-hidden="true"><li>Envíos a nivel nacional</li><li>Inter Rapidísimo</li><li>Hecho a mano en Tame, Arauca</li><li>Cuero 100% genuino</li><li>60 días de garantía</li></ul></div>
-
-  <!-- ================== ESCENA LLANERA: ENVÍOS NACIONALES ================== -->
-  <section class="llano anima" id="envios" aria-labelledby="tituloEnv">
-    <div class="cielo" aria-hidden="true"><span class="astro"></span></div>
-    <div class="garzas" aria-hidden="true"><svg class="garza" style="--r:0s;--y:34%;--e:1" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-1.4s;--y:38%;--e:0.8" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-2.5s;--y:30%;--e:0.7" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-11s;--y:24%;--e:0.55" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg><svg class="garza" style="--r:-12s;--y:27%;--e:0.5" viewBox="0 0 60 30" aria-hidden="true"><path class="ala" d="M30 15C22 2 12 0 1 4C12 7 20 11 27 18Z"/><path class="ala dos-ala" d="M30 15C38 3 48 2 59 7C48 9 40 12 33 18Z"/><path d="M20 17C26 13 34 13 40 16L52 14L41 19C34 21 26 20 20 17Z"/></svg></div>
-    <svg class="monte" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C90 52 150 66 220 56S360 30 450 50 620 66 720 48 900 34 1000 54 1180 64 1270 46 1390 50 1440 58V120H0Z"/></svg>
-    <div class="palmar" aria-hidden="true"><svg style="left:6%;height:58%"><use href="#d-palma"/></svg><svg style="left:14%;height:40%"><use href="#d-palma"/></svg><svg style="right:18%;height:46%"><use href="#d-palma"/></svg><svg style="right:7%;height:66%"><use href="#d-palma"/></svg></div>
-    <div class="ganado" aria-hidden="true"><svg><use href="#s-vaca"/></svg><svg><use href="#s-vaca"/></svg><svg><use href="#s-vaca"/></svg></div>
-    <div class="suelo" aria-hidden="true"></div>
-    <div class="tropa" aria-hidden="true"><svg class="caballo jinete" viewBox="0 -50 240 215"><g class="cuerpo"><g class="pata t" style="transform-origin:80px 88px;--d:-0.53s"><path d="M69 82C70 98 75 106 76 118L84 119C86 106 91 96 90 82Z"/><g class="cana t" style="transform-origin:80px 117px;--d:-0.53s"><path d="M75.5 115L77.5 138L76 146L86 146L83 138L84.5 115Z"/></g></g><g class="pata f" style="transform-origin:152px 90px;--d:-0.54s"><path d="M144 84C145 100 147 108 148 120L156 121C158 108 160 98 159 84Z"/><g class="cana f" style="transform-origin:152px 119px;--d:-0.54s"><path d="M147.5 117L149.5 140L148 148L158 148L155 140L156.5 117Z"/></g></g><g class="cola"><path d="M64 66C50 54 34 58 22 70C14 78 6 78 -2 74C6 88 22 90 32 82C42 74 52 76 64 80Z"/></g><path d="M58 80C56 62 74 56 90 59C108 63 126 64 142 56C156 48 166 32 180 21L181 8L190 18C198 21 206 31 215 41C219 46 217 52 211 53C205 54 198 49 190 49C182 60 180 76 172 88C164 100 148 102 134 101C118 100 104 95 92 100C76 104 60 98 58 80Z"/><path d="M184 15C172 14 160 22 154 32C146 32 140 38 136 46C130 46 124 50 120 56C136 62 152 54 160 44C168 34 178 28 184 15Z"/><g class="pata t" style="transform-origin:74px 86px;--d:-0.62s"><path d="M62 80C63 96 69 104 70 116L78 117C80 104 86 94 85 80Z"/><g class="cana t" style="transform-origin:74px 115px;--d:-0.62s"><path d="M69.5 113L71.5 136L70 144L80 144L77 136L78.5 113Z"/></g></g><g class="pata f" style="transform-origin:158px 90px;--d:-0.62s"><path d="M149.5 84C150.5 100 153 108 154 120L162 121C164 108 166.5 98 165.5 84Z"/><g class="cana f" style="transform-origin:158px 119px;--d:-0.62s"><path d="M153.5 117L155.5 140L154 148L164 148L161 140L162.5 117Z"/></g></g><path d="M112 62C108 44 116 22 130 14C138 10 146 16 144 24C142 34 134 44 134 56L146 74L150 92L158 95L157 100L142 99L132 80L112 72Z"/><circle cx="144" cy="4" r="9"/><path d="M130 18C138 12 142 4 146 -14L151 -34L156 -33L153 -12C150 6 146 18 138 28Z"/><path d="M140 26C150 38 160 42 172 40L172 45C156 48 144 42 134 32Z"/><g class="lazo"><ellipse cx="170" cy="-38" rx="44" ry="9"/><path d="M153 -34C150 -20 152 0 160 40"/></g></g></svg><span class="polvo" aria-hidden="true"><i></i><i></i><i></i></span><svg class="caballo b" viewBox="0 -50 240 215"><g class="cuerpo"><g class="pata t" style="transform-origin:80px 88px;--d:-0.53s"><path d="M69 82C70 98 75 106 76 118L84 119C86 106 91 96 90 82Z"/><g class="cana t" style="transform-origin:80px 117px;--d:-0.53s"><path d="M75.5 115L77.5 138L76 146L86 146L83 138L84.5 115Z"/></g></g><g class="pata f" style="transform-origin:152px 90px;--d:-0.54s"><path d="M144 84C145 100 147 108 148 120L156 121C158 108 160 98 159 84Z"/><g class="cana f" style="transform-origin:152px 119px;--d:-0.54s"><path d="M147.5 117L149.5 140L148 148L158 148L155 140L156.5 117Z"/></g></g><g class="cola"><path d="M64 66C50 54 34 58 22 70C14 78 6 78 -2 74C6 88 22 90 32 82C42 74 52 76 64 80Z"/></g><path d="M58 80C56 62 74 56 90 59C108 63 126 64 142 56C156 48 166 32 180 21L181 8L190 18C198 21 206 31 215 41C219 46 217 52 211 53C205 54 198 49 190 49C182 60 180 76 172 88C164 100 148 102 134 101C118 100 104 95 92 100C76 104 60 98 58 80Z"/><path d="M184 15C172 14 160 22 154 32C146 32 140 38 136 46C130 46 124 50 120 56C136 62 152 54 160 44C168 34 178 28 184 15Z"/><g class="pata t" style="transform-origin:74px 86px;--d:-0.62s"><path d="M62 80C63 96 69 104 70 116L78 117C80 104 86 94 85 80Z"/><g class="cana t" style="transform-origin:74px 115px;--d:-0.62s"><path d="M69.5 113L71.5 136L70 144L80 144L77 136L78.5 113Z"/></g></g><g class="pata f" style="transform-origin:158px 90px;--d:-0.62s"><path d="M149.5 84C150.5 100 153 108 154 120L162 121C164 108 166.5 98 165.5 84Z"/><g class="cana f" style="transform-origin:158px 119px;--d:-0.62s"><path d="M153.5 117L155.5 140L154 148L164 148L161 140L162.5 117Z"/></g></g></g></svg><svg class="caballo c" viewBox="0 -50 240 215"><g class="cuerpo"><g class="pata t" style="transform-origin:80px 88px;--d:-0.53s"><path d="M69 82C70 98 75 106 76 118L84 119C86 106 91 96 90 82Z"/><g class="cana t" style="transform-origin:80px 117px;--d:-0.53s"><path d="M75.5 115L77.5 138L76 146L86 146L83 138L84.5 115Z"/></g></g><g class="pata f" style="transform-origin:152px 90px;--d:-0.54s"><path d="M144 84C145 100 147 108 148 120L156 121C158 108 160 98 159 84Z"/><g class="cana f" style="transform-origin:152px 119px;--d:-0.54s"><path d="M147.5 117L149.5 140L148 148L158 148L155 140L156.5 117Z"/></g></g><g class="cola"><path d="M64 66C50 54 34 58 22 70C14 78 6 78 -2 74C6 88 22 90 32 82C42 74 52 76 64 80Z"/></g><path d="M58 80C56 62 74 56 90 59C108 63 126 64 142 56C156 48 166 32 180 21L181 8L190 18C198 21 206 31 215 41C219 46 217 52 211 53C205 54 198 49 190 49C182 60 180 76 172 88C164 100 148 102 134 101C118 100 104 95 92 100C76 104 60 98 58 80Z"/><path d="M184 15C172 14 160 22 154 32C146 32 140 38 136 46C130 46 124 50 120 56C136 62 152 54 160 44C168 34 178 28 184 15Z"/><g class="pata t" style="transform-origin:74px 86px;--d:-0.62s"><path d="M62 80C63 96 69 104 70 116L78 117C80 104 86 94 85 80Z"/><g class="cana t" style="transform-origin:74px 115px;--d:-0.62s"><path d="M69.5 113L71.5 136L70 144L80 144L77 136L78.5 113Z"/></g></g><g class="pata f" style="transform-origin:158px 90px;--d:-0.62s"><path d="M149.5 84C150.5 100 153 108 154 120L162 121C164 108 166.5 98 165.5 84Z"/><g class="cana f" style="transform-origin:158px 119px;--d:-0.62s"><path d="M153.5 117L155.5 140L154 148L164 148L161 140L162.5 117Z"/></g></g></g></svg></div>
-    <div class="llano-texto">
-      <h2 id="tituloEnv">Envíos a nivel nacional</h2>
-      <p>Tu par sale de Tame, Arauca, y llega a cualquier ciudad de Colombia por <strong>Inter Rapidísimo</strong>.</p>
-      <a class="btn btn-noche" data-wa="Hola Terra Sabana, quiero cotizar un envío por Inter Rapidísimo a mi ciudad." href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener">Cotizar envío a mi ciudad</a>
-    </div>
-  </section>
-  <div class="cinta ciudades anima" role="region" aria-label="Enviamos a toda Colombia"><ul><li>Bogotá</li><li>Medellín</li><li>Cali</li><li>Villavicencio</li><li>Yopal</li><li>Arauca</li><li>Bucaramanga</li><li>Cúcuta</li><li>Barranquilla</li><li>Cartagena</li><li>Santa Marta</li><li>Montería</li><li>Valledupar</li><li>Pereira</li><li>Manizales</li><li>Ibagué</li><li>Neiva</li><li>Pasto</li><li>Tunja</li><li>Popayán</li></ul><ul aria-hidden="true"><li>Bogotá</li><li>Medellín</li><li>Cali</li><li>Villavicencio</li><li>Yopal</li><li>Arauca</li><li>Bucaramanga</li><li>Cúcuta</li><li>Barranquilla</li><li>Cartagena</li><li>Santa Marta</li><li>Montería</li><li>Valledupar</li><li>Pereira</li><li>Manizales</li><li>Ibagué</li><li>Neiva</li><li>Pasto</li><li>Tunja</li><li>Popayán</li></ul></div>
 
   <!-- ================== CATÁLOGO ================== -->
   <section class="banda" id="catalogo" aria-labelledby="tituloCat">
@@ -782,16 +726,9 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
       </div>
     </div>
     <div class="guias">
-      <div class="guia rev">
-        <h3>Suela</h3>
-        <figure><img src="img/guia-suelas.webp" width="1100" height="821" loading="lazy" decoding="async" alt="Comparación entre la Suela Tres Tornillos y la Suela Atena"></figure>
-        <div class="opciones" id="matSuelas" role="radiogroup" aria-label="Suela"></div>
-      </div>
-      <div class="guia rev">
-        <h3>Cierre</h3>
-        <figure><img src="img/guia-cierre.webp" width="800" height="1433" loading="lazy" decoding="async" alt="Comparación entre cierre con orejita y cierre sin orejita"></figure>
-        <div class="opciones" id="matCierres" role="radiogroup" aria-label="Cierre"></div>
-      </div>
+      <div class="guia rev"><h3>Suela</h3><div id="matSuelas"></div></div>
+      <div class="guia rev"><h3>Cierre</h3><div id="matCierres"></div></div>
+      <div class="guia rev"><h3>Horma</h3><div id="matHormas"></div></div>
     </div>
     <div class="usar">
       <a class="btn btn-cuero" href="#catalogo">Elegir modelo</a>
@@ -818,6 +755,20 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
       <li><h3>Envía por WhatsApp</h3><p>El pedido se escribe solo, con el total y el anticipo. Tú solo lo envías.</p></li>
       <li><h3>Lo hacemos y sale</h3><p>En 8 a 10 días hábiles está listo y lo despachamos por Inter Rapidísimo.</p></li>
     </ol>
+  </section>
+
+  <!-- ================== ENVÍOS NACIONALES ================== -->
+  <section class="envios" id="envios" aria-labelledby="tituloEnv">
+    <div class="banda">
+      <div class="envios-txt">
+        <h2 id="tituloEnv">Envíos a nivel nacional</h2>
+        <p>Despachamos por <strong>Inter Rapidísimo</strong> desde Tame, Arauca, a toda Colombia. Toca tu ciudad.</p>
+        <div class="ciudades" id="ciudades" role="group" aria-label="Ciudades"><button class="chip" type="button" data-ciudad="Bogotá" aria-pressed="true">Bogotá</button><button class="chip" type="button" data-ciudad="Medellín" aria-pressed="false">Medellín</button><button class="chip" type="button" data-ciudad="Cali" aria-pressed="false">Cali</button><button class="chip" type="button" data-ciudad="Barranquilla" aria-pressed="false">Barranquilla</button><button class="chip" type="button" data-ciudad="Cartagena" aria-pressed="false">Cartagena</button><button class="chip" type="button" data-ciudad="Bucaramanga" aria-pressed="false">Bucaramanga</button><button class="chip" type="button" data-ciudad="Cúcuta" aria-pressed="false">Cúcuta</button><button class="chip" type="button" data-ciudad="Villavicencio" aria-pressed="false">Villavicencio</button><button class="chip" type="button" data-ciudad="Yopal" aria-pressed="false">Yopal</button><button class="chip" type="button" data-ciudad="Arauca" aria-pressed="false">Arauca</button><button class="chip" type="button" data-ciudad="Santa Marta" aria-pressed="false">Santa Marta</button><button class="chip" type="button" data-ciudad="Montería" aria-pressed="false">Montería</button><button class="chip" type="button" data-ciudad="Valledupar" aria-pressed="false">Valledupar</button><button class="chip" type="button" data-ciudad="Pereira" aria-pressed="false">Pereira</button><button class="chip" type="button" data-ciudad="Manizales" aria-pressed="false">Manizales</button><button class="chip" type="button" data-ciudad="Ibagué" aria-pressed="false">Ibagué</button><button class="chip" type="button" data-ciudad="Neiva" aria-pressed="false">Neiva</button><button class="chip" type="button" data-ciudad="Pasto" aria-pressed="false">Pasto</button><button class="chip" type="button" data-ciudad="Tunja" aria-pressed="false">Tunja</button><button class="chip" type="button" data-ciudad="Popayán" aria-pressed="false">Popayán</button><button class="chip" type="button" data-ciudad="Leticia" aria-pressed="false">Leticia</button></div>
+        <a class="btn btn-lima" id="cotizarEnvio" data-wa="Hola Terra Sabana, quiero cotizar un envío por Inter Rapidísimo a Bogotá." href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener">Cotizar envío a Bogotá</a>
+      </div>
+      <!-- Contorno de Colombia: Natural Earth (dominio público) -->
+      <svg class="colombia" id="mapaEnvios" viewBox="-20 0 540 700" role="img" aria-label="Mapa de Colombia con rutas de envío desde Tame, Arauca"><path class="tierra" d="M315.3 33.7L313.8 34.2L311.9 35.4L306.6 37.3L299.3 39.2L289.6 41.6L287.5 44.2L278.1 60.6L270.2 63.9L267.3 66.3L265.1 69.4L260.4 75.2L258.4 79.5L253.2 89.0L250.3 100.9L249.3 107.6L247.7 117.3L245.4 122.2L242.4 126.8L239.1 131.3L236.2 136.2L233.8 139.9L233.3 141.3L234.5 142.3L240.2 141.3L242.5 140.2L245.7 138.7L247.6 139.5L249.6 143.7L251.8 144.2L253.9 143.7L256.1 144.7L259.0 155.2L261.4 164.1L267.0 169.7L271.3 174.0L272.3 177.9L273.5 183.2L273.6 185.9L272.3 187.5L270.2 190.8L269.6 197.1L269.2 199.1L268.9 205.0L269.2 208.6L270.3 211.4L272.2 213.0L276.1 213.8L279.7 214.8L281.7 219.6L284.6 225.8L287.8 228.4L292.4 230.1L295.5 229.5L303.2 228.4L309.6 228.7L319.3 230.3L322.9 230.3L327.5 229.9L335.6 226.6L338.4 226.1L341.8 226.3L346.5 228.1L349.2 229.4L352.6 230.8L357.3 231.8L360.5 231.7L362.8 231.6L364.2 232.2L371.9 241.8L378.5 250.1L384.2 257.1L390.4 264.5L390.9 265.0L393.7 264.1L395.6 264.5L397.3 266.0L400.2 265.4L404.4 262.6L410.4 262.0L418.5 263.7L429.2 263.7L442.3 262.0L450.5 260.3L453.6 258.3L459.0 258.5L465.3 260.3L468.8 262.7L469.2 265.2L470.5 269.0L469.1 272.8L465.0 276.7L462.7 281.8L462.3 287.8L460.3 292.2L456.5 295.2L454.9 299.4L455.8 305.0L455.4 313.1L453.8 323.8L453.8 330.2L455.4 332.3L456.2 335.3L456.1 339.2L456.7 342.6L458.7 347.1L461.6 356.1L463.9 359.9L465.9 361.4L468.0 363.0L474.1 372.2L475.5 374.2L475.1 375.9L474.5 377.1L473.8 377.9L467.5 383.3L454.7 395.2L453.5 396.8L453.6 399.2L457.4 397.6L461.3 398.9L463.3 399.2L464.2 400.2L465.3 403.4L466.6 403.9L468.5 405.3L472.4 408.7L475.5 412.2L477.8 413.9L479.6 415.5L480.1 417.8L479.4 420.1L481.4 425.5L482.7 427.1L483.5 429.2L482.7 431.2L484.5 433.6L486.2 438.3L488.5 444.1L488.8 447.3L489.6 448.7L490.8 453.0L492.7 457.1L492.2 459.8L493.0 462.5L485.3 464.4L484.7 464.1L484.3 463.0L484.5 455.4L484.5 446.7L483.2 443.2L479.7 437.5L475.2 429.9L473.9 427.8L471.9 426.5L469.6 426.4L468.0 426.9L465.7 428.3L463.6 429.8L459.5 434.3L455.4 439.7L452.9 440.8L450.6 441.3L448.5 441.2L446.7 439.7L444.9 436.9L442.8 433.0L440.3 431.7L439.2 432.9L438.4 435.2L437.8 437.4L439.5 440.3L441.0 442.5L438.4 442.5L430.3 442.5L420.8 442.5L411.5 442.5L403.1 442.5L395.2 442.5L392.2 442.2L389.1 441.0L386.3 440.4L384.8 440.4L381.9 441.7L378.5 441.9L376.0 443.1L374.0 442.9L374.0 449.6L374.0 459.0L373.9 469.1L376.0 468.3L377.9 468.4L379.3 469.1L383.2 468.5L385.2 468.8L387.3 469.1L389.1 469.2L390.3 469.9L391.9 469.8L393.6 468.9L395.5 469.5L397.6 470.9L399.1 473.0L400.2 475.6L401.5 477.0L401.4 479.5L401.4 481.4L400.9 483.1L401.5 484.2L401.8 485.3L401.8 485.9L401.1 486.2L399.5 486.4L397.8 486.6L396.6 486.5L395.8 485.5L394.9 485.4L393.6 485.5L392.3 484.9L391.1 483.7L389.1 482.4L387.0 483.0L385.4 483.6L383.8 484.4L382.5 485.2L381.1 485.0L379.2 485.6L377.8 486.6L375.7 487.3L373.6 487.7L371.0 488.1L368.5 488.2L365.8 488.5L365.7 493.8L365.4 504.2L365.2 511.1L365.2 517.4L366.2 519.7L371.1 524.6L374.9 527.2L378.0 530.0L381.4 531.2L382.7 532.4L383.5 534.1L383.9 536.0L384.4 537.6L383.9 539.3L383.2 540.9L383.5 542.6L384.7 543.9L385.0 545.6L385.8 547.2L386.3 548.8L387.3 549.9L388.4 550.8L390.0 552.1L390.3 553.3L390.0 554.7L390.0 555.8L391.6 558.2L392.0 560.0L391.3 562.0L390.6 569.1L388.8 577.2L387.7 583.4L386.0 593.4L383.8 605.0L381.2 619.3L378.8 633.4L376.2 647.0L374.0 659.3L371.6 672.9L370.1 681.1L369.4 682.5L367.2 679.6L364.2 676.8L361.3 675.0L360.0 672.8L358.5 668.3L356.0 666.7L354.4 665.6L352.8 665.7L351.1 667.0L348.5 667.7L346.8 667.7L339.7 664.5L338.6 664.2L343.2 657.1L351.3 644.4L356.4 636.2L362.1 627.2L365.1 622.7L365.4 621.8L365.4 620.7L364.2 619.0L361.3 618.2L358.2 616.9L356.2 614.7L353.4 613.7L351.3 612.2L347.4 610.6L344.9 609.2L342.0 608.8L339.7 606.2L331.4 601.2L329.2 600.8L326.9 601.5L323.5 602.3L320.2 605.0L316.0 605.9L312.1 605.9L310.1 604.3L308.2 603.6L305.6 601.5L301.1 599.7L297.8 598.5L295.8 599.1L293.4 601.6L290.6 604.1L288.6 605.6L285.9 605.5L282.6 607.8L279.3 608.5L275.9 608.9L272.2 609.7L268.0 608.3L264.6 607.1L263.0 606.6L261.5 606.9L259.4 608.2L255.5 608.8L252.5 608.9L250.3 608.3L248.4 606.1L245.3 605.0L241.8 603.6L241.1 600.8L241.5 598.7L243.0 595.7L242.3 592.5L240.8 587.6L240.1 585.6L239.1 583.8L237.4 583.2L234.0 583.7L230.4 581.8L228.1 580.1L227.0 577.8L228.3 573.8L227.1 570.2L225.0 568.3L223.5 564.9L221.4 562.2L218.6 560.8L215.8 560.9L213.5 560.1L210.9 557.2L208.6 556.1L205.8 553.3L200.8 552.0L198.2 550.9L196.6 549.2L194.6 546.1L194.9 544.4L193.9 542.7L193.0 539.7L191.3 535.2L189.4 532.7L187.4 530.7L185.8 529.1L183.4 526.8L180.3 525.3L177.7 523.8L176.7 521.6L175.9 519.9L174.6 520.0L172.4 519.8L170.3 519.4L167.8 518.1L165.8 516.5L162.5 513.8L160.6 513.5L159.0 513.5L156.6 516.1L149.4 513.3L143.3 509.3L137.0 508.2L132.8 505.7L129.1 501.9L126.9 499.2L125.3 497.9L117.1 494.1L115.5 493.7L112.5 495.5L111.5 496.5L111.2 499.5L110.9 501.3L108.2 502.3L103.9 502.1L100.8 501.0L98.8 500.9L98.4 501.7L97.2 502.1L94.8 501.9L91.2 501.0L87.9 499.9L83.4 497.5L81.4 497.8L76.4 497.3L72.2 495.9L71.0 494.7L69.3 486.2L68.7 485.5L67.0 485.2L64.0 484.0L62.1 482.7L61.1 480.3L59.9 478.1L54.8 478.6L46.6 475.6L40.8 472.7L35.5 469.7L27.5 463.5L24.5 462.0L20.8 460.1L18.5 457.1L14.9 454.0L13.6 453.2L12.4 450.4L7.0 446.4L9.7 441.2L16.3 437.3L25.0 440.4L26.0 434.3L22.8 429.0L23.4 418.9L24.4 416.8L26.7 414.1L29.6 412.3L31.3 411.7L34.3 412.7L36.2 410.6L43.2 411.5L45.4 410.7L46.8 409.3L48.6 408.3L50.7 405.9L52.0 403.1L53.0 401.9L55.5 402.4L55.6 401.1L56.9 399.5L61.2 395.8L61.1 394.2L59.9 390.6L60.2 389.3L62.7 388.9L65.7 387.8L67.1 384.5L69.2 381.5L71.3 377.1L73.8 376.8L75.1 371.8L78.2 367.3L84.9 354.1L83.0 354.4L81.4 356.2L79.5 356.0L77.5 354.9L78.1 349.0L76.9 348.3L73.6 352.8L70.9 348.1L70.6 345.3L71.8 342.5L71.6 340.7L67.1 342.1L67.4 340.3L70.2 338.5L71.5 336.6L73.9 334.6L74.9 331.5L75.5 326.7L76.5 321.5L75.8 319.0L74.5 316.8L73.3 307.2L73.6 301.6L73.0 297.3L71.9 293.5L66.6 288.7L75.1 283.1L78.1 278.9L74.2 270.2L69.2 262.9L69.0 258.5L70.5 259.1L72.0 258.9L73.6 249.7L73.2 246.8L70.5 242.2L67.0 242.1L64.0 236.3L62.1 234.9L60.8 231.3L55.9 224.2L52.0 220.5L54.9 211.9L57.4 210.2L58.2 208.1L57.2 202.8L57.5 201.6L58.1 201.0L58.6 201.1L59.8 201.9L61.7 204.2L63.3 207.0L64.6 207.8L66.4 206.9L73.9 201.3L73.5 199.5L74.2 196.0L76.6 193.1L79.4 192.1L80.1 190.5L79.5 188.1L76.6 181.8L74.2 178.6L72.6 175.3L71.8 172.2L68.9 169.3L70.0 166.6L72.3 163.4L73.0 162.9L74.2 163.7L77.5 169.5L82.8 173.2L88.3 179.3L90.6 183.5L92.3 184.2L93.9 185.8L93.2 186.9L91.5 188.1L91.0 190.5L92.2 191.9L93.4 192.7L96.5 192.1L98.2 189.3L97.1 176.9L95.2 170.7L93.1 168.8L91.2 166.3L92.5 164.4L95.9 163.6L100.4 161.4L117.0 149.5L122.6 138.4L126.9 134.3L131.8 131.8L137.7 132.4L142.5 131.0L143.9 127.4L142.6 122.6L140.7 119.7L142.5 115.5L144.3 109.1L144.2 103.8L146.5 100.6L145.6 99.3L142.3 101.9L139.7 103.0L141.2 100.9L145.9 95.6L148.2 87.5L150.1 84.2L156.7 79.5L158.2 77.3L163.0 73.8L171.1 66.2L174.3 64.1L189.8 68.9L194.7 68.7L193.9 69.6L191.6 69.8L188.3 71.2L187.4 74.0L189.5 77.1L192.0 78.0L194.0 76.0L196.0 70.4L199.2 64.2L200.1 57.8L202.2 55.6L205.7 54.8L211.6 56.1L216.2 57.4L220.9 57.6L235.5 56.6L259.1 39.8L270.2 36.2L277.0 32.7L281.4 25.8L282.6 20.6L285.7 18.6L289.2 18.6L290.8 17.4L291.2 15.8L299.4 11.3L304.2 10.7L308.2 10.8L317.6 14.7L321.7 21.6L322.5 26.3L316.7 31.5L315.3 33.7Z"/><path class="ruta on" data-ruta="Bogotá" pathLength="1" d="M299 251Q252 252 205 322"/><path class="ruta" data-ruta="Medellín" pathLength="1" d="M299 251Q222 208 145 260"/><path class="ruta" data-ruta="Cali" pathLength="1" d="M299 251Q203 256 107 373"/><path class="ruta" data-ruta="Barranquilla" pathLength="1" d="M299 251Q237 119 176 69"/><path class="ruta" data-ruta="Cartagena" pathLength="1" d="M299 251Q223 125 148 93"/><path class="ruta" data-ruta="Bucaramanga" pathLength="1" d="M299 251Q271 212 243 225"/><path class="ruta" data-ruta="Cúcuta" pathLength="1" d="M299 251Q283 202 268 193"/><path class="ruta" data-ruta="Villavicencio" pathLength="1" d="M299 251Q261 268 223 345"/><path class="ruta" data-ruta="Yopal" pathLength="1" d="M299 251Q285 254 272 297"/><path class="ruta" data-ruta="Arauca" pathLength="1" d="M299 251Q318 216 338 226"/><path class="ruta" data-ruta="Santa Marta" pathLength="1" d="M299 251Q249 119 200 59"/><path class="ruta" data-ruta="Montería" pathLength="1" d="M299 251Q216 155 133 159"/><path class="ruta" data-ruta="Valledupar" pathLength="1" d="M299 251Q268 143 238 90"/><path class="ruta" data-ruta="Pereira" pathLength="1" d="M299 251Q220 236 140 318"/><path class="ruta" data-ruta="Manizales" pathLength="1" d="M299 251Q223 232 147 307"/><path class="ruta" data-ruta="Ibagué" pathLength="1" d="M299 251Q229 247 159 333"/><path class="ruta" data-ruta="Neiva" pathLength="1" d="M299 251Q228 277 157 394"/><path class="ruta" data-ruta="Pasto" pathLength="1" d="M299 251Q188 294 77 463"/><path class="ruta" data-ruta="Tunja" pathLength="1" d="M299 251Q266 242 234 289"/><path class="ruta" data-ruta="Popayán" pathLength="1" d="M299 251Q201 276 104 413"/><path class="ruta" data-ruta="Leticia" pathLength="1" d="M299 251Q335 437 370 681"/><circle data-punto="Bogotá" cx="205" cy="322" r="5"/><circle data-punto="Medellín" cx="145" cy="260" r="5"/><circle data-punto="Cali" cx="107" cy="373" r="5"/><circle data-punto="Barranquilla" cx="176" cy="69" r="5"/><circle data-punto="Cartagena" cx="148" cy="93" r="5"/><circle data-punto="Bucaramanga" cx="243" cy="225" r="5"/><circle data-punto="Cúcuta" cx="268" cy="193" r="5"/><circle data-punto="Villavicencio" cx="223" cy="345" r="5"/><circle data-punto="Yopal" cx="272" cy="297" r="5"/><circle data-punto="Arauca" cx="338" cy="226" r="5"/><circle data-punto="Santa Marta" cx="200" cy="59" r="5"/><circle data-punto="Montería" cx="133" cy="159" r="5"/><circle data-punto="Valledupar" cx="238" cy="90" r="5"/><circle data-punto="Pereira" cx="140" cy="318" r="5"/><circle data-punto="Manizales" cx="147" cy="307" r="5"/><circle data-punto="Ibagué" cx="159" cy="333" r="5"/><circle data-punto="Neiva" cx="157" cy="394" r="5"/><circle data-punto="Pasto" cx="77" cy="463" r="5"/><circle data-punto="Tunja" cx="234" cy="289" r="5"/><circle data-punto="Popayán" cx="104" cy="413" r="5"/><circle data-punto="Leticia" cx="370" cy="681" r="5"/><circle class="origen" cx="299" cy="251" r="11"/><text x="317" y="283">Tame</text><text id="mapaCiudad"></text></svg>
+    </div>
   </section>
 
   <!-- ================== UBICACIÓN Y TIKTOK ================== -->
@@ -1050,16 +1001,21 @@ const CUEROS = [
   { nombre: 'Cuero Negro', hex: '#232221', nota: 'Negro azabache · Brillo satinado', img: 'img/cuero-negro.webp' }
 ];
 const SUELAS = [
-  { nombre: 'Suela Tres Tornillos', nota: 'Dentada y robusta' },
-  { nombre: 'Suela Atena', nota: 'Bloque tradicional y formal' },
+  { nombre: 'Suela Tres Tornillos', nota: 'Dentada y robusta', img: 'img/suela-tres-tornillos.webp' },
+  { nombre: 'Suela Atena', nota: 'Bloque tradicional y formal', img: 'img/suela-atena.webp' },
   { nombre: 'Suela Crepé', nota: 'Exclusiva para cotizas' }
 ];
 const CIERRES = [
-  { nombre: 'Con orejita', nota: 'Mayor protección y ajuste' },
-  { nombre: 'Sin orejita', nota: 'Estilo clásico y limpio' },
-  { nombre: 'Sin cierre lateral', nota: 'Solo cordón o elástico según modelo' }
+  { nombre: 'Con orejita', nota: 'Mayor protección y ajuste', img: 'img/cierre-con-orejita.webp' },
+  { nombre: 'Sin orejita', nota: 'Estilo clásico y limpio', img: 'img/cierre-sin-orejita.webp' },
+  { nombre: 'Sin cierre lateral', nota: 'Solo cordón o elástico según modelo', img: 'img/sin-cierre-lateral.webp' }
 ];
-const HORMAS = ['Horma normal', 'Pie ancho / empeine alto', 'Pie delgado / ajustada'];
+/* ancho: proporción del dibujo del pie dentro de la bota */
+const HORMAS = [
+  { nombre: 'Horma normal', nota: 'La medida de siempre para tu talla', ancho: 1 },
+  { nombre: 'Pie ancho / empeine alto', nota: 'Más espacio a los lados y arriba', ancho: 1.2 },
+  { nombre: 'Pie delgado / ajustada', nota: 'Más recogida para que no te baile', ancho: .82 }
+];
 const TALLAS = { min: 18, max: 44, inicial: 40 };
 const HILOS = [
   ['Dorado', '#e2aa36'], ['Blanco', '#ffffff'], ['Negro', '#181818'], ['Rosa', '#f48fb1'], ['Fucsia', '#e91e63'],
@@ -1169,6 +1125,31 @@ const muestra = (name, nombre, hex, marcado) =>
   `<label class="opcion" title="${esc(nombre)}" style="--tono:${hex}"><input type="radio" name="${name}" value="${esc(nombre)}" aria-label="${esc(nombre)}"${marcado ? ' checked' : ''}><span></span></label>`;
 /* Cueros con textura real y nombre visible */
 const cuerosHTML = (name, elegido) => `<div class="pieles">${CUEROS.map(c => `<label class="opcion piel" style="--tono:${c.hex}"><input type="radio" name="${name}" value="${esc(c.nombre)}"${c.nombre === elegido ? ' checked' : ''}><span><i><img src="${c.img}" data-tipo="cuero" width="120" height="120" alt="" decoding="async"></i>${esc(c.nombre.replace('Cuero ', ''))}</span></label>`).join('')}</div>`;
+/* Suela, cierre y horma: la imagen grande cambia con la opción que se toca */
+const hormaSVG = a => `<svg viewBox="0 0 320 200" role="img" aria-hidden="true"><g transform="translate(160 100)">
+  <g class="horma-pie" style="transform:scaleY(${a})"><path class="bota" d="M-128 0C-128-32-104-40-76-37C-40-33-14-34 20-44C62-56 128-48 130-4C132 38 78 52 34 47C0 43-34 34-72 37C-104 40-128 32-128 0Z"/></g>
+  <g class="horma-pie" style="transform:scaleY(${a})"><path class="pie-f" d="M-112 0C-112-22-94-28-72-26C-38-23-10-22 18-32C46-41 74-39 84-26C92-12 92 14 84 26C70 38 40 38 14 32C-14 25-40 23-72 26C-94 28-112 22-112 0Z"/><ellipse class="pie-f" cx="101" cy="-20" rx="14" ry="11"/><ellipse class="pie-f" cx="103" cy="0" rx="9" ry="7"/><ellipse class="pie-f" cx="98" cy="14" rx="8" ry="6"/><ellipse class="pie-f" cx="90" cy="26" rx="7" ry="5.5"/><ellipse class="pie-f" cx="79" cy="35" rx="6" ry="5"/></g>
+  </g></svg>`;
+const opFoto = o => o.ancho ? hormaSVG(o.ancho) : o.img ? `<img src="${o.img}" width="760" height="475" alt="${esc(o.nombre)}" decoding="async">` : '<p>Pide la foto por WhatsApp</p>';
+const LISTAS = { suela: SUELAS, cierre: CIERRES, horma: HORMAS };
+const grupoFoto = (name, tipo, lista, elegido) => {
+  const o = lista.find(x => x.nombre === elegido) || lista[0];
+  return `<div class="grupo con-foto" data-tipo="${tipo}" role="radiogroup" aria-label="${tipo}">
+    <figure class="vista-op"><div class="vista-img">${opFoto(o)}</div><figcaption><b>${esc(o.nombre)}</b><span>${esc(o.nota)}</span></figcaption></figure>
+    <div class="minis">${lista.map(x => `<label class="opcion mini"><input type="radio" name="${name}" value="${esc(x.nombre)}"${x.nombre === elegido ? ' checked' : ''}><span><i>${opFoto(x)}</i>${esc(x.nombre.replace(/^Suela /, '').replace('Horma normal', 'Normal').replace(/ \/.*/, ''))}</span></label>`).join('')}</div></div>`;
+};
+document.addEventListener('change', e => {
+  const g = e.target.closest?.('.con-foto');
+  if (!g) return;
+  const o = LISTAS[g.dataset.tipo].find(x => x.nombre === e.target.value), v = $('.vista-img', g), pies = v.querySelectorAll('.horma-pie');
+  if (o.ancho && pies.length) pies.forEach(p => { p.style.transform = `scaleY(${o.ancho})`; });   /* el pie se ensancha o recoge a la vista */
+  else {
+    v.innerHTML = opFoto(o);
+    if (!quieto) v.firstElementChild.animate([{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  $('figcaption b', g).textContent = o.nombre; $('figcaption span', g).textContent = o.nota;
+  vibrar();
+});
 /* Etiqueta y muestra ampliada que acompañan a la foto grande */
 function mostrarCuero(caja, p, nombre) {
   const c = CUEROS.find(x => x.nombre === nombre), hay = !!p.fotos?.[nombre] || nombre === p.cuero;
@@ -1286,8 +1267,9 @@ $('#limpiar').addEventListener('click', () => { $('#buscar').value = ''; categor
    ================================================================== */
 function pintarMateriales() {
   $('#matCueros').innerHTML = CUEROS.map(c => muestra('mat-cuero', c.nombre, c.hex, c.nombre === 'Cuero Coñac')).join('');
-  $('#matSuelas').innerHTML = SUELAS.map(s => opcion('mat-suela', s.nombre, false, s.nombre, s.nota)).join('');
-  $('#matCierres').innerHTML = CIERRES.map(s => opcion('mat-cierre', s.nombre, false, s.nombre, s.nota)).join('');
+  $('#matSuelas').innerHTML = grupoFoto('mat-suela', 'suela', SUELAS, '');
+  $('#matCierres').innerHTML = grupoFoto('mat-cierre', 'cierre', CIERRES, '');
+  $('#matHormas').innerHTML = grupoFoto('mat-horma', 'horma', HORMAS, '');
   $('#materiales').addEventListener('change', e => {
     const tipo = e.target.name.replace('mat-', '');
     estado.gustos[tipo] = e.target.value;
@@ -1315,7 +1297,7 @@ function abrirPedido(id, previo = {}) {
     cuero: valido(CUEROS, previo.cuero, g.cuero, p.cuero),
     suela: valido(suelas, previo.suela, g.suela),
     cierre: valido(cierres, previo.cierre, g.cierre, p.cierre),
-    horma: previo.horma || HORMAS[0],
+    horma: previo.horma || g.horma || HORMAS[0].nombre,
     custom: p.siempreCustom || !!previo.custom,
     nota: previo.nota || '', cant: previo.cant || 1
   };
@@ -1343,12 +1325,9 @@ function abrirPedido(id, previo = {}) {
       ${p.estudio ? `<p class="aviso" id="pedDiseno"></p><button class="btn" type="button" data-accion="estudio" id="pedEstudio"></button>` : ''}
       <label class="campo">¿Qué quieres personalizar?<textarea name="nota" maxlength="220" placeholder="Nombre, hierro, colores de hilo">${esc(s.nota)}</textarea></label>
     </div>
-    <details>
-      <summary>Suela, cierre y horma<span id="pedDetalle"></span></summary>
-      <div class="grupo" role="radiogroup" aria-label="Suela"><p class="titulo">Suela</p><div class="opciones">${suelas.map(o => opcion('suela', o.nombre, o.nombre === s.suela, o.nombre, o.nota)).join('')}</div></div>
-      <div class="grupo" role="radiogroup" aria-label="Cierre"><p class="titulo">Cierre</p><div class="opciones">${cierres.map(o => opcion('cierre', o.nombre, o.nombre === s.cierre, o.nombre, o.nota)).join('')}</div></div>
-      <div class="grupo" role="radiogroup" aria-label="Horma"><p class="titulo">Horma</p><div class="opciones">${HORMAS.map(h => opcion('horma', h, h === s.horma)).join('')}</div></div>
-    </details>
+    <div class="grupo"><p class="titulo">Suela</p>${grupoFoto('suela', 'suela', suelas, s.suela)}</div>
+    <div class="grupo"><p class="titulo">Cierre</p>${grupoFoto('cierre', 'cierre', cierres, s.cierre)}</div>
+    <div class="grupo"><p class="titulo">Horma</p>${grupoFoto('horma', 'horma', HORMAS, s.horma)}</div>
     <p class="suave" style="font-size:15px">${esc(p.desc)}</p>
     <div class="fila"><strong>Cantidad de pares</strong>${pasoHTML(s.cant, 'name="cant"')}</div>
     <div id="pedPago"></div>
@@ -1377,7 +1356,6 @@ function actualizarPedido() {
   const i = leerPedido(), p = estado.actual, form = $('#formPedido');
   const c = calcular([i], form.elements.pago?.value);
   if ($('.lupa', $('#pedCuerpo'))?.dataset.c !== i.cuero) mostrarCuero($('#pedCuerpo .visor'), p, i.cuero);
-  $('#pedDetalle').textContent = [i.suela, i.cierre, i.horma].join(' · ');
   $('#zonaCustom').hidden = !i.custom;
   if (p.estudio) {
     $('#pedDiseno').textContent = estado.diseno || 'Prueba tu logo sobre la bota o envíalo después por WhatsApp.';
@@ -1556,17 +1534,17 @@ $('#formCarrito').addEventListener('submit', e => {
 function rotularTema() {
   const oscuro = document.documentElement.dataset.tema === 'nocturno';
   $('#btnTema').setAttribute('aria-label', oscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
-  $('meta[name="theme-color"]').content = oscuro ? '#150e0a' : '#f6efe4';
+  $('meta[name="theme-color"]').content = oscuro ? '#030407' : '#f3f6fc';
 }
 $('#btnTema').addEventListener('click', () => {
   const r = document.documentElement, b = $('#btnTema').getBoundingClientRect();
   const x = b.left + b.width / 2, y = b.top + b.height / 2;
-  transicion(() => { r.dataset.tema = r.dataset.tema === 'nocturno' ? 'crema' : 'nocturno'; guardarTema(); })?.ready.then(() =>
+  transicion(() => { r.dataset.tema = r.dataset.tema === 'nocturno' ? 'claro' : 'nocturno'; guardarTema(); })?.ready.then(() =>
     r.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(innerWidth, innerHeight)}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' }), () => {});
 });
 function guardarTema() {
   const r = document.documentElement;
-  try { localStorage.setItem('ts-tema', r.dataset.tema); } catch (e) {}
+  try { localStorage.setItem('ts-tema-2', r.dataset.tema); } catch (e) {}
   rotularTema();
 }
 
@@ -1819,7 +1797,7 @@ function crearEstudio() {
     if (!hayDiseno()) { avisar('Primero elige una figura, sube tu logo o escribe un texto'); return; }
     const foto = $('#estFoto'), cv = document.createElement('canvas'); cv.width = cv.height = 1080;
     const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
-    ctx.fillStyle = '#f4f1ee'; ctx.fillRect(0, 0, 1080, 1080);
+    ctx.fillStyle = '#f1f4fa'; ctx.fillRect(0, 0, 1080, 1080);
     try {
       const nw = foto.naturalWidth, nh = foto.naturalHeight, lado = Math.min(nw, nh), ox = (nw - lado) / 2, oy = (nh - lado) / 2;
       ctx.drawImage(foto, ox, oy + lado * ENCUADRE.y, lado * ENCUADRE.lado, lado * ENCUADRE.lado, 0, 0, 1080, 1080);
@@ -1877,6 +1855,24 @@ if ('IntersectionObserver' in window) {
   const vista = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('activa', x.isIntersecting)));
   document.querySelectorAll('.anima').forEach(x => vista.observe(x));
 }
+
+/* Mapa de envíos: ilumina la ruta de la ciudad elegida */
+function verRuta(n) {
+  const m = $('#mapaEnvios'), t = $('#mapaCiudad');
+  m.querySelectorAll('.on').forEach(x => x.classList.remove('on'));
+  m.querySelectorAll('.on-c').forEach(x => { x.classList.remove('on-c'); x.setAttribute('r', 5); });
+  const ruta = $(`[data-ruta="${n}"]`, m), p = $(`[data-punto="${n}"]`, m), x = +p.getAttribute('cx'), y = +p.getAttribute('cy');
+  ruta.parentNode.insertBefore(ruta, $('[data-punto]', m));   /* la ruta activa queda encima */
+  ruta.classList.add('on'); p.classList.add('on-c'); p.setAttribute('r', 10);
+  t.textContent = n; t.setAttribute('text-anchor', x < 200 ? 'start' : 'end');
+  t.setAttribute('x', x + (x < 200 ? 16 : -16)); t.setAttribute('y', y + (n === 'Arauca' ? -14 : 8));
+  document.querySelectorAll('[data-ciudad]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ciudad === n));
+  const a = $('#cotizarEnvio');
+  a.textContent = `Cotizar envío a ${n}`;
+  a.href = enlaceWA(`Hola Terra Sabana, quiero cotizar un envío por Inter Rapidísimo a ${n}.`);
+}
+$('#ciudades').addEventListener('click', e => { const b = e.target.closest('[data-ciudad]'); if (b) { vibrar(); verRuta(b.dataset.ciudad); } });
+verRuta('Bogotá');
 
 /* Mapa y TikTok pesan mucho: se cargan únicamente si la persona los pide */
 $('#verMapa').addEventListener('click', e => {
