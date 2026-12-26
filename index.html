@@ -427,6 +427,34 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .opcion.piel input:checked + span { background: none; color: inherit; font-weight: 700; }
 .piel input:checked + span i { outline: 3px solid var(--accent-gold); outline-offset: 2px; transform: scale(.94); }
 
+/* Pedido en tres pasos */
+.etapa { display: grid; gap: 22px; grid-auto-rows: max-content; }
+.etapas { list-style: none; margin: 0; padding: 0 20px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.etapas button { width: 100%; min-height: 40px; text-align: left; font-size: 14px; font-weight: 600; color: var(--text-muted); border-top: 4px solid var(--campo); padding-top: 6px; }
+.etapas [aria-current] { color: var(--text-primary); border-color: var(--accent-gold); }
+[data-etapa="1"] :is(.solo-2, .solo-3), [data-etapa="2"] .solo-3, [data-etapa="3"] :is(.solo-2, .solo-12) { display: none; }
+.solo-2 { flex: 0 1 110px !important; }
+.error { color: #ff8a8a; font-size: 14px; font-weight: 600; }
+:root[data-tema="claro"] .error { color: #b3151f; }
+.campo [aria-invalid] { border-color: currentColor; outline: 2px solid #ff6b6b; }
+.dos { align-items: start; }
+.respaldo { display: grid; gap: 8px; font-size: 14px; }
+dialog .foto img { mix-blend-mode: normal; }
+.btn, .chip, .opcion, .icono, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hoja-cuerpo { -webkit-overflow-scrolling: touch; }
+@media (max-width: 699px) {
+  /* Pantalla completa: sin fondo que redibujar y con todo el alto para el formulario */
+  .hoja, .hoja.ancha { inset: var(--vvt, 0px) 0 auto 0; height: var(--vv, 100dvh); max-height: none; border-radius: 0; border: 0; box-shadow: none; }
+  .hoja .hoja-cab { padding-top: calc(10px + env(safe-area-inset-top)); }
+  .hoja-pie { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); gap: 9px; border-top: 1px solid var(--linea); }
+  #dlgPedido .plazo { display: none; } #dlgPedido [data-etapa="3"] .plazo { display: flex; }
+  .hoja-pie .btn { min-height: 50px; font-size: 15px; }
+  .totales { font-size: 14px; } .totales .fila:first-child { font-size: 17px; }
+  .escribiendo .hoja-pie, .escribiendo .etapas { display: none; }
+  .escribiendo .hoja-cuerpo { padding-bottom: 40vh; }
+  .escribiendo .vista { padding-bottom: 6px; } .escribiendo .vista p { display: none; } .escribiendo .vista .escenario { width: 168px; }
+}
+
 /* Suela, cierre y horma con imagen */
 .vista-op { border-radius: 18px; overflow: hidden; background: var(--surface-solid); border: 1px solid var(--linea); }
 .vista-img { aspect-ratio: 16 / 10; overflow: hidden; background: #eef2fa; color: #4a5468; display: grid; place-items: center; }
@@ -846,26 +874,34 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
 
 <!-- ================== MODAL 1 · PEDIDO RÁPIDO ================== -->
 <dialog class="hoja vidrio" id="dlgPedido" aria-labelledby="pedTitulo">
-  <form id="formPedido">
+  <form id="formPedido" novalidate data-etapa="1">
     <div class="hoja-cab">
       <h2 id="pedTitulo"></h2>
       <button class="icono" type="button" data-accion="compartir" aria-label="Compartir este modelo"><svg class="ico"><use href="#i-compartir"/></svg></button>
       <button class="icono" type="button" data-accion="cerrar" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
     </div>
+    <ol class="etapas" aria-label="Pasos del pedido">
+      <li><button type="button" data-ir="1">1. Tu bota</button></li>
+      <li><button type="button" data-ir="2">2. Acabados</button></li>
+      <li><button type="button" data-ir="3">3. Datos</button></li>
+    </ol>
     <div class="hoja-cuerpo" id="pedCuerpo"></div>
     <div class="hoja-pie">
       <div class="totales" id="pedTotales" aria-live="polite"></div>
       <div class="acciones">
-        <button class="btn" type="button" data-accion="agregar">Añadir a cotización</button>
-        <button class="btn btn-wa" type="submit">Enviar pedido</button>
+        <button class="btn solo-2" type="button" data-ir="1">Volver</button>
+        <button class="btn btn-cuero solo-12" type="button" data-ir="mas">Continuar</button>
+        <button class="btn solo-3" type="button" data-accion="agregar">Añadir a cotización</button>
+        <button class="btn btn-wa solo-3" type="submit">Enviar pedido</button>
       </div>
+      <div class="respaldo" hidden></div>
     </div>
   </form>
 </dialog>
 
 <!-- ================== MODAL 2 · COTIZACIÓN MULTIPAR ================== -->
 <dialog class="hoja vidrio" id="dlgCarrito" aria-labelledby="carTitulo">
-  <form id="formCarrito">
+  <form id="formCarrito" novalidate>
     <div class="hoja-cab">
       <h2 id="carTitulo">Tu cotización</h2>
       <button class="icono" type="button" data-accion="cerrar" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
@@ -878,6 +914,7 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
     <div class="hoja-pie" id="carPie">
       <div class="totales" id="carTotales" aria-live="polite"></div>
       <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar cotización por WhatsApp</button>
+      <div class="respaldo" hidden></div>
     </div>
   </form>
 </dialog>
@@ -1093,6 +1130,7 @@ function cambiarFoto(img, src) {
   nueva.src = src;
   (nueva.decode ? nueva.decode() : Promise.resolve()).catch(() => {}).then(() => { if (img.dataset.pide === src) { delete img.dataset.respaldo; img.src = src; } });
 }
+const EN_APP = /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
 const vibrar = () => { try { navigator.vibrate?.(8); } catch (e) {} };
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1111,6 +1149,8 @@ function volarAlCarrito(img) {
 }
 
 function abrirWhatsApp(texto) {
+  /* Dentro de TikTok, Instagram o Facebook las pestañas nuevas se bloquean: se abre ahí mismo */
+  if (EN_APP) { location.href = enlaceWA(texto); return; }
   const a = document.createElement('a');
   a.href = enlaceWA(texto); a.target = '_blank'; a.rel = 'noopener';
   document.body.append(a); a.click(); a.remove();
@@ -1188,7 +1228,7 @@ const pagoHTML = (name, c) => `<div class="grupo">
 const totalesHTML = c => `
   <div class="fila"><span>Total</span><span class="num">${cop(c.total)}</span></div>
   <div class="fila"><span>${c.contra ? 'Anticipo aproximado' : 'Anticipo 50%'}</span><strong class="num">${cop(c.anticipo)}</strong></div>
-  <div class="fila suave"><span>Listo en ${c.dias} días hábiles</span><span>Flete aparte</span></div>`;
+  <div class="fila suave plazo"><span>Listo en ${c.dias} días hábiles</span><span>Flete aparte</span></div>`;
 
 /* ==================================================================
    JS 4 · CATÁLOGO, FILTROS Y BUSCADOR
@@ -1306,6 +1346,7 @@ function abrirPedido(id, previo = {}) {
 
   $('#pedTitulo').textContent = p.nombre;
   $('#pedCuerpo').innerHTML = `
+    <section class="etapa" data-e="1">
     <div class="visor"><figure class="foto foto-pedido">${fotoDe(p, s.cuero).replace('loading="lazy" ', '')}</figure></div>
     <div class="grupo" role="radiogroup" aria-label="Cuero">
       <p class="titulo">Toca un cuero para verlo</p>
@@ -1325,21 +1366,73 @@ function abrirPedido(id, previo = {}) {
       ${p.estudio ? `<p class="aviso" id="pedDiseno"></p><button class="btn" type="button" data-accion="estudio" id="pedEstudio"></button>` : ''}
       <label class="campo">¿Qué quieres personalizar?<textarea name="nota" maxlength="220" placeholder="Nombre, hierro, colores de hilo">${esc(s.nota)}</textarea></label>
     </div>
+    <p class="suave" style="font-size:15px">${esc(p.desc)}</p>
+    </section>
+    <section class="etapa" data-e="2">
     <div class="grupo"><p class="titulo">Suela</p>${grupoFoto('suela', 'suela', suelas, s.suela)}</div>
     <div class="grupo"><p class="titulo">Cierre</p>${grupoFoto('cierre', 'cierre', cierres, s.cierre)}</div>
     <div class="grupo"><p class="titulo">Horma</p>${grupoFoto('horma', 'horma', HORMAS, s.horma)}</div>
-    <p class="suave" style="font-size:15px">${esc(p.desc)}</p>
+    </section>
+    <section class="etapa" data-e="3">
     <div class="fila"><strong>Cantidad de pares</strong>${pasoHTML(s.cant, 'name="cant"')}</div>
     <div id="pedPago"></div>
-    ${datosHTML()}`;
+    ${datosHTML()}
+    </section>`;
   $('#pedPago').innerHTML = pagoHTML('pago', calcular([{ ...s, id }], estado.pago));
 
   actualizarPedido();
   abrirModal($('#dlgPedido'));
-  $('#pedCuerpo').scrollTop = 0;
+  irEtapa(1);
   const caja = $('.tallas'), t = $('.tallas input:checked').parentElement;
   caja.scrollLeft = t.offsetLeft - caja.clientWidth / 2 + t.offsetWidth / 2;
   ponerModeloEnURL(id);
+}
+
+/* Tres pasos cortos: solo se dibuja el que se está viendo */
+function irEtapa(n) {
+  const f = $('#formPedido');
+  f.dataset.etapa = n;
+  f.querySelectorAll('.etapa').forEach(x => { x.hidden = +x.dataset.e !== n; });
+  f.querySelectorAll('.etapas button').forEach(b => { if (+b.dataset.ir === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  $('.respaldo', f).hidden = true;
+  $('#pedCuerpo').scrollTop = 0;
+}
+$('#formPedido').addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]');
+  if (!b) return;
+  vibrar();
+  irEtapa(b.dataset.ir === 'mas' ? +$('#formPedido').dataset.etapa + 1 : +b.dataset.ir);
+});
+
+/* Revisa los datos y explica en español qué falta, junto al campo */
+const FALTA = { nombre: 'Escribe tu nombre', ciudad: 'Escribe tu ciudad', cedula: 'Escribe tu cédula, solo números' };
+function validar(form) {
+  let primero = null;
+  form.querySelectorAll('[data-dato]').forEach(c => {
+    const k = c.dataset.dato, v = c.value.trim(), ok = k === 'cedula' ? /^\d{5,11}$/.test(v) : v.length > 1;
+    marcar(c, ok ? '' : FALTA[k]);
+    if (!ok) primero ||= c;
+  });
+  if (primero) { primero.focus({ preventScroll: true }); primero.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  return !primero;
+}
+function marcar(c, texto) {
+  let e = c.parentElement.querySelector('.error');
+  if (!texto) { e?.remove(); c.removeAttribute('aria-invalid'); return; }
+  if (!e) { e = document.createElement('span'); e.className = 'error'; e.setAttribute('role', 'alert'); c.parentElement.append(e); }
+  e.textContent = texto; c.setAttribute('aria-invalid', 'true');
+}
+
+/* Envía y deja siempre a la vista otra salida por si WhatsApp no se abre */
+function enviarPedido(form, texto) {
+  const caja = $('.respaldo', form);
+  caja.innerHTML = `<p>¿No se abrió WhatsApp?</p><div class="acciones"><a class="btn" href="${enlaceWA(texto)}">Abrir WhatsApp</a><button class="btn" type="button">Copiar pedido</button></div>`;
+  $('button', caja).onclick = async () => {
+    try { await navigator.clipboard.writeText(texto); avisar('Pedido copiado. Pégalo en WhatsApp.'); }
+    catch (x) { prompt('Copia tu pedido:', texto); }
+  };
+  caja.hidden = false;
+  abrirWhatsApp(texto);
 }
 
 /* Lee el formulario y lo convierte en un "par" */
@@ -1352,6 +1445,7 @@ function leerPedido() {
   };
 }
 
+let ultimoTotal = '';
 function actualizarPedido() {
   const i = leerPedido(), p = estado.actual, form = $('#formPedido');
   const c = calcular([i], form.elements.pago?.value);
@@ -1365,7 +1459,8 @@ function actualizarPedido() {
   contra.disabled = !c.permiteContra;
   if (!c.permiteContra) $('input[value="fabricacion"]', form).checked = true;
   $('[data-bloqueo]', form).hidden = c.permiteContra;
-  $('#pedTotales').innerHTML = totalesHTML(c);
+  const t = totalesHTML(c);
+  if (t !== ultimoTotal || !$('#pedTotales').firstChild) $('#pedTotales').innerHTML = ultimoTotal = t;
   return c;
 }
 
@@ -1446,7 +1541,7 @@ function mensaje(items, pago) {
    ================================================================== */
 const cerrar = d => d.close();
 /* Marca la página mientras hay un modal: frena el fondo y las animaciones */
-const abrirModal = d => { if (!d.open) d.showModal(); document.documentElement.classList.add('modal'); };
+const abrirModal = d => { if (!d.open) { document.documentElement.style.removeProperty('--vv'); document.documentElement.style.removeProperty('--vvt'); d.showModal(); } document.documentElement.classList.add('modal'); };
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => document.documentElement.classList.toggle('modal', !!$('dialog[open]'))));
 
 document.addEventListener('click', e => {
@@ -1493,7 +1588,7 @@ document.addEventListener('click', e => {
     case 'dock-wa': {
       const d = estado.datos;
       if (!estado.carrito.length) abrirWhatsApp('Hola Terra Sabana, quiero hacer un pedido.');
-      else if (d.nombre && d.ciudad && d.cedula) abrirWhatsApp(mensaje(estado.carrito, estado.pago));
+      else if (d.nombre && d.ciudad && /^\d{5,11}$/.test(d.cedula)) abrirWhatsApp(mensaje(estado.carrito, estado.pago));
       else { abrirCarrito(); $('#carDatos').scrollIntoView(); avisar('Completa tus datos de envío'); }
       break;
     }
@@ -1511,15 +1606,17 @@ document.addEventListener('input', e => {
   const k = e.target.dataset?.dato;
   if (!k) return;
   if (k === 'cedula') e.target.value = e.target.value.replace(/\D/g, '');
+  marcar(e.target, '');
   estado.datos[k] = e.target.value.trim();
   guardar('ts-datos', { nombre: estado.datos.nombre, ciudad: estado.datos.ciudad });
 });
 
-$('#formPedido').addEventListener('input', e => { if (!e.target.dataset.dato) actualizarPedido(); });
+$('#formPedido').addEventListener('input', e => { if (!e.target.dataset.dato && e.target.name !== 'nota') actualizarPedido(); });
 $('#formPedido').addEventListener('change', e => { if (e.target.name === 'cant') { e.target.value = cantidad(e.target.value); actualizarPedido(); } });
 $('#formPedido').addEventListener('submit', e => {
   e.preventDefault();
-  abrirWhatsApp(mensaje([leerPedido()], e.target.elements.pago.value));
+  if (+e.target.dataset.etapa < 3) { irEtapa(+e.target.dataset.etapa + 1); return; }
+  if (validar(e.target)) enviarPedido(e.target, mensaje([leerPedido()], e.target.elements.pago.value));
 });
 $('#formCarrito').addEventListener('change', e => {
   if (e.target.name === 'pago') { estado.pago = e.target.value; sincronizar(); $('#carPago input:checked').focus(); }
@@ -1527,8 +1624,33 @@ $('#formCarrito').addEventListener('change', e => {
 });
 $('#formCarrito').addEventListener('submit', e => {
   e.preventDefault();
-  if (estado.carrito.length) abrirWhatsApp(mensaje(estado.carrito, estado.pago));
+  if (estado.carrito.length && validar(e.target)) enviarPedido(e.target, mensaje(estado.carrito, estado.pago));
 });
+
+/* Teclado del celular: el modal se ajusta al espacio que queda libre, el pie se
+   esconde mientras se escribe y el campo activo se mantiene a la vista */
+const escribe = el => el?.matches?.('dialog textarea, dialog input:not([type=radio], [type=range], [type=file])');
+const aLaVista = () => { const el = document.activeElement; if (escribe(el)) el.scrollIntoView({ block: 'center' }); };
+document.addEventListener('focusin', e => { if (escribe(e.target)) setTimeout(aLaVista, 320); });
+if (window.visualViewport) {
+  const v = visualViewport, raiz = document.documentElement;
+  let cuadro = 0, alto = v.height, ancho = v.width;
+  const medir = () => {
+    cuadro = 0;
+    if (v.width !== ancho) { ancho = v.width; alto = 0; }            /* giró el celular */
+    alto = Math.max(alto, v.height);
+    /* Hay teclado solo si el espacio visible bajó de verdad: al cerrarlo vuelven los botones */
+    const teclado = v.height < alto * .8 && escribe(document.activeElement);
+    raiz.classList.toggle('escribiendo', !!teclado);
+    if (!raiz.classList.contains('modal')) return;
+    raiz.style.setProperty('--vv', v.height + 'px'); raiz.style.setProperty('--vvt', v.offsetTop + 'px');
+    if (teclado) setTimeout(aLaVista, 60);
+  };
+  const pedir = () => { if (!cuadro) cuadro = requestAnimationFrame(medir); };
+  v.addEventListener('resize', pedir);
+  v.addEventListener('scroll', () => { if (raiz.classList.contains('modal')) raiz.style.setProperty('--vvt', v.offsetTop + 'px'); });
+  document.addEventListener('focusout', () => setTimeout(pedir, 150));
+}
 
 /* Tema claro / oscuro */
 function rotularTema() {
@@ -1611,7 +1733,7 @@ function crearEstudio() {
   $('#estDisenos').innerHTML = DISENOS.map(([n, id]) => `<label class="opcion" title="${n}"><input type="radio" name="diseno" value="${id}" aria-label="${n}"><span><svg aria-hidden="true"><use href="#${id}"/></svg></span></label>`).join('');
   $('#estFuentes').innerHTML = FUENTES.map((f, i) => `<label class="opcion"><input type="radio" name="fuente" value="${f}"${i ? '' : ' checked'}><span style="font-family:'${f}',serif;font-weight:${PESO[f]}">${f}</span></label>`).join('');
   /* Navegadores dentro de TikTok, Instagram y Facebook a veces bloquean la galería */
-  $('#avisoApp').hidden = !/BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+  $('#avisoApp').hidden = !EN_APP;
 
   function ponerCuero(nombre) {
     cuero = nombre;
