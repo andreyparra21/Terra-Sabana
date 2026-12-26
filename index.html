@@ -132,7 +132,6 @@
    ================================================================== */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
-html.modal { overflow: hidden; }
 body {
   margin: 0; background: var(--bg); color: var(--text-primary);
   font: 400 16px/1.55 var(--sans); overflow-x: clip;
@@ -159,7 +158,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 .banda { padding: clamp(48px, 7vw, 96px) var(--margen); max-width: 1320px; margin-inline: auto; }
 
 /* ==================================================================
-   CSS 3 · LIQUID GLASS (solo navbar, dock, modales, aviso y pie del hero)
+   CSS 3 · LIQUID GLASS (navbar, dock y aviso, solo en computador)
    ================================================================== */
 .vidrio {
   background: linear-gradient(var(--surface-glass), var(--surface-glass)), var(--glass-base);
@@ -243,10 +242,10 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 .hero { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100svh - 96px); }
 .hero-foto {
   position: relative; overflow: hidden; min-height: 300px;
-  background: radial-gradient(90% 75% at 50% 42%, #ffffff 0%, #dfe9fc 60%, #a9c6fa 100%);
+  background: #f4f6fb;
   border-radius: 0 0 34px 34px;
 }
-.hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; mix-blend-mode: multiply; }
+.hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .hero-pie {
   position: absolute; left: 16px; bottom: 16px; padding: 10px 18px; color: var(--text-primary);
   font-size: 14px; font-weight: 600; text-align: left; border-radius: 18px; transition: transform .35s var(--curva);
@@ -276,7 +275,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
   position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radio);
   background: var(--ficha);
 }
-.foto img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: transform .9s var(--curva); }
+.foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--curva); }
 /* Brillo de carga: desaparece al llegar la foto */
 .foto:not(.lista)::before {
   content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%);
@@ -343,30 +342,48 @@ footer { background: var(--negro); color: #f5f8ff; border-top: 1px solid var(--l
 @media (max-width: 420px) { .dock-info .ico { display: none; } }
 
 /* ==================================================================
-   CSS 11 · MODALES <dialog> (hoja inferior en móvil, panel en escritorio)
+   CSS 11 · PÁGINAS INTERNAS: pedido, cotización y estudio
    ================================================================== */
-dialog { color: var(--text-primary); padding: 0; margin: 0; overscroll-behavior: contain; }
-dialog::backdrop { background: var(--velo); }
-.hoja {
-  position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 93dvh; border-radius: 28px 28px 0 0; overflow: hidden;
-  contain: layout paint; opacity: 0; transform: translateY(60px);
-  transition: transform .5s var(--curva), opacity .3s, overlay .5s allow-discrete, display .5s allow-discrete;
-}
-.hoja[open] { display: flex; flex-direction: column; opacity: 1; transform: none; }
-@starting-style { .hoja[open] { opacity: 0; transform: translateY(60px); } }
-.hoja form, .hoja .marco { display: flex; flex-direction: column; min-height: 0; flex: 1; }
-.hoja-cab { display: flex; align-items: center; gap: 6px; padding: 14px 12px 10px 20px; }
-.hoja-cab h2 { font-size: 25px; margin-right: auto; }
-.hoja-cuerpo { overflow-y: auto; padding: 6px 20px 24px; display: grid; gap: 22px; align-content: start; flex: 1; }
-.hoja-pie { padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 12px; background: var(--surface-solid); }
-.hoja-pie .acciones .btn { padding-inline: 14px; }
+html.en-pag :is(main, .dock) { display: none; }
+html.en-pag body { padding-bottom: 0; }
+html.en-pag .cabecera { position: absolute; }
+.pag { max-width: 1180px; margin-inline: auto; padding: calc(92px + env(safe-area-inset-top)) var(--margen) 60px; min-height: 100vh; }
+.pag.angosta { max-width: 680px; }
+.pag > h2, .pag > div > h2 { font-size: clamp(26px, 5vw, 38px); margin-bottom: 18px; }
+.pag-cab { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.pag-cuerpo, .est-cuerpo, .ped, .ped-col { display: grid; gap: 26px; align-content: start; }
+.cierre-ped { margin-top: 26px; padding: 20px; border-radius: var(--radio); background: var(--surface-solid); border: 1px solid var(--linea); display: grid; gap: 14px; }
+.pag .tira-tit { font-size: 19px; margin-bottom: 8px; }
+.tira { display: flex; gap: 10px; overflow-x: auto; margin: 0 calc(var(--margen) * -1) 26px; padding: 4px var(--margen) 8px; scrollbar-width: none; }
+.tira::-webkit-scrollbar { display: none; }
+.tira button { flex: none; width: 92px; display: grid; gap: 6px; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; align-content: start; }
+.tira i { display: block; width: 92px; height: 92px; border-radius: 16px; overflow: hidden; background: #fff; border: 3px solid transparent; }
+.tira [aria-current] i { border-color: var(--accent-gold); }
+.tira img { width: 100%; height: 100%; object-fit: cover; }
+.pag .mas-tit { margin: 56px 0 18px; }
+.mas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+.mas button { display: grid; gap: 6px; text-align: left; align-content: start; }
+.mas b { font: 700 18px/1.15 var(--serif); }
+/* Suela, cierre y horma se despliegan al tocarlos */
+.desp { border: 1px solid var(--linea); background: var(--surface-solid); border-radius: 18px; overflow: hidden; }
+.desp + .desp { margin-top: 10px; }
+.desp summary { display: flex; align-items: center; gap: 14px; padding: 10px 16px 10px 10px; list-style: none; border-radius: 18px; }
+.desp summary::-webkit-details-marker { display: none; }
+.desp summary > i { width: 72px; height: 54px; border-radius: 11px; overflow: hidden; background: #eef2fa; flex: none; }
+.desp summary > i :is(img, svg) { width: 100%; height: 100%; object-fit: cover; display: block; }
+.desp summary > i p { display: none; }
+.desp summary > div { flex: 1; line-height: 1.3; }
+.desp summary::after { content: "Cambiar"; font-size: 14px; font-weight: 600; color: var(--accent-gold); }
+.desp[open] summary::after { content: "Cerrar"; }
+.desp .con-foto { padding: 4px 12px 14px; }
+.ped-tit { font-size: clamp(32px, 7vw, 48px); }
 .resumen-foto { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; }
 .resumen-foto .foto { border-radius: 18px; }
 .resumen-foto p { font-size: 14.5px; }
 .grupo { display: grid; gap: 10px; }
 .titulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-weight: 700; padding: 0; }
 .titulo span { font-weight: 400; color: var(--text-muted); }
-.tallas { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: -20px; padding: 5px 20px 8px; scrollbar-width: none; }
+.tallas { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--margen) * -1); padding: 5px var(--margen) 8px; scrollbar-width: none; }
 .tallas::-webkit-scrollbar { display: none; }
 .tallas .opcion { flex: none; scroll-snap-align: center; }
 .tallas .opcion > span { width: 50px; height: 48px; padding: 0; align-items: center; font-size: 16px; font-variant-numeric: tabular-nums; }
@@ -398,13 +415,9 @@ details .grupo { padding: 4px 16px 18px; }
 /* La foto queda fija (encuadre 80% desde la izquierda); solo se mueve la capa del bordado */
 .escenario img { position: absolute; left: 0; top: -12.5%; width: 125%; max-width: none; height: 125%; object-fit: cover; pointer-events: none; }
 .capa { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
-/* En celular la vista previa queda a la mano mientras se ajusta el diseño */
-@media (max-width: 699px) {
-  .vista { position: sticky; top: -6px; z-index: 2; margin: 0 -20px; padding: 6px 20px 10px; background: var(--surface-solid); }
-  .vista .escenario { width: min(100%, 34dvh); margin-inline: auto; }
-  .ancha .hoja-cuerpo { scroll-padding-top: calc(34dvh + 60px); padding-top: 0; }
-  .vista p { font-size: 13px !important; text-align: center; }
-}
+/* La vista previa queda a la mano mientras se ajusta el diseño */
+.vista { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-block: 8px; align-self: start; }
+@media (max-width: 699px) { .vista { margin: 0 calc(var(--margen) * -1); padding-inline: var(--margen); } .vista .escenario { width: min(100%, 250px); margin-inline: auto; } .vista p { text-align: center; } }
 .controles { display: grid; gap: 20px; align-content: start; }
 input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-primary); margin: 0; }
 .subir { position: relative; }
@@ -412,7 +425,6 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .subir:focus-within { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
 
 /* Foto grande del pedido y cueros con textura */
-.hoja-cuerpo { grid-auto-rows: max-content; }
 .visor { display: grid; gap: 12px; }
 .foto-pedido { aspect-ratio: 16 / 11; }
 .foto-pedido > img { object-position: 50% 45%; }
@@ -427,33 +439,12 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .opcion.piel input:checked + span { background: none; color: inherit; font-weight: 700; }
 .piel input:checked + span i { outline: 3px solid var(--accent-gold); outline-offset: 2px; transform: scale(.94); }
 
-/* Pedido en tres pasos */
-.etapa { display: grid; gap: 22px; grid-auto-rows: max-content; }
-.etapas { list-style: none; margin: 0; padding: 0 20px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.etapas button { width: 100%; min-height: 40px; text-align: left; font-size: 14px; font-weight: 600; color: var(--text-muted); border-top: 4px solid var(--campo); padding-top: 6px; }
-.etapas [aria-current] { color: var(--text-primary); border-color: var(--accent-gold); }
-[data-etapa="1"] :is(.solo-2, .solo-3), [data-etapa="2"] .solo-3, [data-etapa="3"] :is(.solo-2, .solo-12) { display: none; }
-.solo-2 { flex: 0 1 110px !important; }
 .error { color: #ff8a8a; font-size: 14px; font-weight: 600; }
 :root[data-tema="claro"] .error { color: #b3151f; }
 .campo [aria-invalid] { border-color: currentColor; outline: 2px solid #ff6b6b; }
 .dos { align-items: start; }
 .respaldo { display: grid; gap: 8px; font-size: 14px; }
-dialog .foto img { mix-blend-mode: normal; }
-.btn, .chip, .opcion, .icono, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.hoja-cuerpo { -webkit-overflow-scrolling: touch; }
-@media (max-width: 699px) {
-  /* Pantalla completa: sin fondo que redibujar y con todo el alto para el formulario */
-  .hoja, .hoja.ancha { inset: var(--vvt, 0px) 0 auto 0; height: var(--vv, 100dvh); max-height: none; border-radius: 0; border: 0; box-shadow: none; }
-  .hoja .hoja-cab { padding-top: calc(10px + env(safe-area-inset-top)); }
-  .hoja-pie { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); gap: 9px; border-top: 1px solid var(--linea); }
-  #dlgPedido .plazo { display: none; } #dlgPedido [data-etapa="3"] .plazo { display: flex; }
-  .hoja-pie .btn { min-height: 50px; font-size: 15px; }
-  .totales { font-size: 14px; } .totales .fila:first-child { font-size: 17px; }
-  .escribiendo .hoja-pie, .escribiendo .etapas { display: none; }
-  .escribiendo .hoja-cuerpo { padding-bottom: 40vh; }
-  .escribiendo .vista { padding-bottom: 6px; } .escribiendo .vista p { display: none; } .escribiendo .vista .escenario { width: 168px; }
-}
+.btn, .chip, .opcion, .icono, label, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* Suela, cierre y horma con imagen */
 .vista-op { border-radius: 18px; overflow: hidden; background: var(--surface-solid); border: 1px solid var(--linea); }
@@ -497,14 +488,13 @@ dialog .foto img { mix-blend-mode: normal; }
   .guias { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pie { grid-template-columns: 1fr 1.2fr; }
 
-  /* Pedido y cotización: panel lateral derecho */
-  .hoja { inset: 12px 12px 12px auto; width: 470px; max-height: none; height: calc(100dvh - 24px); border-radius: 28px; transform: translateX(60px); }
-  @starting-style { .hoja[open] { opacity: 0; transform: translateX(60px); } }
-  /* Estudio: ventana amplia centrada */
-  .hoja.ancha { inset: 0; margin: auto; width: min(1040px, calc(100% - 32px)); height: min(780px, calc(100dvh - 32px)); transform: translateY(40px); }
-  .hoja.ancha[open] { transform: none; }
-  .ancha .hoja-cuerpo { grid-template-columns: 1.1fr 1fr; gap: 28px; }
-  .ancha .escenario { position: sticky; top: 0; }
+  .ped { grid-template-columns: 1.1fr 1fr; gap: 40px; }
+  .ped .tallas, .controles .disenos { margin-inline: 0; padding-inline: 4px; }
+  .cierre-ped { width: 100%; }
+  .est-cuerpo { grid-template-columns: 1.1fr 1fr; gap: 34px; }
+  .cierre-ped { max-width: 560px; margin-left: auto; }
+  .angosta .cierre-ped { max-width: none; }
+  .mas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 16px; }
   .toast { bottom: 34px; }
 }
 @media (min-width: 960px) {
@@ -535,7 +525,7 @@ dialog .foto img { mix-blend-mode: normal; }
 .cinta li { padding: 12px 0 12px 26px; font-weight: 700; font-size: 15px; white-space: nowrap; }
 .cinta li::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 26px; vertical-align: 2px; border-radius: 50%; background: var(--azul); }
 @keyframes cinta { to { transform: translateX(-100%); } }
-.anima:not(.activa) *, html.modal .anima * { animation-play-state: paused !important; }
+.anima:not(.activa) * { animation-play-state: paused !important; }
 @media (max-width: 959px) { .hero { min-height: calc(100svh - 146px); } }
 
 .envios { background: var(--azul); color: #fff; }
@@ -624,17 +614,18 @@ dialog .foto img { mix-blend-mode: normal; }
 @keyframes salta { 40% { transform: scale(1.5); } }
 
 /* Diseños del estudio */
-.disenos { display: flex; gap: 8px; overflow-x: auto; margin-inline: -20px; padding: 5px 20px; scrollbar-width: none; }
+.disenos { display: flex; gap: 8px; overflow-x: auto; margin-inline: calc(var(--margen) * -1); padding: 5px var(--margen); scrollbar-width: none; }
 .disenos .opcion { flex: none; }
 .disenos .opcion > span { width: 60px; height: 60px; padding: 9px; align-items: center; }
 .disenos svg, .disenos img { width: 40px; height: 40px; fill: currentColor; }
 .escenario.cargando::after { content: "Cargando"; position: absolute; inset: auto auto 12px 12px; padding: 6px 14px; border-radius: 99px; background: rgba(3,4,7,.85); color: #fff; font-size: 14px; font-weight: 600; }
 
-/* Rendimiento: en celular y en el estudio los modales van opacos (sin desenfoque), y con
-   un modal abierto la barra y el dock dejan de recalcular su vidrio */
-.ancha.vidrio { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
-@media (max-width: 699px) { dialog.vidrio { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Celulares: sin desenfoques ni efectos ligados al desplazamiento, que traban Safari */
+@media (hover: none), (max-width: 699px) {
+  .vidrio { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .costura { display: none !important; }
+  .rev { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 
 @media (min-width: 700px) {
   .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
@@ -846,6 +837,62 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
   </section>
 </main>
 
+<!-- ================== DOCK INFERIOR (móvil) ================== -->
+<aside class="dock vidrio" aria-label="Tu cotización">
+  <button class="dock-info" type="button" data-accion="carrito">
+    <svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg>
+    <span id="dockTexto" class="num"></span>
+  </button>
+  <button class="btn btn-wa" type="button" data-accion="dock-wa"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</button>
+</aside>
+
+<!-- ================== PÁGINAS INTERNAS ==================
+     No son ventanas flotantes: reemplazan a la portada y se recorren con el
+     desplazamiento normal del celular. El botón «atrás» funciona en todas. -->
+
+<!-- PÁGINA 1 · PEDIDO DEL MODELO -->
+<section class="pag" id="pagPedido" aria-labelledby="pedTitulo" hidden>
+  <div class="pag-cab">
+    <button class="btn" type="button" data-accion="cerrar">Volver</button>
+    <button class="btn" type="button" data-accion="compartir"><svg class="ico" aria-hidden="true"><use href="#i-compartir"/></svg>Compartir</button>
+  </div>
+  <h2 class="tira-tit">Otros modelos</h2>
+  <div class="tira" id="tira" role="group" aria-label="Cambiar de modelo"></div>
+  <form id="formPedido" novalidate>
+    <div class="ped" id="pedCuerpo"></div>
+    <div class="cierre-ped">
+      <div class="totales" id="pedTotales" aria-live="polite"></div>
+      <div class="acciones">
+        <button class="btn" type="button" data-accion="agregar">Añadir a cotización</button>
+        <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido</button>
+      </div>
+      <div class="respaldo" hidden></div>
+    </div>
+  </form>
+  <h2 class="mas-tit">Más opciones para ti</h2>
+  <div class="mas" id="mas"></div>
+</section>
+
+<!-- PÁGINA 2 · COTIZACIÓN MULTIPAR -->
+<section class="pag angosta" id="pagCarrito" aria-labelledby="carTitulo" hidden>
+  <div class="pag-cab"><button class="btn" type="button" data-accion="cerrar">Volver</button></div>
+  <h2 id="carTitulo">Tu cotización</h2>
+  <form id="formCarrito" novalidate>
+    <div class="pag-cuerpo">
+      <div id="carItems" class="grupo" style="gap:18px"></div>
+      <div id="carPago"></div>
+      <div id="carDatos"></div>
+    </div>
+    <div class="cierre-ped" id="carPie">
+      <div class="totales" id="carTotales" aria-live="polite"></div>
+      <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar cotización por WhatsApp</button>
+      <div class="respaldo" hidden></div>
+    </div>
+  </form>
+</section>
+
+<!-- PÁGINA 3 · ESTUDIO DE BORDADO (vacía hasta abrirla) -->
+<section class="pag" id="pagEstudio" aria-labelledby="estTitulo" hidden></section>
 <!-- ================== FOOTER ================== -->
 <footer>
   <div class="pie">
@@ -863,71 +910,11 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
   </div>
 </footer>
 
-<!-- ================== DOCK INFERIOR (móvil) ================== -->
-<aside class="dock vidrio" aria-label="Tu cotización">
-  <button class="dock-info" type="button" data-accion="carrito">
-    <svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg>
-    <span id="dockTexto" class="num"></span>
-  </button>
-  <button class="btn btn-wa" type="button" data-accion="dock-wa"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</button>
-</aside>
-
-<!-- ================== MODAL 1 · PEDIDO RÁPIDO ================== -->
-<dialog class="hoja vidrio" id="dlgPedido" aria-labelledby="pedTitulo">
-  <form id="formPedido" novalidate data-etapa="1">
-    <div class="hoja-cab">
-      <h2 id="pedTitulo"></h2>
-      <button class="icono" type="button" data-accion="compartir" aria-label="Compartir este modelo"><svg class="ico"><use href="#i-compartir"/></svg></button>
-      <button class="icono" type="button" data-accion="cerrar" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
-    </div>
-    <ol class="etapas" aria-label="Pasos del pedido">
-      <li><button type="button" data-ir="1">1. Tu bota</button></li>
-      <li><button type="button" data-ir="2">2. Acabados</button></li>
-      <li><button type="button" data-ir="3">3. Datos</button></li>
-    </ol>
-    <div class="hoja-cuerpo" id="pedCuerpo"></div>
-    <div class="hoja-pie">
-      <div class="totales" id="pedTotales" aria-live="polite"></div>
-      <div class="acciones">
-        <button class="btn solo-2" type="button" data-ir="1">Volver</button>
-        <button class="btn btn-cuero solo-12" type="button" data-ir="mas">Continuar</button>
-        <button class="btn solo-3" type="button" data-accion="agregar">Añadir a cotización</button>
-        <button class="btn btn-wa solo-3" type="submit">Enviar pedido</button>
-      </div>
-      <div class="respaldo" hidden></div>
-    </div>
-  </form>
-</dialog>
-
-<!-- ================== MODAL 2 · COTIZACIÓN MULTIPAR ================== -->
-<dialog class="hoja vidrio" id="dlgCarrito" aria-labelledby="carTitulo">
-  <form id="formCarrito" novalidate>
-    <div class="hoja-cab">
-      <h2 id="carTitulo">Tu cotización</h2>
-      <button class="icono" type="button" data-accion="cerrar" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
-    </div>
-    <div class="hoja-cuerpo">
-      <div id="carItems" class="grupo" style="gap:18px"></div>
-      <div id="carPago"></div>
-      <div id="carDatos"></div>
-    </div>
-    <div class="hoja-pie" id="carPie">
-      <div class="totales" id="carTotales" aria-live="polite"></div>
-      <button class="btn btn-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar cotización por WhatsApp</button>
-      <div class="respaldo" hidden></div>
-    </div>
-  </form>
-</dialog>
-
-<!-- ================== MODAL 3 · ESTUDIO DE BORDADO (vacío hasta abrirlo) ================== -->
-<dialog class="hoja ancha vidrio" id="dlgEstudio" aria-labelledby="estTitulo"></dialog>
 <template id="tplEstudio">
-  <div class="marco">
-    <div class="hoja-cab">
-      <h2 id="estTitulo">Prueba tu logo en la Ónix</h2>
-      <button class="icono" type="button" data-accion="cerrar" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
-    </div>
-    <div class="hoja-cuerpo">
+  <div>
+    <div class="pag-cab"><button class="btn" type="button" data-accion="cerrar">Volver</button></div>
+    <h2 id="estTitulo">Prueba tu logo en la Ónix</h2>
+    <div class="est-cuerpo">
       <div class="vista">
         <div class="escenario" id="escenario" tabindex="0" role="group" aria-label="Vista previa. Arrastra el diseño o usa las flechas del teclado para moverlo.">
           <img id="estFoto" src="img/onix-conac.webp" width="1400" height="1400" alt="Bota Ónix Sin Personalizar en Cuero Coñac">
@@ -965,7 +952,7 @@ html.modal :is(.cabecera, .dock, .hero-pie) { -webkit-backdrop-filter: none; bac
         <p class="aviso">Guarda la imagen HD antes de enviar. Al abrirse WhatsApp, adjunta la imagen guardada si incluiste tu logo.</p>
       </div>
     </div>
-    <div class="hoja-pie">
+    <div class="cierre-ped">
       <div class="fila"><strong>Ónix con tu logo</strong><strong class="num" id="estPrecio"></strong></div>
       <div class="acciones">
         <button class="btn" type="button" id="estGuardar">Guardar HD</button>
@@ -1097,6 +1084,9 @@ const estado = {
 
 const suelasDe = p => p.cat === 'cotizas' ? [SUELAS[2]] : SUELAS.slice(0, 2);
 const cierresDe = p => p.sinCierre ? [CIERRES[2]] : CIERRES;
+/* Versión liviana de cada foto (carpeta img/mini). Si agregas una foto sin versión mini, anótala aquí */
+const SIN_MINI = ['img/triar.webp', 'img/cotizas-llaneras.webp'];
+const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini/');
 const fotoEn = (p, cuero) => p.fotos?.[cuero] || p.img;
 const precioDe = i => { const p = producto(i.id); return i.custom ? p.personalizado : p.estandar; };
 
@@ -1114,21 +1104,18 @@ function calcular(items, pagoElegido) {
 let relojToast;
 function avisar(texto) {
   const t = $('#toast');
-  /* Si hay un modal abierto, el aviso va dentro para que quede por encima */
-  ($('dialog[open]') || document.body).append(t);
   t.classList.remove('ver'); void t.offsetWidth;
   t.textContent = texto; t.classList.add('ver');
   clearTimeout(relojToast);
   relojToast = setTimeout(() => t.classList.remove('ver'), 3200);
 }
 
-/* Cambia una foto sin parpadeo: espera a que la nueva esté lista */
+/* Cambia la foto al instante: pone la versión liviana de fondo mientras llega la grande */
 function cambiarFoto(img, src) {
-  if (!img || img.dataset.pide === src || (!img.dataset.pide && img.getAttribute('src') === src)) return;
-  img.dataset.pide = src;
-  const nueva = new Image();
-  nueva.src = src;
-  (nueva.decode ? nueva.decode() : Promise.resolve()).catch(() => {}).then(() => { if (img.dataset.pide === src) { delete img.dataset.respaldo; img.src = src; } });
+  if (!img || img.getAttribute('src') === src) return;
+  img.parentElement.style.background = `#f4f6fb url("${mini(src)}") 50% 50% / cover`;
+  delete img.dataset.respaldo;
+  img.src = src;
 }
 const EN_APP = /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
 const vibrar = () => { try { navigator.vibrate?.(8); } catch (e) {} };
@@ -1164,19 +1151,19 @@ const opcion = (name, valor, marcado, texto = valor, nota = '') =>
 const muestra = (name, nombre, hex, marcado) =>
   `<label class="opcion" title="${esc(nombre)}" style="--tono:${hex}"><input type="radio" name="${name}" value="${esc(nombre)}" aria-label="${esc(nombre)}"${marcado ? ' checked' : ''}><span></span></label>`;
 /* Cueros con textura real y nombre visible */
-const cuerosHTML = (name, elegido) => `<div class="pieles">${CUEROS.map(c => `<label class="opcion piel" style="--tono:${c.hex}"><input type="radio" name="${name}" value="${esc(c.nombre)}"${c.nombre === elegido ? ' checked' : ''}><span><i><img src="${c.img}" data-tipo="cuero" width="120" height="120" alt="" decoding="async"></i>${esc(c.nombre.replace('Cuero ', ''))}</span></label>`).join('')}</div>`;
+const cuerosHTML = (name, elegido) => `<div class="pieles">${CUEROS.map(c => `<label class="opcion piel" style="--tono:${c.hex}"><input type="radio" name="${name}" value="${esc(c.nombre)}"${c.nombre === elegido ? ' checked' : ''}><span><i><img src="${mini(c.img)}" data-tipo="cuero" width="120" height="120" alt="" decoding="async"></i>${esc(c.nombre.replace('Cuero ', ''))}</span></label>`).join('')}</div>`;
 /* Suela, cierre y horma: la imagen grande cambia con la opción que se toca */
 const hormaSVG = a => `<svg viewBox="0 0 320 200" role="img" aria-hidden="true"><g transform="translate(160 100)">
   <g class="horma-pie" style="transform:scaleY(${a})"><path class="bota" d="M-128 0C-128-32-104-40-76-37C-40-33-14-34 20-44C62-56 128-48 130-4C132 38 78 52 34 47C0 43-34 34-72 37C-104 40-128 32-128 0Z"/></g>
   <g class="horma-pie" style="transform:scaleY(${a})"><path class="pie-f" d="M-112 0C-112-22-94-28-72-26C-38-23-10-22 18-32C46-41 74-39 84-26C92-12 92 14 84 26C70 38 40 38 14 32C-14 25-40 23-72 26C-94 28-112 22-112 0Z"/><ellipse class="pie-f" cx="101" cy="-20" rx="14" ry="11"/><ellipse class="pie-f" cx="103" cy="0" rx="9" ry="7"/><ellipse class="pie-f" cx="98" cy="14" rx="8" ry="6"/><ellipse class="pie-f" cx="90" cy="26" rx="7" ry="5.5"/><ellipse class="pie-f" cx="79" cy="35" rx="6" ry="5"/></g>
   </g></svg>`;
-const opFoto = o => o.ancho ? hormaSVG(o.ancho) : o.img ? `<img src="${o.img}" width="760" height="475" alt="${esc(o.nombre)}" decoding="async">` : '<p>Pide la foto por WhatsApp</p>';
+const opFoto = (o, chica) => o.ancho ? hormaSVG(o.ancho) : o.img ? `<img src="${chica ? mini(o.img) : o.img}" width="760" height="475" alt="${esc(o.nombre)}" decoding="async">` : '<p>Pide la foto por WhatsApp</p>';
 const LISTAS = { suela: SUELAS, cierre: CIERRES, horma: HORMAS };
 const grupoFoto = (name, tipo, lista, elegido) => {
   const o = lista.find(x => x.nombre === elegido) || lista[0];
   return `<div class="grupo con-foto" data-tipo="${tipo}" role="radiogroup" aria-label="${tipo}">
     <figure class="vista-op"><div class="vista-img">${opFoto(o)}</div><figcaption><b>${esc(o.nombre)}</b><span>${esc(o.nota)}</span></figcaption></figure>
-    <div class="minis">${lista.map(x => `<label class="opcion mini"><input type="radio" name="${name}" value="${esc(x.nombre)}"${x.nombre === elegido ? ' checked' : ''}><span><i>${opFoto(x)}</i>${esc(x.nombre.replace(/^Suela /, '').replace('Horma normal', 'Normal').replace(/ \/.*/, ''))}</span></label>`).join('')}</div></div>`;
+    <div class="minis">${lista.map(x => `<label class="opcion mini"><input type="radio" name="${name}" value="${esc(x.nombre)}"${x.nombre === elegido ? ' checked' : ''}><span><i>${opFoto(x, true)}</i>${esc(x.nombre.replace(/^Suela /, '').replace('Horma normal', 'Normal').replace(/ \/.*/, ''))}</span></label>`).join('')}</div></div>`;
 };
 document.addEventListener('change', e => {
   const g = e.target.closest?.('.con-foto');
@@ -1187,6 +1174,8 @@ document.addEventListener('change', e => {
     v.innerHTML = opFoto(o);
     if (!quieto) v.firstElementChild.animate([{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
   }
+  const res = g.closest('.desp');
+  if (res) { $('summary i', res).innerHTML = opFoto(o, true); $('summary b', res).textContent = o.nombre; }
   $('figcaption b', g).textContent = o.nombre; $('figcaption span', g).textContent = o.nota;
   vibrar();
 });
@@ -1205,7 +1194,7 @@ function mostrarCuero(caja, p, nombre) {
   if (m.dataset.c && m.dataset.c !== nombre && !quieto) m.animate([{ transform: 'scale(.9)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
   m.dataset.c = nombre;
 }
-const fotoDe = (p, cuero = p.cuero) => `<img src="${fotoEn(p, cuero)}" alt="${esc(p.nombre)} en ${esc(p.fotos?.[cuero] ? cuero : p.cuero)}" width="900" height="900" loading="lazy" decoding="async">`;
+const fotoDe = (p, cuero = p.cuero) => `<img src="${mini(fotoEn(p, cuero))}" alt="${esc(p.nombre)} en ${esc(p.fotos?.[cuero] ? cuero : p.cuero)}" width="900" height="900" loading="lazy" decoding="async">`;
 const pasoHTML = (valor, extra) => `<div class="paso">
   <button class="icono" type="button" data-paso="-1" aria-label="Quitar un par">−</button>
   <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="${valor}" aria-label="Cantidad de pares" ${extra}>
@@ -1269,7 +1258,7 @@ function pintarCatalogo() {
 
 /* Transición nativa del navegador (si no existe, el cambio es inmediato) */
 function transicion(cambio, tarjetas) {
-  if (quieto || !document.startViewTransition) { cambio(); return null; }
+  if (quieto || matchMedia('(hover: none)').matches || !document.startViewTransition) { cambio(); return null; }
   const lista = tarjetas ? PRODUCTOS.map(p => $('#m-' + p.id)) : [];
   const nombrar = si => lista.forEach(t => { t.style.viewTransitionName = si ? t.id : ''; });
   nombrar(true);
@@ -1326,7 +1315,7 @@ function pintarMateriales() {
 /* ==================================================================
    JS 6 · PEDIDO RÁPIDO
    ================================================================== */
-function abrirPedido(id, previo = {}) {
+function abrirPedido(id, previo = {}, reemplaza = false) {
   const p = producto(id);
   if (!p) return;
   estado.actual = p;
@@ -1344,14 +1333,17 @@ function abrirPedido(id, previo = {}) {
   const tallas = Array.from({ length: TALLAS.max - TALLAS.min + 1 }, (_, i) => TALLAS.min + i);
   const extra = p.personalizado - p.estandar;
 
-  $('#pedTitulo').textContent = p.nombre;
   $('#pedCuerpo').innerHTML = `
-    <section class="etapa" data-e="1">
-    <div class="visor"><figure class="foto foto-pedido">${fotoDe(p, s.cuero).replace('loading="lazy" ', '')}</figure></div>
+    <div class="ped-col">
+    <h1 class="ped-tit" id="pedTitulo">${esc(p.nombre)}</h1>
+    <div class="visor"><figure class="foto foto-pedido" style="background:#f4f6fb url('${mini(fotoEn(p, s.cuero))}') 50% 50% / cover"><img src="${fotoEn(p, s.cuero)}" alt="${esc(p.nombre)}" width="1080" height="1080"></figure></div>
     <div class="grupo" role="radiogroup" aria-label="Cuero">
       <p class="titulo">Toca un cuero para verlo</p>
       ${cuerosHTML('cuero', s.cuero)}
     </div>
+    <p class="suave" style="font-size:15px">${esc(p.desc)}</p>
+    </div>
+    <div class="ped-col">
     <fieldset class="grupo">
       <legend class="titulo" style="margin-bottom:6px">Talla</legend>
       <div class="tallas">${tallas.map(t => opcion('talla', t, t === +s.talla)).join('')}</div>
@@ -1366,43 +1358,25 @@ function abrirPedido(id, previo = {}) {
       ${p.estudio ? `<p class="aviso" id="pedDiseno"></p><button class="btn" type="button" data-accion="estudio" id="pedEstudio"></button>` : ''}
       <label class="campo">¿Qué quieres personalizar?<textarea name="nota" maxlength="220" placeholder="Nombre, hierro, colores de hilo">${esc(s.nota)}</textarea></label>
     </div>
-    <p class="suave" style="font-size:15px">${esc(p.desc)}</p>
-    </section>
-    <section class="etapa" data-e="2">
-    <div class="grupo"><p class="titulo">Suela</p>${grupoFoto('suela', 'suela', suelas, s.suela)}</div>
-    <div class="grupo"><p class="titulo">Cierre</p>${grupoFoto('cierre', 'cierre', cierres, s.cierre)}</div>
-    <div class="grupo"><p class="titulo">Horma</p>${grupoFoto('horma', 'horma', HORMAS, s.horma)}</div>
-    </section>
-    <section class="etapa" data-e="3">
+    <div>${[['Suela', 'suela', suelas, s.suela], ['Cierre', 'cierre', cierres, s.cierre], ['Horma', 'horma', HORMAS, s.horma]].map(([t, k, l, v]) => `
+      <details class="desp"><summary><i>${opFoto(l.find(x => x.nombre === v), true)}</i><div>${t}<b style="display:block">${esc(v)}</b></div></summary>${grupoFoto(k, k, l, v)}</details>`).join('')}</div>
     <div class="fila"><strong>Cantidad de pares</strong>${pasoHTML(s.cant, 'name="cant"')}</div>
     <div id="pedPago"></div>
     ${datosHTML()}
-    </section>`;
+    </div>`;
   $('#pedPago').innerHTML = pagoHTML('pago', calcular([{ ...s, id }], estado.pago));
 
   actualizarPedido();
-  abrirModal($('#dlgPedido'));
-  irEtapa(1);
+  $('.respaldo', $('#formPedido')).hidden = true;
+  $('#tira').innerHTML = PRODUCTOS.map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"${x.id === id ? ' aria-current="true"' : ''}><i><img src="${mini(x.img)}" alt="" width="92" height="92"></i>${esc(x.nombre)}</button>`).join('');
+  $('#mas').innerHTML = [...PRODUCTOS.filter(x => x.cat === p.cat), ...PRODUCTOS.filter(x => x.cat !== p.cat)].filter(x => x.id !== id).slice(0, 8).map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"><span class="foto">${fotoDe(x)}</span><b>${esc(x.nombre)}</b><span class="precio num">${cop(x.estandar)}</span></button>`).join('');
+  mostrarPagina('pagPedido', { id, reemplaza });
+  const act = $('#tira [aria-current]'); $('#tira').scrollLeft = act.offsetLeft - $('#tira').clientWidth / 2 + 46;
+  /* Deja listas las versiones livianas de los otros cueros para que el cambio sea inmediato */
+  Object.values(p.fotos || {}).forEach(f => { new Image().src = mini(f); });
   const caja = $('.tallas'), t = $('.tallas input:checked').parentElement;
   caja.scrollLeft = t.offsetLeft - caja.clientWidth / 2 + t.offsetWidth / 2;
-  ponerModeloEnURL(id);
 }
-
-/* Tres pasos cortos: solo se dibuja el que se está viendo */
-function irEtapa(n) {
-  const f = $('#formPedido');
-  f.dataset.etapa = n;
-  f.querySelectorAll('.etapa').forEach(x => { x.hidden = +x.dataset.e !== n; });
-  f.querySelectorAll('.etapas button').forEach(b => { if (+b.dataset.ir === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-  $('.respaldo', f).hidden = true;
-  $('#pedCuerpo').scrollTop = 0;
-}
-$('#formPedido').addEventListener('click', e => {
-  const b = e.target.closest('[data-ir]');
-  if (!b) return;
-  vibrar();
-  irEtapa(b.dataset.ir === 'mas' ? +$('#formPedido').dataset.etapa + 1 : +b.dataset.ir);
-});
 
 /* Revisa los datos y explica en español qué falta, junto al campo */
 const FALTA = { nombre: 'Escribe tu nombre', ciudad: 'Escribe tu ciudad', cedula: 'Escribe tu cédula, solo números' };
@@ -1483,7 +1457,7 @@ function sincronizar() {
   $('#dockTexto').innerHTML = c.pares
     ? `<b>${cop(c.total)}</b><small>${c.contra ? 'Anticipo aprox.' : '50%:'} ${cop(c.anticipo)}</small>`
     : '<b>Ver cotización</b><small>Aún sin pares</small>';
-  if ($('#dlgCarrito').open) pintarCarrito();
+  if (!$('#pagCarrito').hidden) pintarCarrito();
 }
 
 function pintarCarrito() {
@@ -1507,8 +1481,8 @@ function pintarCarrito() {
 }
 
 function abrirCarrito() {
-  abrirModal($('#dlgCarrito'));
   $('#carDatos').innerHTML = datosHTML();
+  mostrarPagina('pagCarrito');
   pintarCarrito();
 }
 
@@ -1539,16 +1513,55 @@ function mensaje(items, pago) {
 /* ==================================================================
    JS 9 · EVENTOS GENERALES
    ================================================================== */
-const cerrar = d => d.close();
-/* Marca la página mientras hay un modal: frena el fondo y las animaciones */
-const abrirModal = d => { if (!d.open) { document.documentElement.style.removeProperty('--vv'); document.documentElement.style.removeProperty('--vvt'); d.showModal(); } document.documentElement.classList.add('modal'); };
-document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => document.documentElement.classList.toggle('modal', !!$('dialog[open]'))));
+/* Páginas internas: se cambia qué se ve y se anota en el historial, así el gesto
+   o botón «atrás» del celular regresa sin salir de la tienda */
+const PAGINAS = ['pagPedido', 'pagCarrito', 'pagEstudio'];
+let alturaInicio = 0, viendoHistorial = false;
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+const subir = y => scrollTo({ top: y, behavior: 'instant' });
+const direccion = id => { const u = new URL(location.href); u.hash = ''; if (id) u.searchParams.set('modelo', id); else u.searchParams.delete('modelo'); return u; };
+const paginaActual = () => PAGINAS.find(x => !$('#' + x).hidden);
+
+function mostrarPagina(nombre, datos = {}) {
+  const antes = paginaActual(), raiz = document.documentElement;
+  if (!antes) alturaInicio = scrollY;
+  PAGINAS.forEach(x => { $('#' + x).hidden = x !== nombre; });
+  raiz.classList.add('en-pag');
+  subir(0);
+  if (viendoHistorial) return;
+  const nivel = history.state?.nivel || 0, reemplaza = antes === nombre || datos.reemplaza;
+  const nuevo = { pagina: nombre, id: datos.id, nivel: reemplaza ? nivel : nivel + 1 };
+  try { history[reemplaza ? 'replaceState' : 'pushState'](nuevo, '', direccion(datos.id)); } catch (e) {}
+}
+function mostrarInicio(y = alturaInicio) {
+  PAGINAS.forEach(x => { $('#' + x).hidden = true; });
+  document.documentElement.classList.remove('en-pag');
+  subir(y);
+}
+function volver() {
+  if (history.state?.nivel > 0) { history.back(); return; }
+  mostrarInicio();
+  try { history.replaceState(null, '', direccion()); } catch (e) {}
+}
+addEventListener('popstate', () => {
+  const h = history.state;
+  viendoHistorial = true;
+  if (h?.pagina === 'pagPedido' && producto(h.id)) { const b = estado.borrador; estado.borrador = null; abrirPedido(h.id, b?.id === h.id ? b : {}); }
+  else if (h?.pagina === 'pagCarrito') abrirCarrito();
+  else if (h?.pagina === 'pagEstudio') abrirEstudio();
+  else mostrarInicio();
+  viendoHistorial = false;
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && paginaActual()) volver(); });
 
 document.addEventListener('click', e => {
-  /* Tocar fuera del modal lo cierra */
-  if (e.target.tagName === 'DIALOG') {
-    const r = e.target.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cerrar(e.target);
+  /* Los enlaces del encabezado, desde una página interna, regresan primero a la portada */
+  const ancla = e.target.closest('.cabecera a[href^="#"]');
+  if (ancla && paginaActual()) {
+    e.preventDefault();
+    mostrarInicio(0);
+    try { history.replaceState(null, '', direccion()); } catch (x) {}
+    $(ancla.getAttribute('href')).scrollIntoView();
     return;
   }
   /* Botones + y − */
@@ -1566,7 +1579,7 @@ document.addEventListener('click', e => {
   const tono = e.target.closest('[data-tono]');
   if (tono) {
     const p = producto(tono.dataset.id), t = tono.closest('.tarjeta');
-    cambiarFoto($('.foto img', t), fotoEn(p, tono.dataset.tono));
+    $('.foto img', t).src = mini(fotoEn(p, tono.dataset.tono));
     t.dataset.cuero = tono.dataset.tono; vibrar();
     tono.parentElement.querySelectorAll('.tono').forEach(b => b.setAttribute('aria-pressed', b === tono));
     return;
@@ -1577,12 +1590,12 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-accion]');
   if (!b) return;
   switch (b.dataset.accion) {
-    case 'pedir': estado.diseno = ''; abrirPedido(b.dataset.id, { cuero: b.closest('.tarjeta')?.dataset.cuero }); break;
-    case 'cerrar': cerrar(b.closest('dialog')); break;
-    case 'carrito': abrirCarrito(); break;
-    case 'ir-catalogo': cerrar($('#dlgCarrito')); $('#catalogo').scrollIntoView(); break;
+    case 'pedir': estado.diseno = ''; abrirPedido(b.dataset.id, paginaActual() === 'pagPedido' ? { talla: leerPedido().talla } : { cuero: b.closest('.tarjeta')?.dataset.cuero }); break;
+    case 'cerrar': volver(); break;
+    case 'carrito': if (paginaActual() !== 'pagCarrito') abrirCarrito(); break;
+    case 'ir-catalogo': mostrarInicio(0); try { history.replaceState(null, '', direccion()); } catch (x) {} $('#catalogo').scrollIntoView(); break;
     case 'agregar': {
-      agregar(leerPedido()); volarAlCarrito($('#pedCuerpo .foto img')); cerrar($('#dlgPedido')); vibrar(); avisar('Par añadido a tu cotización'); break;
+      agregar(leerPedido()); volarAlCarrito($('#pedCuerpo .foto img')); volver(); vibrar(); avisar('Par añadido a tu cotización'); break;
     }
     case 'compartir': compartirModelo(); break;
     case 'dock-wa': {
@@ -1593,9 +1606,9 @@ document.addEventListener('click', e => {
       break;
     }
     case 'estudio': {
-      const desdePedido = $('#dlgPedido').open;
+      const desdePedido = paginaActual() === 'pagPedido';
       estado.borrador = desdePedido ? leerPedido() : null;
-      if (desdePedido) cerrar($('#dlgPedido')); else estado.diseno = '';
+      if (!desdePedido) estado.diseno = '';
       abrirEstudio(); break;
     }
   }
@@ -1615,7 +1628,6 @@ $('#formPedido').addEventListener('input', e => { if (!e.target.dataset.dato && 
 $('#formPedido').addEventListener('change', e => { if (e.target.name === 'cant') { e.target.value = cantidad(e.target.value); actualizarPedido(); } });
 $('#formPedido').addEventListener('submit', e => {
   e.preventDefault();
-  if (+e.target.dataset.etapa < 3) { irEtapa(+e.target.dataset.etapa + 1); return; }
   if (validar(e.target)) enviarPedido(e.target, mensaje([leerPedido()], e.target.elements.pago.value));
 });
 $('#formCarrito').addEventListener('change', e => {
@@ -1626,31 +1638,6 @@ $('#formCarrito').addEventListener('submit', e => {
   e.preventDefault();
   if (estado.carrito.length && validar(e.target)) enviarPedido(e.target, mensaje(estado.carrito, estado.pago));
 });
-
-/* Teclado del celular: el modal se ajusta al espacio que queda libre, el pie se
-   esconde mientras se escribe y el campo activo se mantiene a la vista */
-const escribe = el => el?.matches?.('dialog textarea, dialog input:not([type=radio], [type=range], [type=file])');
-const aLaVista = () => { const el = document.activeElement; if (escribe(el)) el.scrollIntoView({ block: 'center' }); };
-document.addEventListener('focusin', e => { if (escribe(e.target)) setTimeout(aLaVista, 320); });
-if (window.visualViewport) {
-  const v = visualViewport, raiz = document.documentElement;
-  let cuadro = 0, alto = v.height, ancho = v.width;
-  const medir = () => {
-    cuadro = 0;
-    if (v.width !== ancho) { ancho = v.width; alto = 0; }            /* giró el celular */
-    alto = Math.max(alto, v.height);
-    /* Hay teclado solo si el espacio visible bajó de verdad: al cerrarlo vuelven los botones */
-    const teclado = v.height < alto * .8 && escribe(document.activeElement);
-    raiz.classList.toggle('escribiendo', !!teclado);
-    if (!raiz.classList.contains('modal')) return;
-    raiz.style.setProperty('--vv', v.height + 'px'); raiz.style.setProperty('--vvt', v.offsetTop + 'px');
-    if (teclado) setTimeout(aLaVista, 60);
-  };
-  const pedir = () => { if (!cuadro) cuadro = requestAnimationFrame(medir); };
-  v.addEventListener('resize', pedir);
-  v.addEventListener('scroll', () => { if (raiz.classList.contains('modal')) raiz.style.setProperty('--vvt', v.offsetTop + 'px'); });
-  document.addEventListener('focusout', () => setTimeout(pedir, 150));
-}
 
 /* Tema claro / oscuro */
 function rotularTema() {
@@ -1673,15 +1660,6 @@ function guardarTema() {
 /* ==================================================================
    JS 10 · ENLACES DIRECTOS  ?modelo=slug
    ================================================================== */
-function ponerModeloEnURL(id) {
-  try {
-    const u = new URL(location.href);
-    if (id) u.searchParams.set('modelo', id); else u.searchParams.delete('modelo');
-    history.replaceState(null, '', u);
-  } catch (e) {}
-}
-$('#dlgPedido').addEventListener('close', () => ponerModeloEnURL(null));
-
 async function compartirModelo() {
   const p = estado.actual;
   const base = location.protocol.startsWith('http') ? location.origin + location.pathname : URL_TIENDA;
@@ -1700,19 +1678,13 @@ async function compartirModelo() {
 let estudio = null;
 function abrirEstudio() {
   if (!estudio) estudio = crearEstudio();
-  abrirModal($('#dlgEstudio'));
+  mostrarPagina('pagEstudio');
   estudio.ponerCuero(estado.borrador?.cuero || $('#m-onix-sin-personalizar').dataset.cuero || producto('onix-sin-personalizar').cuero);
   estudio.refrescar();
 }
 
 function crearEstudio() {
-  $('#dlgEstudio').append($('#tplEstudio').content.cloneNode(true));
-
-  /* Al cerrar se vuelve al pedido, si se venía de él o si se eligió el diseño */
-  $('#dlgEstudio').addEventListener('close', () => {
-    const b = estado.borrador; estado.borrador = null;
-    if (b) abrirPedido('onix-sin-personalizar', b);
-  });
+  $('#pagEstudio').append($('#tplEstudio').content.cloneNode(true));
 
   /* Fuentes de bordado: se piden aquí y no antes */
   const css = document.createElement('link');
@@ -1738,7 +1710,7 @@ function crearEstudio() {
   function ponerCuero(nombre) {
     cuero = nombre;
     const hay = onix.fotos[nombre] || nombre === onix.cuero;
-    cambiarFoto($('#estFoto'), fotoEn(onix, nombre));
+    cambiarFoto($('#estFoto'), fotoEn(onix, nombre)); caja.style.background = '';
     $('#estFoto').alt = `Bota Ónix en ${hay ? nombre : onix.cuero}`;
     $('#estCuero').textContent = nombre;
     $('#estNota').textContent = hay ? '' : ` Foto de referencia en ${onix.cuero}.`;
@@ -1880,7 +1852,7 @@ function crearEstudio() {
   });
 
   $('#estTexto').addEventListener('input', e => { capas.texto.contenido = e.target.value.trim(); pedirTexto(); });
-  $('#dlgEstudio').addEventListener('change', e => {
+  $('#pagEstudio').addEventListener('change', e => {
     const { name, value } = e.target;
     if (name === 'capa') { activa = value; refrescar(); }
     if (name === 'hilo') { const c = capas[activa]; c.hilo = HILOS.find(h => h[0] === value); if (c.mascara) bordar(c); refrescar(); }
@@ -1910,7 +1882,7 @@ function crearEstudio() {
     e.preventDefault();
     const c = capas[activa]; c.x = lim(c.x + m[0] * .01); c.y = lim(c.y + m[1] * .01); ubicar(c);
   });
-  new ResizeObserver(([m]) => { ancho = m.contentRect.width; ubicar(capas.logo); ubicar(capas.texto); }).observe(caja);
+  new ResizeObserver(([m]) => { if (!m.contentRect.width) return; ancho = m.contentRect.width; ubicar(capas.logo); ubicar(capas.texto); }).observe(caja);
 
   const hayDiseno = () => capas.logo.lienzo || capas.texto.lienzo;
 
@@ -1948,7 +1920,8 @@ function crearEstudio() {
     if (t.lienzo) partes.push(`Texto "${t.contenido}" en letra ${t.fuente}, hilo ${t.hilo[0]}`);
     estado.diseno = partes.join('. ');
     estado.borrador = { ...estado.borrador, custom: true, cuero };
-    cerrar($('#dlgEstudio'));
+    if (estado.borrador.id) history.back();                    /* venía del pedido: regresa a él con el diseño puesto */
+    else { const b = estado.borrador; estado.borrador = null; abrirPedido(onix.id, b, true); }
   });
 
   /* Al abrir ya hay una herradura bordada: cualquier color o tamaño se ve de inmediato */
@@ -2017,8 +1990,8 @@ $('#verTiktok').addEventListener('click', e => {
 /* Enlace compartido: ?modelo=slug abre ese modelo */
 const slug = new URLSearchParams(location.search).get('modelo');
 if (slug) {
-  if (producto(slug)) abrirPedido(slug);
-  else { ponerModeloEnURL(null); avisar('Ese modelo no está en el catálogo'); }
+  if (producto(slug)) { try { history.replaceState(null, '', direccion()); } catch (e) {} abrirPedido(slug); }
+  else { try { history.replaceState(null, '', direccion()); } catch (e) {} avisar('Ese modelo no está en el catálogo'); }
 }
 </script>
 </body>
