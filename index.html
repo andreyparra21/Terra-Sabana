@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="img/logo-terra-sabana.webp" type="image/webp">
-<link rel="preload" as="image" href="img/ts-horse-horus-fucsia.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/bota-cierre-dorado.webp" type="image/webp" fetchpriority="high">
 
 <!-- Fuentes: se cargan sin bloquear la página. Las de bordado NO van aquí: las pide el estudio al abrirse -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -827,9 +827,9 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
          La primera foto va aquí para que aparezca de inmediato; las demás las agrega el JS -->
     <div class="hero-foto" role="region" aria-roledescription="carrusel" aria-label="Modelos Terra Sabana">
       <div class="carro" id="carro">
-        <button class="lamina" type="button" data-accion="pedir" data-id="ts-horse-horus">
-          <img src="img/ts-horse-horus-fucsia.webp" width="1080" height="1080" fetchpriority="high" alt="Botas TS Horse Horus en Cuero Tabaco Petrolizado">
-          <span class="lamina-pie"><b>TS Horse Horus</b><span class="num">$420.000 COP</span></span>
+        <button class="lamina" type="button" data-accion="pedir" data-id="lowely">
+          <img src="img/bota-cierre-dorado.webp" width="1000" height="1000" fetchpriority="high" alt="Bota Lowely con cierre metálico a la vista">
+          <span class="lamina-pie"><b>Lowely</b><span class="num">$360.000 COP</span></span>
         </button>
       </div>
       <div class="carro-ctl">
@@ -1261,11 +1261,18 @@ const PRODUCTOS = [
     sinEstudio: ['Cuero Tabaco Claro'],
     fotos: { 'Cuero Tabaco Claro': 'img/onix-tabaco-claro.webp', 'Cuero Negro': 'img/onix-negro.webp', 'Cuero Miel': 'img/onix-miel.webp', 'Cuero Tabaco Petrolizado': 'img/onix-petrolizado.webp' },
     desc: 'Base limpia en cuero 100% genuino con cordones y cierre lateral interno. Úsala estándar o abre el estudio para probar tu sello, logo o nombre en 15 colores de hilo.' },
+  /* estandar: 0 = sin precio todavía: se muestra y se pregunta por WhatsApp. Al poner los precios se puede pedir como los demás */
+  { id: 'lowely', nombre: 'Lowely', cat: 'botas', estandar: 360000, personalizado: 360000, img: 'img/bota-cierre-dorado.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Nuevo', cierre: 'Sin orejita',
+    desc: 'Bota de cordones con cierre lateral metálico a la vista, vira cosida y suela dentada color miel.' },
   { id: 'onix-tres-tornillos', nombre: 'Ónix Tres Tornillos', cat: 'onix', estandar: 271000, personalizado: 309000, img: 'img/onix-3t-petrolizado.webp', cuero: 'Cuero Tabaco Petrolizado', estudio: true, grasa: true, etiqueta: 'Suela dentada', cierre: 'Sin orejita',
     suela: 'Suela Tres Tornillos', soloSuela: true,
     fotos: { 'Cuero Negro': 'img/onix-3t-negro.webp', 'Cuero Miel': 'img/onix-3t-miel.webp' },
     galeria: [['De lado', 'img/onix-3t-petrolizado-lado.webp', { cuero: 'Cuero Tabaco Petrolizado' }], ['Negra', 'img/onix-3t-negro.webp', { cuero: 'Cuero Negro' }], ['Negra de lado', 'img/onix-3t-negro-lado.webp', { cuero: 'Cuero Negro' }], ['Clara', 'img/onix-3t-miel.webp', { cuero: 'Cuero Miel' }], ['Clara de lado', 'img/onix-3t-miel-lado.webp', { cuero: 'Cuero Miel' }]],
     desc: 'La Ónix con suela Tres Tornillos: dentada, robusta y color miel. Cordones, cierre lateral interno y espacio en la caña para tu logo.' },
+  { id: 'hart-version-2', nombre: 'Hart Versión 2', cat: 'botas', estandar: 350000, personalizado: 350000, img: 'img/hart2-conac.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Nuevo', sinCierre: true, tam: 'media',
+    fotos: { 'Cuero Negro': 'img/hart2-negro.webp' },
+    galeria: [['De lado', 'img/hart2-conac-lado.webp', { cuero: 'Cuero Coñac' }], ['Bordado', 'img/hart2-detalle.webp', { cuero: 'Cuero Coñac' }], ['Suela', 'img/hart2-conac-suela.webp', { cuero: 'Cuero Coñac' }], ['Negra de lado', 'img/hart2-negro-lado.webp', { cuero: 'Cuero Negro' }], ['Negra, suela', 'img/hart2-negro-suela.webp', { cuero: 'Cuero Negro' }]],
+    desc: 'Bota de caña alta sin cordones, con espacio en la caña para bordar tu hierro o emblema, vira cosida y suela dentada color miel.' },
   { id: 'onix-personalizadas', nombre: 'Ónix Personalizadas', cat: 'onix', estandar: 309000, personalizado: 309000, img: 'img/onix-personalizadas.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Más pedida', cierre: 'Con orejita', siempreCustom: true,
     suela: 'Suela Atena',
     fotos: { 'Cuero Tabaco Petrolizado': 'img/pedido-castro.webp', 'Cuero Miel': 'img/pedido-floral.webp' },
@@ -1273,13 +1280,6 @@ const PRODUCTOS = [
     galeria: [['Rancho M&M', 'img/pedido-rancho-mm.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }], ['Los Acasios', 'img/pedido-los-acasios.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Tres Tornillos' }], ['Quiroga', 'img/pedido-quiroga.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['El Palmar', 'img/pedido-el-palmar.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }],
       ['Castro', 'img/pedido-castro.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }], ['Fabricasti', 'img/onix-fabricasti.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['La Cotiza', 'img/pedido-la-cotiza.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['Floral', 'img/pedido-floral.webp', { cuero: 'Cuero Miel', suela: 'Suela Atena' }]],
     desc: 'Referencias bordadas a medida del taller (hierros ganaderos, nombres y emblemas llaneros).' },
-  { id: 'hart-version-2', nombre: 'Hart Versión 2', cat: 'botas', estandar: 350000, personalizado: 350000, img: 'img/hart2-conac.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Nuevo', sinCierre: true, tam: 'media',
-    fotos: { 'Cuero Negro': 'img/hart2-negro.webp' },
-    galeria: [['De lado', 'img/hart2-conac-lado.webp', { cuero: 'Cuero Coñac' }], ['Bordado', 'img/hart2-detalle.webp', { cuero: 'Cuero Coñac' }], ['Suela', 'img/hart2-conac-suela.webp', { cuero: 'Cuero Coñac' }], ['Negra de lado', 'img/hart2-negro-lado.webp', { cuero: 'Cuero Negro' }], ['Negra, suela', 'img/hart2-negro-suela.webp', { cuero: 'Cuero Negro' }]],
-    desc: 'Bota de caña alta sin cordones, con espacio en la caña para bordar tu hierro o emblema, vira cosida y suela dentada color miel.' },
-  /* estandar: 0 = sin precio todavía: se muestra y se pregunta por WhatsApp. Al poner los precios se puede pedir como los demás */
-  { id: 'lowely', nombre: 'Lowely', cat: 'botas', estandar: 360000, personalizado: 360000, img: 'img/bota-cierre-dorado.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Nuevo', cierre: 'Sin orejita',
-    desc: 'Bota de cordones con cierre lateral metálico a la vista, vira cosida y suela dentada color miel.' },
   { id: 'ts-horse-horus', nombre: 'TS Horse Horus', cat: 'botas', estandar: 420000, personalizado: 420000, img: 'img/ts-horse-horus-fucsia.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Edición insignia', sinCierre: true,
     desc: 'Bota vaquera de caña media-alta con elástico lateral reforzado, bordado artesanal en capellada, vira natural cosida y suela dentada.' },
   { id: 'ts-trevor-puro-coleo', nombre: 'TS Trevor Puro Coleo', cat: 'botas', estandar: 381000, personalizado: 381000, img: 'img/ts-trevor-puro-coleo.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Coleo y faena', cierre: 'Sin cierre lateral',
@@ -1379,7 +1379,7 @@ const REALES = [
   { titulo: 'La Cotiza', nota: 'Ónix, bordado dorado', img: 'img/pedido-la-cotiza.webp', id: 'onix-personalizadas' },
   { titulo: 'Motivo floral', nota: 'Ónix en Cuero Miel', img: 'img/pedido-floral.webp', id: 'onix-personalizadas' },
   { titulo: 'Tres Tornillos clara', nota: 'Ónix lista para tu logo', img: 'img/onix-3t-miel.webp', id: 'onix-tres-tornillos' },
-  { titulo: 'Lowely', nota: 'Bota de cordón con cierre a la vista', img: 'img/bota-cierre-dorado.webp', id: '' },
+  { titulo: 'Lowely', nota: 'Bota de cordón con cierre a la vista', img: 'img/bota-cierre-dorado.webp', id: 'lowely' },
   { titulo: 'TP', nota: 'Hart, corona e iniciales', img: 'img/pedido-hart-tp.webp', id: 'hart' },
   { titulo: 'Recién llegada', nota: 'Foto que nos mandó un cliente', img: 'img/cliente-puesta.webp', id: '' }
 ];
@@ -2568,7 +2568,7 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.datase
 
 /* ---------- CARRUSEL DE LA PORTADA ----------
    Usa el desplazamiento nativo (fluido en Safari). Cambia el orden o quita modelos aquí. */
-const CARRUSEL = ['ts-horse-horus', 'onix-tres-tornillos', 'lowely', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
+const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
 {
   const carro = $('#carro'), CADA = 3800, total = CARRUSEL.length;
   const lamina = (p, copia) => `<button class="lamina" type="button" data-accion="pedir" data-id="${p.id}"${copia ? ' tabindex="-1" aria-hidden="true"' : ''} style="background-image:url('${mini(p.img)}')"><img data-src="${p.img}" width="1080" height="1080" decoding="async" alt="${esc(p.nombre)} en ${esc(p.cuero)}"><span class="lamina-pie"><b>${esc(p.nombre)}</b><span class="num">${precioTxt(p)}</span></span></button>`;
