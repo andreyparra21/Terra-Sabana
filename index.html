@@ -594,7 +594,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 /* ==================================================================
    CSS 14 · PASOS, UBICACIÓN, TIKTOK Y PREGUNTAS
    ================================================================== */
-.pasos-sec { padding-top: 0; }
+.pasos-sec { padding-top: clamp(56px, 7vw, 96px); }
 .pasos { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 30px; counter-reset: p; }
 .pasos li { counter-increment: p; position: relative; padding-left: 72px; }
 .pasos li::before { content: counter(p); position: absolute; left: 0; top: -4px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--leather-primary); color: var(--on-leather); font: 700 23px/1 var(--serif); font-variant-numeric: lining-nums; z-index: 1; }
@@ -1311,17 +1311,17 @@ const PRODUCTOS = [
     desc: 'La que se pone el que quiere que le pregunten por las botas. Bordado en el empeine, detalle tricolor y elástico lateral para ponértela sin pelear con cordones.',
     tiene: ['Elástico lateral reforzado, sin cordones', 'Bordado artesanal en el empeine', 'Detalle con los colores de la bandera', 'Dos tiradores arriba para calzarla fácil', 'Vira natural cosida y suela dentada'],
     para: 'Coleo, ferias, cabalgatas y ocasiones especiales' },
-  { id: 'ts-trevor-puro-coleo', nombre: 'TS Trevor Puro Coleo', cat: 'botas', estandar: 381000, personalizado: 381000, img: 'img/ts-trevor-puro-coleo.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Coleo y faena', cierre: 'Sin cierre lateral',
+  { id: 'ts-trevor-puro-coleo', nombre: 'TS Trevor Puro Coleo', cat: 'botas', estandar: 381000, personalizado: 381000, img: 'img/ts-trevor-puro-coleo.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Coleo y faena',
     gancho: 'Hecha para el coleo y la faena',
     desc: 'Una bota firme para jornadas exigentes, con el emblema de coleo bordado en la lengüeta y el talón. Se nota de dónde viene.',
     tiene: ['Emblema COLEO bordado en lengüeta y talón', 'Doble vira para una base más firme', 'Cordones con ojaletes metálicos', 'Suela dentada de buen agarre', 'Se puede personalizar en la caña y el talón'],
     para: 'Coleadores, trabajo de campo y manga de coleo' },
-  { id: 'femm', nombre: 'Femm', cat: 'botas', estandar: 351000, personalizado: 371000, img: 'img/femm.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Femenina', cierre: 'Sin cierre lateral',
+  { id: 'femm', nombre: 'Femm', cat: 'botas', estandar: 351000, personalizado: 371000, img: 'img/femm.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Femenina',
     gancho: 'Con tu nombre y tu caballo',
     desc: 'Bota para mujer, delicada en los detalles y fuerte en el cuero. Lleva flecos en el empeine y la puedes pedir con tu nombre y un caballo bordado.',
     tiene: ['Bordado de nombre y figura ecuestre a pedido', 'Flecos en el empeine', 'Costuras en color que combinan con el bordado', 'Cordones ajustables', 'Cuero genuino con suela cosida'],
     para: 'Cabalgatas, ferias y un regalo que no se olvida' },
-  { id: 'suansi', nombre: 'Suansi', cat: 'botas', estandar: 341000, personalizado: 341000, img: 'img/suansi.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
+  { id: 'suansi', nombre: 'Suansi', cat: 'botas', estandar: 341000, personalizado: 341000, img: 'img/suansi.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: '',
     gancho: 'Alta, suave y sin adornos de más',
     desc: 'Bota alta de cordones en cuero de acabado natural. Es de esas que combinan con todo y agarran carácter con el uso.',
     tiene: ['Caña alta con cordones', 'Cuero suave de acabado natural en tono miel', 'Costuras reforzadas', 'Tirador atrás para calzarla fácil', 'Suela dentada con vira cosida'],
@@ -1340,7 +1340,7 @@ const PRODUCTOS = [
     desc: 'Botín sin cordones, con elástico a los lados y pespunte fino. Va igual de bien con jean que con pantalón.',
     tiene: ['Elástico lateral reforzado, sin cordones ni cierre', 'Tirador arriba para calzarlo fácil', 'Pespunte decorativo en la punta', 'En miel o en bitono café y negro', 'Suela cosida'],
     para: 'Oficina, reuniones, salir de noche y el diario' },
-  { id: 'hart', nombre: 'Hart', cat: 'botas', estandar: 311000, personalizado: 321000, img: 'img/hart.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
+  { id: 'hart', nombre: 'Hart', cat: 'botas', estandar: 311000, personalizado: 321000, img: 'img/hart.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: '',
     fotos: { 'Cuero Tabaco Petrolizado': 'img/pedido-hart-tp.webp', 'Cuero Tabaco Claro': 'img/hart-tabaco-claro.webp', 'Cuero Miel': 'img/hart-miel.webp', 'Cuero Negro': 'img/hart-colores.webp' },
     galeria: [['Todos los colores', 'img/hart-colores.webp'], ['TP, con corona', 'img/pedido-hart-tp.webp', { cuero: 'Cuero Tabaco Petrolizado' }]],
     gancho: 'Caña alta, cordón dorado y presencia',
@@ -1360,13 +1360,13 @@ const PRODUCTOS = [
     desc: 'Puntera cosida y presilla remachada para el trato duro, y un cierre interno para que ponértela no quite tiempo.',
     tiene: ['Cordones y cierre lateral interno', 'Puntera cosida', 'Presilla trasera de cuero con remaches', 'Vira cosida', 'Tres colores: miel bitono, café oscuro y negro'],
     para: 'Trabajo diario, finca y moto' },
-  { id: 'rustico-ts', nombre: 'Rústico TS', cat: 'botas', estandar: 291000, personalizado: 291000, img: 'img/rustico-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Todoterreno', cierre: 'Sin cierre lateral',
+  { id: 'rustico-ts', nombre: 'Rústico TS', cat: 'botas', estandar: 291000, personalizado: 291000, img: 'img/rustico-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Todoterreno',
     fotos: { 'Cuero Tabaco Petrolizado': 'img/rustico-petrolizado.webp', 'Cuero Negro': 'img/rustico-negro.webp' },
     gancho: 'Cuero grueso y cuello acolchado',
     desc: 'Hecha para aguantar sin tallar. El cuello acolchado cuida el tobillo y el cuero grueso responde en el trabajo pesado.',
     tiene: ['Cuero grueso', 'Cuello acolchado en el tobillo', 'Herrajes metálicos en acero inoxidable', 'Refuerzo en el talón', 'Suela dentada con vira cosida'],
     para: 'Trabajo pesado, campo y jornadas largas de pie' },
-  { id: 'blakart', nombre: 'Blakart', cat: 'botas', estandar: 271000, personalizado: 291000, img: 'img/blakart-miel.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Esencial', cierre: 'Sin cierre lateral',
+  { id: 'blakart', nombre: 'Blakart', cat: 'botas', estandar: 271000, personalizado: 291000, img: 'img/blakart-miel.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Esencial',
     galeria: [['Con nombre y emblema', 'img/blakart-bedoya.webp']],
     fotos: { 'Cuero Coñac': 'img/blakart-conac.webp', 'Cuero Negro': 'img/blakart-negro.webp' },
     gancho: 'La esencial: buena bota a buen precio',
@@ -1390,8 +1390,7 @@ const SUELAS = [
 ];
 const CIERRES = [
   { nombre: 'Con orejita', nota: 'Mayor protección y ajuste', img: 'img/cierre-con-orejita.webp' },
-  { nombre: 'Sin orejita', nota: 'Estilo clásico y limpio', img: 'img/cierre-sin-orejita.webp' },
-  { nombre: 'Sin cierre lateral', nota: 'Solo cordón o elástico según modelo', img: 'img/sin-cierre-lateral.webp' }
+  { nombre: 'Sin orejita', nota: 'Estilo clásico y limpio', img: 'img/cierre-sin-orejita.webp' }
 ];
 /* ancho: proporción del dibujo del pie dentro de la bota */
 const HORMAS = [
@@ -1477,7 +1476,7 @@ const estado = {
 /* La suela y el cierre solo se escogen en la Ónix; los demás modelos los traen fijos */
 const eligeAcabado = p => p.cat === 'onix';
 const suelasDe = p => p.soloSuela ? SUELAS.filter(x => x.nombre === p.suela) : SUELAS;
-const cierresDe = p => p.sinCierre ? [CIERRES[2]] : CIERRES;
+const cierresDe = () => CIERRES;
 /* Versión liviana de cada foto (carpeta img/mini). Si agregas una foto sin versión mini, anótala aquí */
 const SIN_MINI = [];
 const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini/');
@@ -1740,7 +1739,7 @@ function pintarMateriales() {
       img.hidden = false; delete img.dataset.respaldo; img.src = c.img;
     }
 const g = estado.gustos, on = [g.suela, g.cierre].filter(Boolean);
-    $('#matAviso').textContent = [[g.cuero, g.horma].filter(Boolean).join(' · ') && `Tu pedido abrirá con ${[g.cuero, g.horma].filter(Boolean).join(' · ')}${g.cuero ? ', si el modelo viene en ese color' : ''}.`, on.length && `En la Ónix también: ${on.join(' · ')}.`].filter(Boolean).join(' ');
+    $('#matAviso').textContent = [[g.cuero, g.horma].filter(Boolean).join(' · ') && `Tu pedido abrirá con ${[g.cuero, g.horma].filter(Boolean).join(' · ')}${g.cuero ? ', si el modelo viene en ese color' : ''}.`, on.length && `${g.cuero || g.horma ? 'En la Ónix también' : 'Tu Ónix abrirá con'}: ${on.join(' · ')}.`].filter(Boolean).join(' ');
   });
 }
 
