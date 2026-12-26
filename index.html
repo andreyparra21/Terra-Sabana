@@ -259,11 +259,15 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 /* En celular: la bota completa bajo el encabezado, y nombre y controles en una franja aparte */
 @media (max-width: 959px) {
   .hero, main > .hero { min-height: 0; }
-  .hero-foto { height: calc(clamp(225px, 32svh, 420px) + 136px + env(safe-area-inset-top)); background: #f4f6fb; }
+  .hero-foto { height: calc(clamp(272px, 37svh, 460px) + 136px + env(safe-area-inset-top)); background: #f4f6fb; }
   .lamina { background-size: 100% auto; background-position: 50% 50%; }
-  .lamina img { top: calc(74px + env(safe-area-inset-top)); bottom: 62px; height: auto; height: calc(100% - 136px - env(safe-area-inset-top)); object-position: 50% 66%; }
+  .lamina img { top: calc(74px + env(safe-area-inset-top)); bottom: 62px; height: auto; height: calc(100% - 136px - env(safe-area-inset-top)); object-position: 50% 52%; }
   .lamina-pie { left: 0; right: 0; bottom: 0; height: 62px; align-content: center; border-radius: 0; background: #f4f6fb; color: #030407; padding: 0 150px 0 var(--margen); }
   .lamina-pie b { white-space: nowrap; }
+  .hero-texto { padding-top: 18px; padding-bottom: 14px; gap: 10px; }
+  .hero h1 { font-size: clamp(28px, 7.5vw, 52px); }
+  .hero-texto p { font-size: 15px; line-height: 1.45; }
+  .hero-texto .btn { padding-inline: 10px; font-size: 14.5px; gap: 6px; white-space: nowrap; } .hero-texto .btn .ico { width: 18px; height: 18px; }
   .carro-ctl { bottom: 9px; } .puntos { display: none !important; }
   .cuenta { display: block; color: #030407; font-weight: 700; font-size: 14px; padding-right: 4px; }
 }
@@ -2110,6 +2114,22 @@ $('#verTiktok').addEventListener('click', e => {
   js.onerror = () => { b.textContent = 'No cargó. Ábrelo en TikTok'; $('#tiktokMarco').textContent = ''; };
   document.body.append(js);
 });
+
+/* Safari a veces muestra una copia vieja guardada. Al abrir (o volver a) la portada se
+   compara la fecha con la del servidor y, si hay una versión más nueva, recarga una sola vez */
+async function revisarVersion() {
+  if (!location.protocol.startsWith('http') || paginaActual()) return;
+  try {
+    const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }), f = r.headers.get('last-modified');
+    if (!r.ok || !f || new Date(f) - new Date(document.lastModified) < 2000) return;
+    if (sessionStorage.getItem('ts-version') === f) return;
+    sessionStorage.setItem('ts-version', f);
+    await fetch(location.pathname, { cache: 'reload' });
+    if (!paginaActual()) location.replace(location.pathname + '?v=' + Date.parse(f));
+  } catch (e) {}
+}
+addEventListener('load', revisarVersion);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(); });
 
 /* Enlace compartido: ?modelo=slug abre ese modelo */
 const slug = new URLSearchParams(location.search).get('modelo');
