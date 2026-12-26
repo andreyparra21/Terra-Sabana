@@ -1274,6 +1274,9 @@ const PRODUCTOS = [
     fotos: { 'Cuero Negro': 'img/hart2-negro.webp' },
     galeria: [['De lado', 'img/hart2-conac-lado.webp', { cuero: 'Cuero Coñac' }], ['Bordado', 'img/hart2-detalle.webp', { cuero: 'Cuero Coñac' }], ['Suela', 'img/hart2-conac-suela.webp', { cuero: 'Cuero Coñac' }], ['Negra de lado', 'img/hart2-negro-lado.webp', { cuero: 'Cuero Negro' }], ['Negra, suela', 'img/hart2-negro-suela.webp', { cuero: 'Cuero Negro' }]],
     desc: 'Bota de caña alta sin cordones, con espacio en la caña para bordar tu hierro o emblema, vira cosida y suela dentada color miel.' },
+  /* estandar: 0 = sin precio todavía: se muestra y se pregunta por WhatsApp. Al poner los precios se puede pedir como los demás */
+  { id: 'lowely', nombre: 'Lowely', cat: 'botas', estandar: 0, personalizado: 0, img: 'img/bota-cierre-dorado.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Nuevo', cierre: 'Sin orejita',
+    desc: 'Bota de cordones con cierre lateral metálico a la vista, vira cosida y suela dentada color miel.' },
   { id: 'ts-horse-horus', nombre: 'TS Horse Horus', cat: 'botas', estandar: 420000, personalizado: 420000, img: 'img/ts-horse-horus-fucsia.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Edición insignia', sinCierre: true,
     desc: 'Bota vaquera de caña media-alta con elástico lateral reforzado, bordado artesanal en capellada, vira natural cosida y suela dentada.' },
   { id: 'ts-trevor-puro-coleo', nombre: 'TS Trevor Puro Coleo', cat: 'botas', estandar: 381000, personalizado: 381000, img: 'img/ts-trevor-puro-coleo.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Coleo y faena', cierre: 'Sin cierre lateral',
@@ -1284,7 +1287,7 @@ const PRODUCTOS = [
     desc: 'Bota alta de cordones en cuero suave de acabado natural con costuras reforzadas y suela dentada.' },
   { id: 'ercce', nombre: 'Ercce', cat: 'botas', estandar: 321000, personalizado: 321000, img: 'img/ercce.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: '', cierre: 'Con orejita',
     desc: 'Bota vaquera de caña media con cierre lateral, pespuntes artesanales en caña y empeine.' },
-  { id: 'botin-ts-chelsea', nombre: 'Botín TS Chelsea', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Clásico', sinCierre: true, tam: 'media',
+  { id: 'botin-ts-chelsea', nombre: 'Botín TS Chelsea', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Clásico', sinCierre: true,
     desc: 'Botín Chelsea en cuero bitono o clásico con elástico lateral reforzado, tirador superior y suela cosida.' },
   { id: 'hart', nombre: 'Hart', cat: 'botas', estandar: 311000, personalizado: 321000, img: 'img/hart.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
     galeria: [['TP, con corona', 'img/pedido-hart-tp.webp', { cuero: 'Cuero Tabaco Petrolizado' }]],
@@ -1368,7 +1371,7 @@ const REALES = [
   { titulo: 'La Cotiza', nota: 'Ónix, bordado dorado', img: 'img/pedido-la-cotiza.webp', id: 'onix-personalizadas' },
   { titulo: 'Motivo floral', nota: 'Ónix en Cuero Miel', img: 'img/pedido-floral.webp', id: 'onix-personalizadas' },
   { titulo: 'Tres Tornillos clara', nota: 'Ónix lista para tu logo', img: 'img/onix-3t-miel.webp', id: 'onix-tres-tornillos' },
-  { titulo: 'Cierre dorado', nota: 'Bota de cordón con cierre a la vista', img: 'img/bota-cierre-dorado.webp', id: '' },
+  { titulo: 'Lowely', nota: 'Bota de cordón con cierre a la vista', img: 'img/bota-cierre-dorado.webp', id: '' },
   { titulo: 'TP', nota: 'Hart, corona e iniciales', img: 'img/pedido-hart-tp.webp', id: 'hart' },
   { titulo: 'Recién llegada', nota: 'Foto que nos mandó un cliente', img: 'img/cliente-puesta.webp', id: '' }
 ];
@@ -1564,6 +1567,7 @@ function sumarHabiles(n, desde = new Date()) {
   while (n > 0) { d.setDate(d.getDate() + 1); if (esHabil(d)) n--; }
   return d;
 }
+const precioTxt = p => p.estandar ? cop(p.estandar) : 'Precio por WhatsApp';
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const fechaCorta = d => `${d.getDate()} de ${MESES[d.getMonth()]}`;
@@ -1586,11 +1590,11 @@ function pintarCatalogo() {
         ${fotoDe(p)}${p.etiqueta ? `<span class="etiqueta">${esc(p.etiqueta)}</span>` : ''}
       </button>
       <h3>${esc(p.nombre)}</h3>
-      <p class="precio num">${cop(p.estandar)}${p.personalizado > p.estandar ? `<span class="nota-precio">${p.estudio ? 'Con logo' : 'Personalizada'} ${cop(p.personalizado)}</span>` : ''}</p>
+      <p class="precio num">${precioTxt(p)}${p.personalizado > p.estandar ? `<span class="nota-precio">${p.estudio ? 'Con logo' : 'Personalizada'} ${cop(p.personalizado)}</span>` : ''}</p>
       ${p.fotos ? `<div class="tonos" role="group" aria-label="Ver ${esc(p.nombre)} en otro cuero">${CUEROS.filter(c => c.nombre === p.cuero || p.fotos[c.nombre]).map(c => `<button class="tono" type="button" data-tono="${esc(c.nombre)}" data-id="${p.id}" style="--tono:${c.hex}" aria-label="${esc(c.nombre)}" title="${esc(c.nombre)}" aria-pressed="${c.nombre === p.cuero}"></button>`).join('')}</div>` : ''}
       <p class="desc">${esc(p.desc)}</p>
       <div class="acciones">
-        <button class="btn btn-cuero" type="button" data-accion="pedir" data-id="${p.id}">Pedir rápido</button>
+        <button class="btn btn-cuero" type="button" data-accion="pedir" data-id="${p.id}">${p.estandar ? 'Pedir rápido' : 'Preguntar precio'}</button>
         ${p.estudio ? '<button class="btn" type="button" data-accion="estudio" data-id="' + p.id + '">Personalizar</button>' : ''}
       </div>
     </article>`).join('');
@@ -1600,7 +1604,7 @@ function pintarCatalogo() {
   ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'ItemList', name: 'Catálogo Terra Sabana',
-    itemListElement: PRODUCTOS.map((p, i) => ({
+    itemListElement: PRODUCTOS.filter(p => p.estandar).map((p, i) => ({
       '@type': 'ListItem', position: i + 1,
       item: {
         '@type': 'Product', name: p.nombre, description: p.desc, image: URL_TIENDA + p.img, material: 'Cuero 100% genuino',
@@ -1675,6 +1679,7 @@ const g = estado.gustos, on = [g.suela, g.cierre].filter(Boolean);
 function abrirPedido(id, previo = {}, reemplaza = false) {
   const p = producto(id);
   if (!p) return;
+  if (!p.estandar) { abrirWhatsApp(`Hola Terra Sabana, quiero saber el precio de la bota ${p.nombre}.`); return; }
   estado.actual = p;
   const g = estado.gustos, suelas = suelasDe(p), cierres = cierresDe(p);
   const valido = (lista, ...v) => v.find(x => lista.some(o => o.nombre === x)) || lista[0].nombre;
@@ -1729,8 +1734,8 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
   const con = RESENAS.filter(x => x.producto === 'Botas' && !x.soloLista), cit = con[PRODUCTOS.indexOf(p) % con.length];
   $('#cita').hidden = !cit;
   if (cit) $('#cita').innerHTML = `<b>«${esc(cit.texto)}»</b><small>Mensaje de un comprador por WhatsApp, ${esc(cit.fecha.toLowerCase())}</small>`;
-  $('#tira').innerHTML = PRODUCTOS.map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"${x.id === id ? ' aria-current="true"' : ''}><i><img src="${mini(x.img)}" alt="" width="92" height="92"></i>${esc(x.nombre)}</button>`).join('');
-  $('#mas').innerHTML = [...PRODUCTOS.filter(x => x.cat === p.cat), ...PRODUCTOS.filter(x => x.cat !== p.cat)].filter(x => x.id !== id && !SIN_MINI.includes(x.img)).slice(0, 8).map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"><span class="foto">${fotoDe(x)}</span><b>${esc(x.nombre)}</b><span class="precio num">${cop(x.estandar)}</span></button>`).join('');
+  $('#tira').innerHTML = PRODUCTOS.filter(x => x.estandar).map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"${x.id === id ? ' aria-current="true"' : ''}><i><img src="${mini(x.img)}" alt="" width="92" height="92"></i>${esc(x.nombre)}</button>`).join('');
+  $('#mas').innerHTML = [...PRODUCTOS.filter(x => x.cat === p.cat), ...PRODUCTOS.filter(x => x.cat !== p.cat)].filter(x => x.id !== id && x.estandar && !SIN_MINI.includes(x.img)).slice(0, 8).map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"><span class="foto">${fotoDe(x)}</span><b>${esc(x.nombre)}</b><span class="precio num">${cop(x.estandar)}</span></button>`).join('');
   mostrarPagina('pagPedido', { id, reemplaza });
   setTimeout(() => medir('ver', p));
   const act = $('#tira [aria-current]'); $('#tira').scrollLeft = act.offsetLeft - $('#tira').clientWidth / 2 + 46;
@@ -2553,10 +2558,10 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.datase
 
 /* ---------- CARRUSEL DE LA PORTADA ----------
    Usa el desplazamiento nativo (fluido en Safari). Cambia el orden o quita modelos aquí. */
-const CARRUSEL = ['ts-horse-horus', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
+const CARRUSEL = ['ts-horse-horus', 'onix-tres-tornillos', 'lowely', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
 {
   const carro = $('#carro'), CADA = 3800, total = CARRUSEL.length;
-  const lamina = (p, copia) => `<button class="lamina" type="button" data-accion="pedir" data-id="${p.id}"${copia ? ' tabindex="-1" aria-hidden="true"' : ''} style="background-image:url('${mini(p.img)}')"><img data-src="${p.img}" width="1080" height="1080" decoding="async" alt="${esc(p.nombre)} en ${esc(p.cuero)}"><span class="lamina-pie"><b>${esc(p.nombre)}</b><span class="num">${cop(p.estandar)}</span></span></button>`;
+  const lamina = (p, copia) => `<button class="lamina" type="button" data-accion="pedir" data-id="${p.id}"${copia ? ' tabindex="-1" aria-hidden="true"' : ''} style="background-image:url('${mini(p.img)}')"><img data-src="${p.img}" width="1080" height="1080" decoding="async" alt="${esc(p.nombre)} en ${esc(p.cuero)}"><span class="lamina-pie"><b>${esc(p.nombre)}</b><span class="num">${precioTxt(p)}</span></span></button>`;
   /* Al final va una copia de la primera para que la vuelta no se note */
   carro.insertAdjacentHTML('beforeend', CARRUSEL.slice(1).map(id => lamina(producto(id))).join('') + lamina(producto(CARRUSEL[0]), true));
   $('#puntos').innerHTML = CARRUSEL.map(() => '<i></i>').join('');
@@ -2786,7 +2791,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) revi
 /* Enlace compartido: ?modelo=slug abre ese modelo */
 const slug = new URLSearchParams(location.search).get('modelo');
 if (slug) {
-  if (producto(slug)) { try { history.replaceState(null, '', direccion()); } catch (e) {} abrirPedido(slug); }
+  if (producto(slug) && !producto(slug).estandar) $('#m-' + slug).scrollIntoView({ block: 'center' });
+  else if (producto(slug)) { try { history.replaceState(null, '', direccion()); } catch (e) {} abrirPedido(slug); }
   else { try { history.replaceState(null, '', direccion()); } catch (e) {} avisar('Ese modelo no está en el catálogo'); }
 }
 </script>
