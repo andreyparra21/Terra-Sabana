@@ -15,9 +15,11 @@
 <meta property="og:title" content="Terra Sabana | Calzado artesanal en cuero">
 <meta property="og:description" content="Botas, botines y cotizas en cuero 100% genuino, cosidos a mano. Elige tu modelo y pide por WhatsApp.">
 <meta property="og:url" content="https://andreyparra21.github.io/Terra-Sabana/">
-<meta property="og:image" content="https://andreyparra21.github.io/Terra-Sabana/img/ts-horse-horus-fucsia.webp">
-<meta property="og:image:type" content="image/webp">
-<meta property="og:image:alt" content="Botas TS Horse Horus de Terra Sabana">
+<meta property="og:image" content="https://andreyparra21.github.io/Terra-Sabana/img/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Botas Ónix y Hart Versión 2 de Terra Sabana">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="img/logo-terra-sabana.webp" type="image/webp">
@@ -662,6 +664,11 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .estrellas label:focus-within { outline: 2px solid #fff; border-radius: 10px; }
 @media (min-width: 760px) { .opinar { grid-template-columns: 1fr 1.2fr; gap: 50px; padding: 44px; } .resenas { columns: 3; } .resenas .promedio { column-span: all; } }
 
+/* Permiso para medir anuncios: una franja discreta, no tapa nada */
+.permiso { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px var(--margen); background: var(--surface-solid); font-size: 14px; }
+.permiso p { flex: 1 1 240px; }
+.pag .permiso { border-radius: 18px; padding: 14px 16px; margin-bottom: 24px; } .permiso .btn { min-height: 44px; padding: 8px 18px; font-size: 14px; }
+
 /* Pedido dentro de la página */
 .campo select { width: 100%; min-height: 48px; padding: 11px 15px; border: 0; border-radius: 14px; background: #fff; color: #030407; font: 400 16px var(--sans); }
 .acepto { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 14.5px; line-height: 1.45; cursor: pointer; position: relative; }
@@ -1002,7 +1009,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <details name="faq"><summary>¿Cuánto se demora?</summary><p>8 días hábiles para pares estándar y 10 para personalizados, más el tiempo de la transportadora.</p></details>
       <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>El flete lo paga el comprador y depende de tu ciudad. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
       <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
-      <details name="faq" id="datos" hidden><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
+      <details name="faq" id="datos"><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Si aceptas la medición de anuncios, Meta y TikTok reciben qué modelos viste, sin tu nombre ni tu celular. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
       <details name="faq"><summary>¿Qué garantía tienen?</summary><p>60 días de garantía artesanal. Las botas y botines llevan Grasa Premium de obsequio para cuidar el cuero.</p></details>
     </div>
   </section>
@@ -1094,6 +1101,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <li><a href="https://whatsapp.com/channel/0029VbERtuf3gvWdXgbFPc1q" target="_blank" rel="noopener">Canal de WhatsApp</a></li>
       <li><a href="https://www.tiktok.com/@terrasabana" target="_blank" rel="noopener">TikTok @terrasabana</a></li>
       <li><a href="https://sites.google.com/view/terra-sabana/pagina-principal" target="_blank" rel="noopener">Google Sites</a></li>
+      <li><a href="#datos">Tratamiento de datos</a></li>
+      <li><a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></li>
     </ul>
   </div>
 </footer>
@@ -1168,6 +1177,9 @@ const TELEFONO = '573125962533';
 /* RECEPTOR DE PEDIDOS: pega aquí la dirección de tu aplicación web de Google (termina en /exec).
    Con la dirección puesta, los pedidos se hacen dentro de la página. Vacío = se envían por WhatsApp. */
 const RECEPTOR = '';
+/* ANUNCIOS: pega aquí los números de tus píxeles para medir la pauta. Vacío = no se carga nada.
+   meta: Administrador de eventos de Facebook e Instagram. tiktok: TikTok Ads, Activos, Eventos. */
+const PAUTA = { meta: '', tiktok: '' };
 const URL_TIENDA = 'https://andreyparra21.github.io/Terra-Sabana/';
 
 const PRODUCTOS = [
@@ -1189,15 +1201,13 @@ const PRODUCTOS = [
     desc: 'Bota de caña alta sin cordones, con espacio en la caña para bordar tu hierro o emblema, vira cosida y suela dentada color miel.' },
   { id: 'ts-trevor-puro-coleo', nombre: 'TS Trevor Puro Coleo', cat: 'botas', estandar: 381000, personalizado: 381000, img: 'img/ts-trevor-puro-coleo.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Coleo y faena', cierre: 'Sin cierre lateral',
     desc: 'Bota de alta resistencia diseñada para el coleo y el trabajo exigente, con doble vira y opción de personalización en caña y talón.' },
-  { id: 'triar', nombre: 'Triar', cat: 'botas', estandar: 361000, personalizado: 361000, img: 'img/triar.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
-    desc: 'Bota artesanal de cuero legítimo con costura reforzada y acabados sobrios.' },
   { id: 'femm', nombre: 'Femm', cat: 'botas', estandar: 351000, personalizado: 371000, img: 'img/femm.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Femenina', cierre: 'Sin cierre lateral',
     desc: 'Diseño femenino artesanal en cuero genuino con opción de bordados ecuestres y detalles personalizados.' },
   { id: 'suansi', nombre: 'Suansi', cat: 'botas', estandar: 341000, personalizado: 341000, img: 'img/suansi.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
     desc: 'Bota alta de cordones en cuero suave de acabado natural con costuras reforzadas y suela dentada.' },
   { id: 'ercce', nombre: 'Ercce', cat: 'botas', estandar: 321000, personalizado: 321000, img: 'img/ercce.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: '', cierre: 'Con orejita',
     desc: 'Bota vaquera de caña media con cierre lateral, pespuntes artesanales en caña y empeine.' },
-  { id: 'botin-ts-chelsea', nombre: 'Botín TS Chelsea', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Clásico', sinCierre: true,
+  { id: 'botin-ts-chelsea', nombre: 'Botín TS Chelsea', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Clásico', sinCierre: true, tam: 'media',
     desc: 'Botín Chelsea en cuero bitono o clásico con elástico lateral reforzado, tirador superior y suela cosida.' },
   { id: 'hart', nombre: 'Hart', cat: 'botas', estandar: 311000, personalizado: 321000, img: 'img/hart.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: '', cierre: 'Sin cierre lateral',
     desc: 'Bota alta de cordones con herrajes en acero inoxidable y suela dentada miel.' },
@@ -1317,7 +1327,7 @@ const eligeAcabado = p => p.cat === 'onix';
 const suelasDe = p => p.cat === 'cotizas' ? [SUELAS[2]] : SUELAS.slice(0, 2);
 const cierresDe = p => p.sinCierre ? [CIERRES[2]] : CIERRES;
 /* Versión liviana de cada foto (carpeta img/mini). Si agregas una foto sin versión mini, anótala aquí */
-const SIN_MINI = ['img/triar.webp', 'img/cotizas-llaneras.webp'];
+const SIN_MINI = ['img/cotizas-llaneras.webp'];
 const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini/');
 const fotoEn = (p, cuero, suela) => p.fotosSuela?.[suela]?.[cuero] || p.fotos?.[cuero] || p.img;
 const precioDe = i => { const p = producto(i.id); return i.custom ? p.personalizado : p.estandar; };
@@ -1607,8 +1617,9 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
   actualizarPedido();
   $('.respaldo', $('#formPedido')).hidden = true;
   $('#tira').innerHTML = PRODUCTOS.map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"${x.id === id ? ' aria-current="true"' : ''}><i><img src="${mini(x.img)}" alt="" width="92" height="92"></i>${esc(x.nombre)}</button>`).join('');
-  $('#mas').innerHTML = [...PRODUCTOS.filter(x => x.cat === p.cat), ...PRODUCTOS.filter(x => x.cat !== p.cat)].filter(x => x.id !== id).slice(0, 8).map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"><span class="foto">${fotoDe(x)}</span><b>${esc(x.nombre)}</b><span class="precio num">${cop(x.estandar)}</span></button>`).join('');
+  $('#mas').innerHTML = [...PRODUCTOS.filter(x => x.cat === p.cat), ...PRODUCTOS.filter(x => x.cat !== p.cat)].filter(x => x.id !== id && !SIN_MINI.includes(x.img)).slice(0, 8).map(x => `<button type="button" data-accion="pedir" data-id="${x.id}"><span class="foto">${fotoDe(x)}</span><b>${esc(x.nombre)}</b><span class="precio num">${cop(x.estandar)}</span></button>`).join('');
   mostrarPagina('pagPedido', { id, reemplaza });
+  setTimeout(() => medir('ver', p));
   const act = $('#tira [aria-current]'); $('#tira').scrollLeft = act.offsetLeft - $('#tira').clientWidth / 2 + 46;
   /* Deja listas las versiones livianas de los otros cueros para que el cambio sea inmediato */
   Object.values(p.fotos || {}).forEach(f => { new Image().src = mini(f); });
@@ -1644,7 +1655,14 @@ function marcar(c, texto) {
    o si falla la señal y vuelve a intentar. */
 let semilla = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 const huella = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
-const origen = (() => { try { const q = new URLSearchParams(location.search).get('utm_source'); return q || (document.referrer ? new URL(document.referrer).hostname : 'directo'); } catch (e) { return 'directo'; } })();
+/* De dónde llegó la persona: se guarda durante la visita para que aparezca en el pedido */
+const origen = (() => {
+  try {
+    const q = new URLSearchParams(location.search), red = q.get('utm_source') || (q.has('ttclid') ? 'tiktok' : q.has('fbclid') ? 'facebook o instagram' : '');
+    if (red) sessionStorage.setItem('ts-origen', [red, q.get('utm_campaign')].filter(Boolean).join(' · ').slice(0, 80));
+    return sessionStorage.getItem('ts-origen') || (document.referrer && !document.referrer.includes(location.host) ? new URL(document.referrer).hostname : 'directo');
+  } catch (e) { return 'directo'; }
+})();
 async function mandar(datos) {
   const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 25000);
   try {
@@ -1673,6 +1691,7 @@ function confirmarPedido(form, items, pago, alTerminar) {
         total: c.total, anticipo: c.anticipo, modalidad: c.contra ? 'Contraentrega' : 'Fabricación'
       });
       semilla = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      medir('pedido', items.length === 1 ? producto(items[0].id) : null, c.total);
       alTerminar();
       mostrarListo(j.numero, items, c);
     } catch (e) {
@@ -1803,6 +1822,7 @@ function mensaje(items, pago) {
   l.push(`Entrega de fabricación: ${c.dias} días hábiles`, 'Envío: Inter Rapidísimo, flete a cargo del comprador');
   if (items.some(i => producto(i.id).grasa)) l.push('Obsequio: Grasa Premium en botas y botines');
   l.push('', '*Datos de envío*', `Nombre: ${d.nombre}`, `Ciudad: ${d.ciudad}`, `Cédula: ${d.cedula}`);
+  if (origen !== 'directo') l.push('', `Llegué por: ${origen}`);
   if (items.some(i => i.diseno)) l.push('', 'Adjunto la imagen de mi diseño.');
   return l.join('\n');
 }
@@ -1854,7 +1874,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && paginaActual()) vol
 
 document.addEventListener('click', e => {
   /* Los enlaces del encabezado, desde una página interna, regresan primero a la portada */
-  const ancla = e.target.closest('.cabecera a[href^="#"]');
+  const ancla = e.target.closest('.cabecera a[href^="#"], footer a[href^="#"], .opinar a[href^="#"]');
   if (ancla && paginaActual()) {
     e.preventDefault();
     mostrarInicio(0);
@@ -1900,7 +1920,7 @@ document.addEventListener('click', e => {
     case 'carrito': if (paginaActual() !== 'pagCarrito') abrirCarrito(); break;
     case 'ir-catalogo': mostrarInicio(0); try { history.replaceState(null, '', direccion()); } catch (x) {} $('#catalogo').scrollIntoView(); break;
     case 'agregar': {
-      agregar(leerPedido()); volarAlCarrito($('#pedCuerpo .foto img')); volver(); vibrar(); avisar('Par añadido a tu cotización'); break;
+      { const i = leerPedido(); agregar(i); medir('carrito', producto(i.id), precioDe(i) * i.cant); } volarAlCarrito($('#pedCuerpo .foto img')); volver(); vibrar(); avisar('Par añadido a tu cotización'); break;
     }
     case 'compartir': compartirModelo(); break;
     case 'seguir': mostrarInicio(0); try { history.replaceState(null, '', direccion()); } catch (x) {} $('#catalogo').scrollIntoView(); break;
@@ -1938,7 +1958,7 @@ $('#formPedido').addEventListener('submit', e => {
   if (!validar(e.target)) return;
   const i = leerPedido(), pago = e.target.elements.pago.value;
   if (RECEPTOR) confirmarPedido(e.target, [i], pago, () => { estado.diseno = ''; });
-  else enviarPedido(e.target, mensaje([i], pago));
+  else { medir('pedido', producto(i.id), calcular([i], pago).total); enviarPedido(e.target, mensaje([i], pago)); }
 });
 $('#formCarrito').addEventListener('change', e => {
   if (e.target.name === 'pago') { estado.pago = e.target.value; sincronizar(); $('#carPago input:checked').focus(); }
@@ -1948,7 +1968,7 @@ $('#formCarrito').addEventListener('submit', e => {
   e.preventDefault();
   if (!estado.carrito.length || !validar(e.target)) return;
   if (RECEPTOR) confirmarPedido(e.target, [...estado.carrito], estado.pago, () => { estado.carrito = []; sincronizar(); });
-  else enviarPedido(e.target, mensaje(estado.carrito, estado.pago));
+  else { medir('pedido', null, calcular(estado.carrito, estado.pago).total); enviarPedido(e.target, mensaje(estado.carrito, estado.pago)); }
 });
 
 /* Tema claro / oscuro */
@@ -2382,7 +2402,7 @@ $('#formResena').addEventListener('input', e => { if (e.target.value) marcar(e.t
 if (RECEPTOR) {
   document.querySelectorAll('[data-texto]').forEach(x => { x.textContent = x.dataset.texto; });
   document.querySelectorAll('#pagPedido [type=submit] .ico, #pagCarrito [type=submit] .ico').forEach(x => x.remove());
-  $('#ayuda').hidden = $('#datos').hidden = false;
+  $('#ayuda').hidden = false;
   const pasos = document.querySelectorAll('.pasos li');
   $('h3', pasos[1]).textContent = 'Confirma ahí mismo'; $('p', pasos[1]).textContent = 'Escribe tus datos, toca Confirmar pedido y te damos un número. No tienes que enviar mensajes.';
   const f = $('#formAyuda').elements;
@@ -2393,12 +2413,45 @@ if (RECEPTOR) {
     const cel = soloCelular(f['a-celular'].value), mal = [['a-nombre', f['a-nombre'].value.trim().length < 2 && 'Escribe tu nombre'], ['a-celular', !VALE.celular(cel) && FALTA.celular], ['a-acepta', !f['a-acepta'].checked && 'Marca esta casilla para poder contactarte']].filter(([k, m]) => { marcar(f[k], m || ''); return m; });
     if (mal.length) { f[mal[0][0]].focus(); return; }
     ocupado($('[type=submit]', e.target), async () => {
-      try { await mandar({ tipo: 'interesado', acepta: true, web: f.web.value, nombre: f['a-nombre'].value.trim(), celular: cel, modelo: f['a-modelo'].value, mensaje: f['a-mensaje'].value.trim() }); e.target.reset(); avisar('Listo. Te escribimos pronto.'); }
+      try { await mandar({ tipo: 'interesado', acepta: true, web: f.web.value, nombre: f['a-nombre'].value.trim(), celular: cel, modelo: f['a-modelo'].value, mensaje: f['a-mensaje'].value.trim() }); medir('interesado'); e.target.reset(); avisar('Listo. Te escribimos pronto.'); }
       catch (x) { avisar('No se pudo enviar. Intenta otra vez.'); }
     });
   });
-  document.addEventListener('click', e => { if (e.target.closest('a[href="#datos"]')) $('#datos').open = true; });
 }
+
+/* ---------- MEDICIÓN DE ANUNCIOS ----------
+   Solo funciona si hay píxeles en PAUTA y la persona acepta. Nunca se envían nombre, celular ni cédula. */
+const EVENTOS = { ver: ['ViewContent', 'ViewContent'], carrito: ['AddToCart', 'AddToCart'], pedido: ['Lead', 'SubmitForm'], whatsapp: ['Contact', 'Contact'], interesado: ['CompleteRegistration', 'CompleteRegistration'] };
+let midiendo = false;
+function medir(que, p, valor) {
+  if (!midiendo) return;
+  const [m, t] = EVENTOS[que], d = p ? { content_ids: [p.id], content_name: p.nombre, content_type: 'product', value: valor || p.estandar, currency: 'COP' } : valor ? { value: valor, currency: 'COP' } : {};
+  try { if (PAUTA.meta) fbq('track', m, d); } catch (e) {}
+  try { if (PAUTA.tiktok) ttq.track(t, p ? { contents: [{ content_id: p.id, content_name: p.nombre, content_type: 'product' }], value: d.value, currency: 'COP' } : d); } catch (e) {}
+}
+function encenderPixeles() {
+  midiendo = true;
+  if (PAUTA.meta) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PAUTA.meta); fbq('track', 'PageView');
+  }
+  if (PAUTA.tiktok) {
+    !function (w, d, t) { w.TiktokAnalyticsObject = t; var q = w[t] = w[t] || []; q.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent']; q.setAndDefer = function (o, m) { o[m] = function () { o.push([m].concat([].slice.call(arguments, 0))); }; }; q.methods.forEach(function (m) { q.setAndDefer(q, m); }); q.load = function (id, n) { var r = 'https://analytics.tiktok.com/i18n/pixel/events.js'; q._i = q._i || {}; q._i[id] = []; q._i[id]._u = r; q._t = q._t || {}; q._t[id] = +new Date; q._o = q._o || {}; q._o[id] = n || {}; var s = d.createElement('script'); s.async = !0; s.src = r + '?sdkid=' + id + '&lib=' + t; var a = d.getElementsByTagName('script')[0]; a.parentNode.insertBefore(s, a); }; q.load(PAUTA.tiktok); q.page(); }(window, document, 'ttq');
+  }
+}
+if (PAUTA.meta || PAUTA.tiktok) {
+  const dijo = leer('ts-medir', null);
+  if (dijo === true) encenderPixeles();
+  else if (dijo === null) {
+    const a = document.createElement('div');
+    a.className = 'permiso';
+    a.innerHTML = '<p>¿Nos dejas medir tu visita para mejorar los anuncios? <a href="#datos">Más información</a></p><button class="btn" type="button">No</button><button class="btn btn-cuero" type="button">Sí, acepto</button>';
+    /* En la portada va debajo de las botas; si llegó directo a un modelo, bajo «Otros modelos» */
+    (new URLSearchParams(location.search).get('modelo') ? $('#tira') : $('.hero')).after(a);
+    a.querySelectorAll('button').forEach((b, n) => b.addEventListener('click', () => { guardar('ts-medir', !!n); a.remove(); if (n) encenderPixeles(); }));
+  }
+}
+document.addEventListener('click', e => { if (e.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]')) medir('whatsapp'); if (e.target.closest('a[href="#datos"]')) $('#datos').open = true; });
 
 /* Mapa y TikTok pesan mucho: se cargan únicamente si la persona los pide */
 $('#verMapa').addEventListener('click', e => {
@@ -2428,7 +2481,7 @@ async function revisarVersion() {
     if (sessionStorage.getItem('ts-version') === f) return;
     sessionStorage.setItem('ts-version', f);
     await fetch(location.pathname, { cache: 'reload' });
-    if (!paginaActual()) location.replace(location.pathname + '?v=' + Date.parse(f));
+    if (!paginaActual()) { const u = new URL(location.href); u.searchParams.set('v', Date.parse(f)); location.replace(u); }
   } catch (e) {}
 }
 addEventListener('load', revisarVersion);
