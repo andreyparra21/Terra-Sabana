@@ -6,8 +6,8 @@
   "start_url": "./?utm_source=pantalla-de-inicio",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f8f1e7",
-  "theme_color": "#f8f1e7",
+  "background_color": "#fafaf8",
+  "theme_color": "#fafaf8",
   "icons": [
     { "src": "img/icono-180.png", "sizes": "180x180", "type": "image/png" },
     { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png" }
