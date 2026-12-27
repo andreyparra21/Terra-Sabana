@@ -69,9 +69,9 @@
       lo reemplaza UNA sola vez por un dibujo SVG incrustado (sin más peticiones). */
 (function () {
   try { if (localStorage.getItem('ts-tema-3') === 'nocturno') document.documentElement.dataset.tema = 'nocturno'; } catch (e) {}
-  /* Presentación: una vez por sesión y nunca con movimiento reducido. Dura 2,4 s y corre solo con CSS */
+  /* Presentación: una vez por sesión, nunca con movimiento reducido ni en enlaces que abren una bota (?modelo=, los de los anuncios). Dura 2,4 s y corre solo con CSS */
   try {
-    if (!sessionStorage.getItem('ts-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!/[?&]modelo=/.test(location.search) && !sessionStorage.getItem('ts-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       sessionStorage.setItem('ts-intro', '1');
       document.documentElement.classList.add('con-intro');
       var f = document.createElement('link');
