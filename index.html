@@ -1827,7 +1827,10 @@ function festivos(y) {
   [-3, -2, 43, 64, 71].forEach(k => f.add(de(k).toDateString()));
   return f;
 }
-const esHabil = d => d.getDay() % 6 !== 0 && !festivos(d.getFullYear()).has(d.toDateString());
+/* Días en que el taller no trabaja además de los festivos: agrega aquí más fechas, 'año-mes-día' */
+const TALLER_CERRADO = ['2026-12-31'];
+const cerrado = d => TALLER_CERRADO.includes([d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'));
+const esHabil = d => d.getDay() % 6 !== 0 && !cerrado(d) && !festivos(d.getFullYear()).has(d.toDateString());
 /* La fecha siempre es la de Colombia, aunque el celular tenga otra zona horaria */
 function hoyColombia() {
   try { const [a, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number); if (a && m && d) return new Date(a, m - 1, d); } catch (e) {}
@@ -3126,7 +3129,8 @@ $('#formResena').addEventListener('input', e => { if (e.target.value) marcar(e.t
 /* Tiempo de elaboración: fechas reales según el día en que se mira la página */
 function pintarTiempo(dias) {
   const bordado = dias === 10, hoy = hoyColombia(), inicio = sumarHabiles(1), fin = sumarHabiles(dias);
-  const descanso = esHabil(hoy) ? '' : ` Hoy es ${hoy.getDay() % 6 ? 'festivo' : DIAS[hoy.getDay()]}: los días hábiles empiezan a contar el ${fechaLarga(inicio)}.`;
+  const cierres = TALLER_CERRADO.map(x => new Date(x + 'T00:00:00')).filter(d => d > hoy && d < fin).map(fechaCorta);
+  const descanso = (esHabil(hoy) ? '' : ` ${cerrado(hoy) ? 'Hoy el taller no trabaja' : 'Hoy es ' + (hoy.getDay() % 6 ? 'festivo' : DIAS[hoy.getDay()])}: los días hábiles empiezan a contar el ${fechaLarga(inicio)}.`) + (cierres.length ? ` El taller no trabaja el ${cierres.join(' ni el ')}; ya está descontado.` : '');
   $('#tiempoFecha').textContent = fechaLarga(fin);
   $('#taller').innerHTML = [
     ['Confirmas y abonas la mitad', `Hoy, ${fechaCorta(hoy)}`, 'Revisamos contigo talla, horma y cuero antes de cortar.' + descanso],
