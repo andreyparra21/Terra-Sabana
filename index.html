@@ -6,7 +6,7 @@
 <title>Terra Sabana | Calzado artesanal en cuero 100% genuino</title>
 <meta name="description" content="Botas y botines en cuero 100% genuino, cosidos a mano y hechos a tu medida. Pide por WhatsApp con envíos a toda Colombia.">
 <meta name="theme-color" content="#f8f1e7">
-<link rel="canonical" href="https://andreyparra21.github.io/Terra-Sabana/">
+<link rel="canonical" href="https://terrasabana.com.co/">
 
 <!-- Vista previa al compartir en WhatsApp, TikTok y redes -->
 <meta property="og:type" content="website">
@@ -14,8 +14,8 @@
 <meta property="og:site_name" content="Terra Sabana">
 <meta property="og:title" content="Terra Sabana | Calzado artesanal en cuero">
 <meta property="og:description" content="Botas y botines en cuero 100% genuino, cosidos a mano. Elige tu modelo y pide por WhatsApp.">
-<meta property="og:url" content="https://andreyparra21.github.io/Terra-Sabana/">
-<meta property="og:image" content="https://andreyparra21.github.io/Terra-Sabana/img/vista-previa.jpg">
+<meta property="og:url" content="https://terrasabana.com.co/">
+<meta property="og:image" content="https://terrasabana.com.co/img/vista-previa.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,9 +40,9 @@
   "@type": "Store",
   "name": "Terra Sabana",
   "description": "Tienda virtual colombiana de calzado artesanal en cuero 100% genuino cosido a mano.",
-  "url": "https://andreyparra21.github.io/Terra-Sabana/",
-  "logo": "https://andreyparra21.github.io/Terra-Sabana/img/logo-terra-sabana.webp",
-  "image": "https://andreyparra21.github.io/Terra-Sabana/img/ts-horse-horus-fucsia.webp",
+  "url": "https://terrasabana.com.co/",
+  "logo": "https://terrasabana.com.co/img/logo-terra-sabana.webp",
+  "image": "https://terrasabana.com.co/img/ts-horse-horus-fucsia.webp",
   "telephone": "+573125962533",
   "currenciesAccepted": "COP",
   "paymentAccepted": "Nequi, Daviplata, transferencia bancaria",
@@ -1328,7 +1328,8 @@ const RECEPTOR = '';
 const PAUTA = { meta: '', tiktok: '' };
 /* DATOS LEGALES DEL VENDEDOR: salen al pie de la página. Lo que quede vacío no se muestra */
 const LEGAL = { nombre: '', nit: '', direccion: '', correo: '' };
-const URL_TIENDA = 'https://andreyparra21.github.io/Terra-Sabana/';
+/* En el dominio propio usa la misma dirección que está abierta */
+const URL_TIENDA = location.hostname === 'terrasabana.com.co' ? location.origin + '/' : 'https://terrasabana.com.co/';
 
 const PRODUCTOS = [
   { id: 'onix-sin-personalizar', nombre: 'Ónix Sin Personalizar', cat: 'onix', estandar: 271000, personalizado: 309000, img: 'img/onix-conac.webp', cuero: 'Cuero Coñac', estudio: true, grasa: true, etiqueta: 'Prueba tu logo', cierre: 'Con orejita', tam: 'grande',
