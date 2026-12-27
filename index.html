@@ -952,7 +952,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <div class="video-cuerpo" id="confCuerpo" inert><div><div class="conf-dentro">
       <ul class="garantes">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Garantía de 60 días.</b> Si sale con un defecto de elaboración, respondemos por tu calzado.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pagas la mitad para empezar.</b> Nequi, Daviplata o transferencia. Un solo par estándar también va contraentrega.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pagas la mitad para empezar</b> y la otra mitad cuando tu par esté listo, antes de despacharlo. Un solo par estándar también va contraentrega.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sigues tu envío.</b> Te damos el número de guía de Inter Rapidísimo. Si tu compra pasa de $500.000, el envío es gratis; si no, el flete lo pagas tú.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sabes quién te vende.</b> Taller en Tame, Arauca, con atención directa en el +57 312 596 2533.</span></li>
       </ul>
@@ -1027,7 +1027,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     <ol class="pasos rev">
       <li><h3>Elige modelo y talla</h3><p>Toca «Pedir rápido» y marca talla, cuero y horma. En la Ónix también eliges suela, cierre y puedes probar tu logo.</p></li>
       <li><h3>Envía por WhatsApp</h3><p>El pedido se escribe solo, con el total y el anticipo. Tú solo lo envías.</p></li>
-      <li><h3>Lo hacemos y sale</h3><p>En 8 a 10 días hábiles está listo y lo despachamos por Inter Rapidísimo.</p></li>
+      <li><h3>Lo hacemos y sale</h3><p>En 8 a 10 días hábiles está listo. Pagas la otra mitad y lo despachamos por Inter Rapidísimo.</p></li>
     </ol>
   </section>
 
@@ -1132,8 +1132,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <section class="banda preguntas" aria-labelledby="tituloPre">
     <h2 id="tituloPre">Preguntas frecuentes</h2>
     <div>
-      <details name="faq"><summary>¿Cómo pago?</summary><p>Con el 50% de anticipo empezamos a fabricar. Recibimos Nequi, Daviplata y transferencia bancaria.</p></details>
-      <details name="faq"><summary>¿Hay contraentrega?</summary><p>Sí, para un solo par estándar, sin logo ni personalización. Pedimos un anticipo aproximado de $40.000 o $50.000 COP según el modelo.</p></details>
+      <details name="faq"><summary>¿Cómo pago?</summary><p>En dos partes: 50% de anticipo para empezar a fabricar y el otro 50% cuando tu par esté listo, antes de despacharlo. Recibimos Nequi, Daviplata y transferencia bancaria.</p></details>
+      <details name="faq"><summary>¿Hay contraentrega?</summary><p>Sí, para un solo par estándar, sin logo ni personalización. Pedimos un anticipo aproximado de $40.000 o $50.000 COP según el modelo, y el resto lo pagas al recibir.</p></details>
       <details name="faq"><summary>¿Cuánto se demora?</summary><p>8 días hábiles para pares estándar y 10 para personalizados, contados desde el anticipo y sin sábados, domingos ni festivos. A eso súmale el tiempo de la transportadora hasta tu ciudad.</p></details>
       <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>En compras de más de $500.000 el envío es gratis a toda Colombia y va un obsequio sorpresa de Terra Sabana. Con dos pares ya llegas a ese valor. Para un solo par, el flete lo paga el comprador y depende de tu ciudad. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
       <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
@@ -1727,6 +1727,7 @@ const fechaLarga = d => `${DIAS[d.getDay()]} ${fechaCorta(d)}`;
 const totalesHTML = c => `
   <div class="fila"><span>Total</span><span class="num">${cop(c.total)}</span></div>
   <div class="fila"><span>${c.contra ? 'Anticipo aproximado' : 'Anticipo 50%'}</span><strong class="num">${cop(c.anticipo)}</strong></div>
+  <div class="fila"><span>${c.contra ? 'Al recibir' : 'Antes de despachar'}</span><strong class="num">${cop(c.saldo)}</strong></div>
   <div class="fila suave plazo"><span>Listo en ${c.dias} días hábiles</span><span>${c.gratis ? 'Envío gratis' : 'Flete aparte'}</span></div>
   <div class="fila"><span>Si abonas hoy, queda listo</span><strong>${fechaCorta(sumarHabiles(c.dias))}</strong></div>
   ${!c.total ? '' : c.gratis ? '<p class="promo ya">Tu envío va gratis y llevas un obsequio sorpresa de Terra Sabana.</p>' : `<div class="promo"><p>Suma otro par: te faltan ${cop(c.falta)} para <b>envío gratis y un obsequio sorpresa</b>.</p><i style="--p:${Math.round(c.total / REGLAS.envioGratis * 100)}%"></i></div>`}`;
@@ -1991,7 +1992,7 @@ function confirmarPedido(form, items, pago, alTerminar) {
 function mostrarListo(numero, items, c) {
   $('#listoNumero').textContent = 'Pedido ' + numero;
   $('#listoResumen').innerHTML = items.map(i => `<div><strong>${esc(producto(i.id).nombre)}</strong><p class="suave">${detalle(i)} · ${i.cant} ${i.cant === 1 ? 'par' : 'pares'}</p></div>`).join('') + `<div class="totales">${totalesHTML(c)}</div>`;
-  $('#listoPasos').innerHTML = [`Te escribimos al ${esc(estado.datos.celular)} para ${c.gratis ? 'confirmar tu envío gratis' : 'confirmar el flete'} y recibir el anticipo de ${cop(c.anticipo)}.`, `Con el anticipo empezamos a hacer tu par: ${c.dias} días hábiles.`, 'Lo despachamos por Inter Rapidísimo y te damos el número de guía.'].map(x => `<li>${x}</li>`).join('');
+  $('#listoPasos').innerHTML = [`Te escribimos al ${esc(estado.datos.celular)} para ${c.gratis ? 'confirmar tu envío gratis' : 'confirmar el flete'} y recibir el anticipo de ${cop(c.anticipo)}.`, `Con el anticipo empezamos a hacer tu par: ${c.dias} días hábiles.`, c.contra ? 'Lo despachamos por Inter Rapidísimo con número de guía y pagas el resto al recibir.' : `Cuando esté listo pagas los ${cop(c.saldo)} que faltan, lo despachamos por Inter Rapidísimo y te damos el número de guía.`].map(x => `<li>${x}</li>`).join('');
   $('#listoWa').href = enlaceWA(`Hola Terra Sabana, tengo una pregunta sobre mi pedido ${numero}.`);
   mostrarPagina('pagListo', { reemplaza: true });
   $('#listoTitulo').focus({ preventScroll: true });
@@ -2117,7 +2118,7 @@ function mensaje(items, pago) {
   });
   l.push(`*Total: ${cop(c.total)}*`);
   if (c.contra) l.push('Modalidad: Contraentrega (1 par estándar)', `Anticipo aproximado: ${cop(c.anticipo)}`, `Saldo aproximado al recibir: ${cop(c.saldo)}`);
-  else l.push('Modalidad: Fabricación', `Anticipo 50%: ${cop(c.anticipo)}`, `Saldo: ${cop(c.saldo)}`);
+  else l.push('Modalidad: Fabricación', `Anticipo 50%: ${cop(c.anticipo)}`, `Saldo antes de despachar: ${cop(c.saldo)}`);
   l.push(`Entrega de fabricación: ${c.dias} días hábiles`, c.gratis ? 'Envío: GRATIS por Inter Rapidísimo' : 'Envío: Inter Rapidísimo, flete a cargo del comprador', ...(c.gratis ? ['Incluye obsequio sorpresa de Terra Sabana (compra de más de $500.000)'] : []));
   if (items.some(i => producto(i.id).grasa)) l.push('Obsequio: Grasa Premium en botas y botines');
   l.push('', '*Datos de envío*', `Nombre: ${d.nombre}`, `Ciudad: ${d.ciudad}`, `Cédula: ${d.cedula}`, `Celular: ${d.celular}`);
@@ -2887,7 +2888,7 @@ function pintarTiempo(dias) {
     ...(bordado ? [['Bordado', '', 'Tu nombre, hierro o logo se borda en la pieza antes de armar la bota.']] : []),
     ['Armado y montada', '', 'Se unen las piezas y se montan en la horma de tu talla.'],
     ['Cosida a mano', '', 'Se cose la suela y se revisan los acabados.'],
-    ['Lista para despachar', fechaCorta(fin), 'La empacamos y sale por Inter Rapidísimo con número de guía.']
+    ['Lista para despachar', fechaCorta(fin), 'Pagas la otra mitad, la empacamos y sale por Inter Rapidísimo con número de guía.']
   ].map(([t, f, x]) => `<li><b>${t}</b>${f ? `<time>${f}</time>` : '<span></span>'}<p>${x}</p></li>`).join('');
 }
 pintarTiempo(8);
