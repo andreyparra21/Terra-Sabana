@@ -260,29 +260,22 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 /* ==================================================================
    CSS 6 · HERO
    ================================================================== */
-.hero { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100svh - 96px); }
+.hero { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100vh - 96px); min-height: calc(100dvh - 96px); }
 .hero-foto {
   position: relative; overflow: hidden; min-height: 300px;
   background: #f6f7f4;
   border-radius: 0 0 34px 34px;
 }
-/* Cambio de bota en vertical. Orden: fondo < halo < sombra < botas < textos y controles */
-@property --tono { syntax: '<color>'; inherits: true; initial-value: #f3efe8; }
-@property --aura { syntax: '<color>'; inherits: true; initial-value: #d9b896; }
-.hero-foto { --tono: #f3efe8; --aura: #d9b896; --swap-distance: 125%; transition: --tono 700ms var(--curva), --aura 700ms var(--curva); overflow: clip; }
-.carro { position: absolute; inset: 0; overflow: hidden; overflow: clip; isolation: isolate; touch-action: pan-y; background: radial-gradient(75% 70% at 50% 46%, #ffffff 0%, var(--tono) 100%); }
+/* Cambio de bota en vertical. Orden: fondo < botas < textos y controles. Sin halo ni sombras añadidas */
+@property --tono { syntax: '<color>'; inherits: true; initial-value: #f8f6f3; }
+.hero-foto { --tono: #f8f6f3; --swap-distance: 125%; transition: --tono 700ms var(--curva); overflow: clip; }
+.carro { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: pan-y; background: var(--tono); }
 .lamina { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; }
 .lamina.fuera { visibility: hidden; }
-/* multiply: el blanco de la foto toma el tono del fondo y no se nota el cuadro */
-.lamina img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; mix-blend-mode: multiply; -webkit-mask: linear-gradient(transparent, #000 7%, #000 95%, transparent); mask: linear-gradient(transparent, #000 7%, #000 95%, transparent); -webkit-user-drag: none; transition: scale .4s var(--curva); }
+/* Foto con su color real. Solo se suavizan las orillas de arriba y abajo para que no se vea un corte al moverse */
+.lamina img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; -webkit-mask: linear-gradient(transparent, #000 5%, #000 96%, transparent); mask: linear-gradient(transparent, #000 5%, #000 96%, transparent); -webkit-user-drag: none; transition: scale .4s var(--curva); }
 .lamina:active img { scale: .985; }
 @media (hover: hover) and (pointer: fine) { .lamina:hover img { scale: 1.012; } }
-.halo { position: absolute; z-index: 0; left: 50%; top: 45%; width: clamp(220px, 55vmin, 520px); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
-.halo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: .5; background: conic-gradient(from 0deg, var(--aura), transparent 28%, var(--aura) 50%, transparent 78%, var(--aura)); -webkit-mask: radial-gradient(closest-side, transparent 34%, #000 66%, transparent 100%); mask: radial-gradient(closest-side, transparent 34%, #000 66%, transparent 100%); animation: vortice 28s linear infinite; }
-.quieto .halo::before { animation-play-state: paused; }
-@keyframes vortice { to { rotate: 360deg; } }
-/* Las fotos ya traen su sombra real: esta solo acompaña la salida y la llegada */
-.sombra { position: absolute; z-index: 1; left: 50%; bottom: 12%; width: clamp(200px, 70%, 620px); height: clamp(16px, 4%, 30px); margin-left: calc(clamp(200px, 70%, 620px) / -2); border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgba(0, 31, 3, .34), transparent); }
 .lamina:focus-visible { outline-offset: -6px; }
 .lamina-pie { position: absolute; z-index: 4; left: 16px; bottom: 16px; display: grid; padding: 10px 18px 11px; border-radius: 18px; background: #001f03; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; }
 .lamina-pie b { font: 700 19px/1.2 var(--serif); }
@@ -294,16 +287,14 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 @media (max-width: 959px) {
   .hero, main > .hero { min-height: 0; }
   .hero-foto { height: calc(clamp(304px, 40svh, 500px) + 62px + env(safe-area-inset-top)); }
-  .carro::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 62px; background: var(--tono); }
-  .halo { top: calc((100% - 62px) / 2); } .sombra { bottom: calc(62px + 5%); }
   .lamina img { top: env(safe-area-inset-top); bottom: 62px; height: calc(100% - 62px - env(safe-area-inset-top)); object-position: 50% 42%; }
-  .lamina-pie { left: 0; right: 0; bottom: 0; height: 62px; align-content: center; border-radius: 0; background: none; color: #001f03; padding: 0 150px 0 var(--margen); }
+  .lamina-pie { left: 0; right: 0; bottom: 0; height: 62px; align-content: center; border-radius: 0; right: 150px; background: none; color: #001f03; padding: 0 0 0 var(--margen); }
   .lamina-pie b { white-space: nowrap; }
   .hero .hero-texto { padding-top: 12px; padding-bottom: 14px; gap: 9px; }
   .hero h1 { font-size: clamp(28px, 7.5vw, 52px); }
   .hero-texto p { font-size: 15px; line-height: 1.45; }
   .hero-texto .btn { padding-inline: 10px; font-size: 14.5px; gap: 6px; white-space: nowrap; } .hero-texto .btn .ico { width: 18px; height: 18px; }
-  .carro-ctl { bottom: 9px; } .puntos { display: none !important; }
+  .carro-ctl { z-index: 3; left: 0; right: 0; bottom: 0; height: 62px; padding-right: 12px; justify-content: flex-end; background: var(--tono); } .puntos { display: none !important; }
   .cuenta { display: block; color: #001f03; font-weight: 700; font-size: 14px; padding-right: 4px; }
 }
 .puntos { display: flex; gap: 5px; padding: 8px 10px; border-radius: 99px; background: rgba(0, 31, 3, .82); }
@@ -867,32 +858,27 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   .rev { opacity: 1; transform: none; }
 }
 /* ==================================================================
-   CSS · PRESENTACIÓN DE ENTRADA (colores propios, no usa los de la tienda)
+   CSS · PRESENTACIÓN DE ENTRADA (verde, marfil y naranja de la tienda)
    ================================================================== */
 #intro { display: none; }
 .con-intro #intro {
-  --oro: #C4A265; --marfil: #F3EDE2; --topo: #9A8D7D; --peso: cubic-bezier(0.22, 1, 0.36, 1);
+  --marfil: #fafaf8; --suave: #b4c4b5; --peso: cubic-bezier(0.22, 1, 0.36, 1);
   position: fixed; z-index: 100; top: 0; left: 0; width: 100%; height: 100vh; height: 100dvh; display: block; overflow: hidden;
-  background: radial-gradient(120% 75% at 50% 0%, #241911 0%, #0C0907 72%); color: var(--marfil);
+  background: radial-gradient(120% 75% at 50% 0%, var(--verde) 0%, var(--tinta) 78%); color: var(--marfil);
   cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent;
   animation: introSube .5s var(--peso) 1.9s both;
 }
 .con-intro #intro.salir { animation: introSalta .35s ease-out both; }
 #intro::after { content: ""; position: absolute; inset: 0; opacity: .03; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); }
-.intro-linea { position: absolute; left: 50%; top: 48%; width: min(62vw, 460px); height: 1px; margin-left: calc(min(62vw, 460px) / -2); background: linear-gradient(90deg, transparent, var(--oro) 18% 82%, transparent); animation: introTraza .9s var(--peso) both; }
-.intro-rombo { position: absolute; left: 50%; top: 48%; width: 6px; height: 6px; margin: -2.5px 0 0 -3px; background: var(--oro); animation: introRombo .7s var(--peso) .2s both; }
-.intro-video { position: absolute; inset: 0; animation: introCentro .9s var(--peso) both; }
-.intro-video video { width: 100%; height: 100%; object-fit: cover; opacity: .48; }
-.intro-video::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 45%, transparent, #0C0907 100%); }
-.intro-sello { position: absolute; left: 50%; bottom: calc(52% + 10px); width: auto; height: min(26vh, 220px); max-width: 60vw; object-fit: contain; translate: -50% 0; filter: sepia(1) saturate(.75) brightness(1.15); animation: introGrabado .9s var(--peso) both; }
+.intro-linea { position: absolute; left: 50%; top: 48%; width: min(62vw, 460px); height: 1px; margin-left: calc(min(62vw, 460px) / -2); background: linear-gradient(90deg, transparent, var(--naranja) 18% 82%, transparent); animation: introTraza .9s var(--peso) both; }
+/* El armadillo del logo, en marfil, parado sobre la línea */
+.intro-sello { position: absolute; left: 50%; bottom: calc(52% + 1px); width: clamp(150px, 42vw, 250px); aspect-ratio: 242 / 148; translate: -50% 0; background: var(--marfil); -webkit-mask: url(img/armadillo.webp) center / 100% 100% no-repeat; mask: url(img/armadillo.webp) center / 100% 100% no-repeat; animation: introGrabado 1s var(--peso) .1s both; }
 .intro-texto { position: absolute; left: 0; right: 0; top: calc(48% + 30px); text-align: center; }
-.intro-nombre { margin: 0; font: 500 clamp(24px, 7vw, 58px)/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing: .28em; text-indent: .28em; white-space: nowrap; color: var(--marfil); background: linear-gradient(105deg, var(--marfil) 42%, #ffffff 48%, #e3cb9c 52%, var(--marfil) 58%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: introEmerge .9s var(--peso) .6s both, introLuz 1.1s ease-in-out .75s both; }
-.intro-lema { margin: 16px 0 0; font: 400 clamp(9px, 2.5vw, 10px)/1.4 var(--sans); letter-spacing: .36em; text-indent: .36em; white-space: nowrap; color: var(--topo); animation: introEmerge .9s var(--peso) .85s both; }
-.intro-saltar { position: absolute; z-index: 1; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--topo); font: 400 10px/1 var(--sans); letter-spacing: .3em; cursor: pointer; animation: introAparece .5s ease .5s both; }
-.intro-saltar:focus-visible { outline: 1px solid var(--oro); }
+.intro-nombre { margin: 0; font: 500 clamp(24px, 7vw, 58px)/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing: .28em; text-indent: .28em; white-space: nowrap; color: var(--marfil); background: linear-gradient(105deg, var(--marfil) 42%, #ffffff 48%, var(--brasa) 52%, var(--marfil) 58%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: introEmerge .9s var(--peso) .6s both, introLuz 1.1s ease-in-out .75s both; }
+.intro-lema { margin: 16px 0 0; font: 400 clamp(9px, 2.5vw, 10px)/1.4 var(--sans); letter-spacing: .36em; text-indent: .36em; white-space: nowrap; color: var(--suave); animation: introEmerge .9s var(--peso) .85s both; }
+.intro-saltar { position: absolute; z-index: 1; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--suave); font: 400 10px/1 var(--sans); letter-spacing: .3em; cursor: pointer; animation: introAparece .5s ease .5s both; }
+.intro-saltar:focus-visible { outline: 1px solid var(--naranja); }
 @keyframes introTraza { from { transform: scaleX(0); } }
-@keyframes introRombo { from { opacity: 0; transform: rotate(45deg) scale(.4); } to { opacity: 1; transform: rotate(45deg); } }
-@keyframes introCentro { from { opacity: 0; transform: scale(1.05); } }
 @keyframes introGrabado { from { opacity: 0; clip-path: inset(100% 0 0 0); transform: scale(1.05); } to { opacity: 1; clip-path: inset(0); transform: none; } }
 @keyframes introEmerge { from { opacity: 0; transform: translateY(12px); } }
 @keyframes introLuz { from { background-position: 100% 0; } to { background-position: 0 0; } }
@@ -906,7 +892,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 <!-- ================== PRESENTACIÓN DE ENTRADA (2,4 s, una vez por sesión) ================== -->
 <div id="intro">
   <span class="intro-linea" aria-hidden="true"></span>
-  <span class="intro-rombo" aria-hidden="true"></span>
+  <span class="intro-sello" aria-hidden="true"></span>
   <div class="intro-texto" aria-hidden="true">
     <p class="intro-nombre">TERRA SABANA</p>
     <p class="intro-lema">CUERO ARTESANAL · COLOMBIA</p>
@@ -914,31 +900,9 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   <button class="intro-saltar" type="button">SALTAR</button>
 </div>
 <script>
-/* Cuando subas el video o la imagen, escribe aquí su ruta. Vacío: solo la línea y el rombo dorado.
-   Ejemplo: video: 'video/jinete-intro.mp4'   imagen: 'img/jinete.png' */
 (function () {
-  var MEDIA = { video: '', imagen: '' };
   var raiz = document.documentElement, intro = document.getElementById('intro');
   if (!raiz.classList.contains('con-intro')) { intro.remove(); return; }
-  var rombo = intro.querySelector('.intro-rombo');
-  function imagen() {
-    if (!MEDIA.imagen) return;
-    var i = new Image();
-    i.className = 'intro-sello'; i.alt = ''; i.dataset.respaldo = '1';
-    i.onload = function () { rombo.remove(); intro.insertBefore(i, intro.firstChild); };
-    i.src = MEDIA.imagen;
-  }
-  if (MEDIA.video) {
-    var caja = document.createElement('div'), v = document.createElement('video');
-    caja.className = 'intro-video';
-    v.muted = v.autoplay = v.playsInline = true;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disablePictureInPicture = true;
-    v.onplaying = function () { if (!caja.parentNode) { rombo.remove(); intro.insertBefore(caja, intro.firstChild); } };
-    v.onerror = imagen;
-    v.src = MEDIA.video; caja.appendChild(v);
-    var p = v.play(); if (p) p.catch(imagen);   /* p. ej. iPhone en ahorro de batería */
-  } else imagen();
-
   function saltar() { intro.classList.add('salir'); }
   function fin() {
     removeEventListener('keydown', saltar); clearTimeout(reloj);
@@ -2854,13 +2818,12 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.datase
 const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
 {
   const carro = $('#carro'), marco = carro.parentElement, CADA = 3800, total = CARRUSEL.length, CURVA = 'cubic-bezier(.22,1,.36,1)', ancha = matchMedia('(min-width: 768px)');
-  /* Fondo pastel y halo según el cuero de cada bota */
-  const TONOS = { 'Cuero Tabaco Claro': ['#f1ece5', '#cdb096'], 'Cuero Tabaco Petrolizado': ['#efebe4', '#c9b39a'], 'Cuero Coñac': ['#f6ebe6', '#e0ab98'], 'Cuero Miel': ['#f8efdf', '#ecc083'], 'Cuero Negro': ['#e9eeea', '#a9bfae'], 'Bitono café y miel': ['#f8eedd', '#eebb72'] };
+  /* Fondo claro según el cuero de cada bota */
+  const TONOS = { 'Cuero Tabaco Claro': '#f8f6f3', 'Cuero Tabaco Petrolizado': '#f7f6f3', 'Cuero Coñac': '#f9f5f3', 'Cuero Miel': '#faf7f0', 'Cuero Negro': '#f4f6f4', 'Bitono café y miel': '#faf6ee' };
   const lamina = p => `<button class="lamina fuera" type="button" data-accion="pedir" data-id="${p.id}"><img src="${mini(p.img)}" data-src="${p.img}" width="1080" height="1080" decoding="async" draggable="false" alt="${esc(p.nombre)} en ${esc(p.cuero)}"><span class="lamina-pie"><b>${esc(p.nombre)}</b><span class="num">${precioTxt(p)}</span></span></button>`;
-  carro.insertAdjacentHTML('beforeend', CARRUSEL.slice(1).map(id => lamina(producto(id))).join('') + '<span class="halo" aria-hidden="true"></span><span class="sombra" aria-hidden="true"></span>');
-  marco.classList.add('anima');                                  /* el halo se detiene cuando no se ve */
+  carro.insertAdjacentHTML('beforeend', CARRUSEL.slice(1).map(id => lamina(producto(id))).join(''));
   $('#puntos').innerHTML = CARRUSEL.map(() => '<i></i>').join('');
-  const laminas = [...carro.querySelectorAll('.lamina')], puntos = [...$('#puntos').children], halo = $('.halo', carro), sombra = $('.sombra', carro);
+  const laminas = [...carro.querySelectorAll('.lamina')], puntos = [...$('#puntos').children];
   let n = 0, pausado = quieto, visible = true, espera = 0, reloj, isAnimating = false;
 
   /* Cambia la versión liviana por la grande cuando ya está lista, sin parpadeo */
@@ -2872,8 +2835,7 @@ const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-versi
     return (g.decode ? g.decode() : Promise.resolve()).then(() => { i.src = src; }, () => {});
   };
   const marcar = () => {
-    const [tono, aura] = TONOS[producto(CARRUSEL[n]).cuero] || TONOS['Cuero Tabaco Claro'];
-    marco.style.setProperty('--tono', tono); marco.style.setProperty('--aura', aura);
+    marco.style.setProperty('--tono', TONOS[producto(CARRUSEL[n]).cuero] || '#f8f6f3');
     puntos.forEach((p, k) => p.classList.toggle('on', k === n)); $('#cuenta').textContent = `${n + 1} / ${total}`;
     cargar(n); cargar(n + 1);
   };
@@ -2899,8 +2861,6 @@ const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-versi
     else {
       fotos.forEach(f => { f.style.willChange = 'transform, opacity'; });
       a.push(mover(sale, false, d, dur), mover(entra, true, d, dur));
-      a.push(sombra.animate([{ opacity: 1, transform: 'scaleX(1)' }, { opacity: 0, transform: 'scaleX(.65) translateY(16px)', offset: .3 }, { opacity: 0, transform: 'scaleX(.65) translateY(16px)', offset: .45 }, { opacity: 1, transform: 'scaleX(1)', offset: .85 }, { opacity: 0, transform: 'scaleX(1)' }], dur + 160));
-      halo.animate([{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], { duration: dur + 220, easing: 'ease-in-out' });
       const pie = ancha.matches ? { y: 10, blur: 'blur(3px)', ms: 340 } : { y: 8, blur: 'none', ms: 280 };
       $('.lamina-pie', sale).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards', id: 'pie' });
       a.push($('.lamina-pie', entra).animate([{ opacity: 0, transform: `translateY(${pie.y}px)`, filter: pie.blur }, { opacity: 1, transform: 'none', filter: pie.blur === 'none' ? 'none' : 'blur(0)' }], { duration: pie.ms, delay: 80, fill: 'backwards', easing: CURVA }));
@@ -2914,7 +2874,6 @@ const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-versi
   }
   function programar() {
     clearTimeout(reloj);
-    marco.classList.toggle('quieto', pausado);
     if (pausado || !visible || document.hidden || paginaActual()) return;
     reloj = setTimeout(() => { if (Date.now() >= espera) cambiar(1); programar(); }, CADA);
   }
