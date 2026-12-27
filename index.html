@@ -69,9 +69,9 @@
       lo reemplaza UNA sola vez por un dibujo SVG incrustado (sin más peticiones). */
 (function () {
   try { if (localStorage.getItem('ts-tema-3') === 'nocturno') document.documentElement.dataset.tema = 'nocturno'; } catch (e) {}
-  /* Presentación: una vez por sesión, nunca con movimiento reducido ni en enlaces que abren una bota (?modelo=, los de los anuncios). Dura 2,4 s y corre solo con CSS */
+  /* Presentación: una vez por sesión, nunca con movimiento reducido ni en enlaces directos a una bota (?modelo=) o a una sección (#envios). Dura 2,4 s y corre solo con CSS */
   try {
-    if (!/[?&]modelo=/.test(location.search) && !sessionStorage.getItem('ts-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!/[?&]modelo=/.test(location.search) && !location.hash && !sessionStorage.getItem('ts-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       sessionStorage.setItem('ts-intro', '1');
       document.documentElement.classList.add('con-intro');
       var f = document.createElement('link');
@@ -694,6 +694,12 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 .reales button > span:not(.foto) { font-size: 14px; color: var(--text-muted); }
 .reales u { font-size: 14.5px; font-weight: 600; text-underline-offset: 4px; color: var(--accent-gold); }
 .tit-res { margin-top: 56px; }
+/* Botón para compartir el enlace directo de cada sección */
+.enlace-sec { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px 0 -10px 6px; vertical-align: middle; border-radius: 50%; color: inherit; opacity: .72; transition: transform .35s var(--curva), background-color .3s, opacity .3s; }
+.enlace-sec .ico { width: 21px; height: 21px; }
+.enlace-sec:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .enlace-sec:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); } }
+.compartir-sec { margin-top: 16px; justify-self: start; }
 .resenas { columns: 1; column-gap: 16px; }
 .resenas .promedio { font: 700 26px/1.2 var(--serif); font-variant-numeric: lining-nums; margin-bottom: 14px; }
 .resena { break-inside: avoid; margin-bottom: 14px; overflow: hidden; border-radius: 6px 24px 24px 24px; background: var(--surface-solid); border: 1px solid var(--linea); }
@@ -1156,13 +1162,13 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   </section>
 
   <!-- ================== PEDIDOS REALES Y RESEÑAS ================== -->
-  <section class="opiniones" id="resenas" aria-labelledby="tituloRes">
+  <section class="opiniones" id="resenas" aria-labelledby="disenos">
     <div class="banda">
-      <h2 id="tituloRes">Diseños del taller</h2>
+      <h2 id="disenos">Diseños del taller</h2>
       <p class="suave op-intro">Hierros, nombres y emblemas que hemos bordado por encargo, y otros colores. Toca el que te guste para pedir uno así.</p>
       <div class="reales" id="reales"></div>
       <div id="bloqueResenas" hidden>
-        <h2 class="tit-res">Lo que nos escriben</h2>
+        <h2 class="tit-res" id="opiniones">Lo que nos escriben</h2>
         <p class="suave op-intro">Mensajes reales que nos llegaron por WhatsApp. No ponemos nombres para cuidar su privacidad.</p>
         <div class="resenas" id="listaResenas"></div>
       </div>
@@ -1206,7 +1212,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   </section>
 
   <!-- ================== PREGUNTAS ================== -->
-  <section class="banda preguntas" aria-labelledby="tituloPre">
+  <section class="banda preguntas" id="preguntas" aria-labelledby="tituloPre">
     <h2 id="tituloPre">Preguntas frecuentes</h2>
     <div>
       <details name="faq"><summary>¿Cómo pago?</summary><p>En dos partes: 50% de anticipo para empezar a fabricar y el otro 50% cuando tu par esté listo, antes de despacharlo. Recibimos Nequi, Daviplata y transferencia bancaria.</p></details>
@@ -2362,6 +2368,7 @@ document.addEventListener('click', e => {
       { const i = leerPedido(); agregar(i); if (i.arte && !arteDe(i)) crearArte(i).then(sincronizar); medir('carrito', producto(i.id), precioDe(i) * i.cant); } volarAlCarrito($('#pedCuerpo .foto img')); volver(); vibrar(); avisar('Par añadido a tu cotización'); break;
     }
     case 'compartir': compartirModelo(); break;
+    case 'compartir-sec': compartirEnlace(b.dataset.titulo, `${base()}#${b.dataset.sec}`); break;
     case 'ir-talla': $('.tallas').closest('fieldset').scrollIntoView({ behavior: quieto ? 'instant' : 'smooth', block: 'start' }); break;
     case 'seguir': mostrarInicio(0); try { history.replaceState(null, '', direccion()); } catch (x) {} $('#catalogo').scrollIntoView(); break;
     case 'dock-wa': {
@@ -2433,17 +2440,16 @@ function guardarTema() {
 /* ==================================================================
    JS 10 · ENLACES DIRECTOS  ?modelo=slug
    ================================================================== */
-async function compartirModelo() {
-  const p = estado.actual;
-  const base = location.protocol.startsWith('http') ? location.origin + location.pathname : URL_TIENDA;
-  const url = `${base}?modelo=${encodeURIComponent(p.id)}`;
+const base = () => location.protocol.startsWith('http') ? location.origin + location.pathname : URL_TIENDA;
+async function compartirEnlace(titulo, url) {
   if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-    try { await navigator.share({ title: `${p.nombre} | Terra Sabana`, url }); return; }
+    try { await navigator.share({ title: `${titulo} | Terra Sabana`, url }); return; }
     catch (e) { if (e.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(url); avisar('Enlace copiado'); }
   catch (e) { prompt('Copia este enlace:', url); }
 }
+const compartirModelo = () => compartirEnlace(estado.actual.nombre, `${base()}?modelo=${encodeURIComponent(estado.actual.id)}`);
 
 /* ==================================================================
    JS 11 · ESTUDIO DE BORDADO (se arma solo la primera vez que se abre)
@@ -2974,6 +2980,31 @@ const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-versi
   marcar(); rotular();
   /* Las demás fotos se bajan de a una cuando la página ya cargó, salvo con ahorro de datos */
   addEventListener('load', async () => { programar(); if (navigator.connection?.saveData) return; for (let k = 2; k < total; k++) await cargar(k); });
+}
+
+/* ---------- ENLACES DE CADA SECCIÓN ----------
+   Cada título lleva un botón que comparte su enlace, por ejemplo terrasabana.com.co/#envios */
+for (const [id, titulo, donde] of [
+  ['catalogo', 'Catálogo', '#tituloCat'], ['tiempo', 'Tiempos de elaboración', '#tituloTiempo'], ['materiales', 'Cueros, suelas y cierres', '#tituloMat'],
+  ['pasos', 'Así pides tu par', '#tituloPasos'], ['envios', 'Envíos a nivel nacional', '#tituloEnv'], ['ubicacion', 'Ubicación', '#tituloUbi'],
+  ['disenos', 'Diseños del taller', '#disenos'], ['opiniones', 'Lo que nos escriben', '#opiniones'], ['preguntas', 'Preguntas frecuentes', '#tituloPre'],
+  ['como-pedir', 'Así haces tu pedido', '.video-dentro'], ['confianza', 'Compra protegida', '.conf-dentro']
+]) {
+  const sitio = $(donde), ico = '<svg class="ico" aria-hidden="true"><use href="#i-compartir"/></svg>', datos = `type="button" data-accion="compartir-sec" data-sec="${id}" data-titulo="${titulo}"`;
+  sitio.insertAdjacentHTML('beforeend', sitio.tagName === 'H2' ? `<button class="enlace-sec" ${datos} aria-label="Compartir enlace de ${titulo}">${ico}</button>` : `<button class="btn compartir-sec" ${datos}>${ico}Compartir esta sección</button>`);
+}
+/* Quien llega con un enlace de sección cae justo ahí. Se repite al terminar de cargar porque las fotos y letras mueven la página */
+{
+  const destino = /^#[a-z-]+$/.test(location.hash) && !location.search.includes('modelo=') && $(location.hash);
+  if (destino && !destino.closest('.pag')) {
+    let libre = true;
+    for (const t of ['touchstart', 'wheel', 'keydown', 'pointerdown']) addEventListener(t, () => { libre = false; }, { once: true, passive: true });
+    if (destino.tagName === 'DETAILS') destino.open = true;
+    const boton = { 'como-pedir': '#plegarVideo', confianza: '#plegarConf' }[destino.id];
+    if (boton && $(boton).getAttribute('aria-expanded') === 'false') setTimeout(() => $(boton).click());
+    const ir = () => { if (libre && !paginaActual()) destino.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    ir(); addEventListener('load', () => { ir(); setTimeout(ir, 350); setTimeout(ir, 1000); }); document.fonts?.ready.then(ir);
+  }
 }
 
 /* Aparición suave al bajar */
