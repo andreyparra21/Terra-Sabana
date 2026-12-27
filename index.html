@@ -1623,6 +1623,8 @@ const estado = {
   gustos: {},          /* lo marcado en la sección de materiales */
   actual: null,        /* modelo abierto en Pedido rápido */
   diseno: '',          /* resumen del bordado hecho en el estudio */
+  arte: '',            /* número de ese diseño: une cada par con su imagen */
+  imagenes: leer('ts-disenos', {}),
   borrador: null
 };
 
@@ -1638,6 +1640,20 @@ const fotoEn = (p, cuero, suela) => p.fotosSuela?.[suela]?.[cuero] || p.fotos?.[
    Las nuevas se agregan SIEMPRE al final para no cambiar los números. Se consultan en la página r/ */
 const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro'];
 const fotoItem = i => i.foto || fotoEn(producto(i.id), i.cuero, i.suela);
+/* IMAGEN DEL DISEÑO: la bota con el logo puesto, para el cuero y la suela de ese par */
+const claveArte = i => [i.arte, i.id, i.cuero, i.suela].join('|');
+const arteDe = i => i.custom && i.diseno && i.arte ? estado.imagenes[claveArte(i)] : undefined;
+async function crearArte(i) {
+  if (!i.custom || !i.diseno || !i.arte) return;
+  if (!arteDe(i) && estudio) { const u = await estudio.arte(i); if (u) estado.imagenes[claveArte(i)] = u; }
+  return arteDe(i);
+}
+/* Solo se conservan los diseños de la cotización y el que se está haciendo */
+function guardarArtes() {
+  const usa = new Set(estado.carrito.filter(i => i.arte).map(claveArte)), deja = {};
+  for (const [k, v] of Object.entries(estado.imagenes)) { if (usa.has(k)) deja[k] = v; else if (k.split('|')[0] !== estado.arte) delete estado.imagenes[k]; }
+  guardar('ts-disenos', deja);
+}
 const claveFoto = i => fotoItem(i).replace(/^img\/|\.webp$/g, '');
 const refFoto = i => { const n = REFS.indexOf(claveFoto(i)) + 1; return n ? 'TS-' + String(n).padStart(2, '0') : ''; };
 const enlaceFoto = i => URL_TIENDA + 'r/' + claveFoto(i);
@@ -1665,7 +1681,9 @@ function avisar(texto) {
 
 /* Cambia la foto al instante: pone la versión liviana de fondo mientras llega la grande */
 function cambiarFoto(img, src) {
-  if (!img || img.getAttribute('src') === src) return;
+  if (!img) return;
+  delete img.dataset.base;
+  if (img.getAttribute('src') === src) return;
   img.parentElement.style.background = `#f4f6f7 url("${mini(src)}") 50% 50% / cover`;
   delete img.dataset.respaldo;
   img.src = src;
@@ -2048,7 +2066,7 @@ async function ocupado(boton, tarea) {
 }
 function confirmarPedido(form, items, pago, alTerminar) {
   const c = calcular(items, pago), texto = mensaje(items, pago);
-  const imagenes = [...new Set(items.map(i => estado.imagenes?.[i.diseno]).filter(Boolean))].slice(0, 4);
+  const imagenes = [...new Set(items.map(arteDe).filter(Boolean))].slice(0, 4);
   ocupado($('[type=submit]', form), async () => {
     try {
       const j = await mandar({
@@ -2082,7 +2100,7 @@ function enviarPedido(form, texto, items = []) {
   const caja = $('.respaldo', form), hayDiseno = items.some(i => i.diseno);
   caja.innerHTML = `<p><strong>Ahora manda la foto.</strong> ${hayDiseno ? 'Así vemos tu diseño tal como lo hiciste.' : 'Así no hay dudas de la bota que elegiste.'} Toca el botón y escoge el chat de Terra Sabana.</p><button class="btn btn-cuero" type="button" data-diseno>${items.length > 1 ? 'Enviar las fotos' : 'Enviar la foto'}</button><p>¿No se abrió WhatsApp?</p><div class="acciones"><a class="btn" href="${enlaceWA(texto)}">Abrir WhatsApp</a><button class="btn" type="button">Copiar pedido</button></div>`;
   /* Las imágenes se preparan de una vez: Safari solo deja compartir si la respuesta al toque es inmediata */
-  const bajar = async (i, n) => new File([await (await fetch(estado.imagenes?.[i.diseno] || `r/${claveFoto(i)}.jpg`)).blob()], `terra-sabana-${n + 1}.jpg`, { type: 'image/jpeg' });
+  const bajar = async (i, n) => new File([await (await fetch(await crearArte(i) || `r/${claveFoto(i)}.jpg`)).blob()], `terra-sabana-${n + 1}.jpg`, { type: 'image/jpeg' });
   let fotos = [];
   const listas = Promise.all(items.map(bajar)).then(f => { fotos = f; }, () => {});
   $('[data-diseno]', caja).onclick = async () => {
@@ -2108,8 +2126,31 @@ function leerPedido() {
   const custom = !!p.siempreCustom || f.get('version') === 'custom';
   return {
     id: p.id, talla: +f.get('talla'), cuero: f.get('cuero'), suela: f.get('suela') || '', cierre: f.get('cierre') || '', horma: f.get('horma'),
-    pie: medidaPie(f.get('pie')), custom, nota: custom ? String(f.get('nota') || '').trim() : '', diseno: custom && p.estudio ? estado.diseno : '', foto: $('.foto-pedido img')?.getAttribute('src') || '', cant: cantidad(f.get('cant'))
+    pie: medidaPie(f.get('pie')), custom, nota: custom ? String(f.get('nota') || '').trim() : '', diseno: custom && p.estudio ? estado.diseno : '', arte: custom && p.estudio && estado.diseno ? estado.arte : '',
+    foto: custom && p.estudio && estado.diseno ? fotoEn(p, f.get('cuero'), f.get('suela') || '') : $('.foto-pedido img')?.dataset.base || $('.foto-pedido img')?.getAttribute('src') || '', cant: cantidad(f.get('cant'))
   };
+}
+
+/* La foto grande y la primera miniatura muestran la bota con el logo puesto */
+async function verDiseno(i, p) {
+  const visor = $('#pedCuerpo .visor'), img = $('.foto-pedido img', visor), primera = $('.galeria [data-n="-1"] img', visor), limpia = fotoEn(p, i.cuero, i.suela), clave = i.diseno ? claveArte(i) : '';
+  if (visor.dataset.arte === clave) return;
+  const antes = visor.dataset.arte;
+  visor.dataset.arte = clave;
+  if (!clave) { if (antes) { cambiarFoto(img, limpia); if (primera) primera.src = mini(limpia); } return; }
+  const u = await crearArte(i);
+  if (!u || !visor.isConnected || visor.dataset.arte !== clave) return;
+  ponerArte(visor, u, limpia);
+}
+function ponerArte(visor, u, limpia) {
+  const img = $('.foto-pedido img', visor), primera = $('.galeria [data-n="-1"] img', visor);
+  img.dataset.base = limpia; img.src = u; img.alt = `Tu ${estado.actual.nombre} con ${estado.diseno}`;
+  const i = leerPedido();
+  if (primera && (!i.suela || i.suela === estado.actual.suela)) primera.src = u;   /* la primera miniatura es la suela del modelo */
+  if (estado.recien) {                                       /* al volver del estudio, la bota con su logo queda a la vista */
+    estado.recien = false;
+    requestAnimationFrame(() => { visor.scrollIntoView({ block: 'center', behavior: 'instant' }); avisar('Tu diseño quedó en la bota'); });
+  }
 }
 
 let ultimoTotal = '';
@@ -2119,6 +2160,9 @@ function actualizarPedido() {
   const visor = $('#pedCuerpo .visor'), pinta = i.cuero + '|' + i.suela;
   if (visor.dataset.pinta !== pinta) { visor.dataset.pinta = pinta; mostrarCuero(visor, p, i.cuero, i.suela); }
   $('#zonaCustom').hidden = !i.custom;
+  verDiseno(i, p);
+  const valor = precioDe(i), precios = document.querySelectorAll('#pedCuerpo .ped-precio .num');   /* el precio de arriba sigue a la versión */
+  if (precios.length === 2) { precios[0].textContent = cop(valor); precios[1].textContent = cop(valor / 2); }
   if (p.estudio) {
     $('#pedDiseno').textContent = estado.diseno || 'Prueba tu logo sobre la bota o envíalo después por WhatsApp.';
     $('#pedEstudio').textContent = estado.diseno ? 'Editar bordado' : 'Probar mi logo';
@@ -2138,7 +2182,7 @@ function actualizarPedido() {
 const detalle = i => [`Talla ${i.talla}`, i.pie && `pie ${i.pie} cm`, i.cuero, i.suela, i.cierre, i.horma].filter(Boolean).map(esc).join(' · ');
 
 function agregar(i) {
-  const clave = x => JSON.stringify([x.id, x.talla, x.cuero, x.suela, x.cierre, x.horma, x.custom, x.nota, x.diseno, x.foto, x.pie]);
+  const clave = x => JSON.stringify([x.id, x.talla, x.cuero, x.suela, x.cierre, x.horma, x.custom, x.nota, x.diseno, x.arte, x.foto, x.pie]);
   const igual = estado.carrito.find(x => clave(x) === clave(i));
   if (igual) igual.cant = cantidad(igual.cant + i.cant); else estado.carrito.push(i);
   sincronizar();
@@ -2146,6 +2190,7 @@ function agregar(i) {
 
 function sincronizar() {
   guardar('ts-carrito', estado.carrito);
+  guardarArtes();
   const c = calcular(estado.carrito, estado.pago);
   if (RECEPTOR) { const b = $('[data-accion="dock-wa"]'); b.innerHTML = c.pares ? 'Hacer pedido' : '<svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar'; }
   document.querySelectorAll('[data-contador]').forEach(b => { b.hidden = !c.pares; b.textContent = c.pares; });
@@ -2160,7 +2205,7 @@ function pintarCarrito() {
   $('#carItems').innerHTML = hay ? estado.carrito.map((i, n) => {
     const p = producto(i.id);
     return `<article class="item" data-n="${n}">
-      <figure class="foto"><img src="${mini(fotoItem(i))}" alt="${esc(p.nombre)}" width="520" height="520" loading="lazy" decoding="async"></figure>
+      <figure class="foto"><img src="${arteDe(i) || mini(fotoItem(i))}" alt="${esc(p.nombre)}${arteDe(i) ? ' con tu diseño' : ''}" width="520" height="520" loading="lazy" decoding="async"></figure>
       <div class="grupo" style="gap:6px">
         <h2>${esc(p.nombre)}</h2>
         <p>${detalle(i)}</p>
@@ -2292,7 +2337,9 @@ document.addEventListener('click', e => {
       if (op && !op.checked) { op.checked = true; op.dispatchEvent(new Event('change', { bubbles: true })); }
     }
     actualizarPedido();
-    cambiarFoto($('.foto-pedido img'), extra.dataset.foto); vibrar();
+    const conArte = n < 0 && arteDe(leerPedido());
+    if (conArte) ponerArte($('#pedCuerpo .visor'), conArte, extra.dataset.foto); else cambiarFoto($('.foto-pedido img'), extra.dataset.foto);
+    vibrar();
     extra.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === extra));
     return;
   }
@@ -2302,12 +2349,12 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-accion]');
   if (!b) return;
   switch (b.dataset.accion) {
-    case 'pedir': estado.diseno = ''; abrirPedido(b.dataset.id, paginaActual() === 'pagPedido' ? { talla: leerPedido().talla } : { cuero: b.closest('.tarjeta')?.dataset.cuero }); break;
+    case 'pedir': estado.diseno = estado.arte = ''; abrirPedido(b.dataset.id, paginaActual() === 'pagPedido' ? { talla: leerPedido().talla } : { cuero: b.closest('.tarjeta')?.dataset.cuero }); break;
     case 'cerrar': volver(); break;
     case 'carrito': if (paginaActual() !== 'pagCarrito') abrirCarrito(); break;
     case 'ir-catalogo': mostrarInicio(0); try { history.replaceState(null, '', direccion()); } catch (x) {} $('#catalogo').scrollIntoView(); break;
     case 'agregar': {
-      { const i = leerPedido(); agregar(i); medir('carrito', producto(i.id), precioDe(i) * i.cant); } volarAlCarrito($('#pedCuerpo .foto img')); volver(); vibrar(); avisar('Par añadido a tu cotización'); break;
+      { const i = leerPedido(); agregar(i); if (i.arte && !arteDe(i)) crearArte(i).then(sincronizar); medir('carrito', producto(i.id), precioDe(i) * i.cant); } volarAlCarrito($('#pedCuerpo .foto img')); volver(); vibrar(); avisar('Par añadido a tu cotización'); break;
     }
     case 'compartir': compartirModelo(); break;
     case 'ir-talla': $('.tallas').closest('fieldset').scrollIntoView({ behavior: quieto ? 'instant' : 'smooth', block: 'start' }); break;
@@ -2324,7 +2371,7 @@ document.addEventListener('click', e => {
       const desdePedido = paginaActual() === 'pagPedido';
       estado.modeloEstudio = desdePedido ? estado.actual.id : b.dataset.id;
       estado.borrador = desdePedido ? leerPedido() : null;
-      if (!desdePedido) estado.diseno = '';
+      if (!desdePedido) estado.diseno = estado.arte = '';
       abrirEstudio(); break;
     }
   }
@@ -2346,7 +2393,7 @@ $('#formPedido').addEventListener('submit', e => {
   e.preventDefault();
   if (!validar(e.target)) return;
   const i = leerPedido(), pago = e.target.elements.pago.value;
-  if (RECEPTOR) confirmarPedido(e.target, [i], pago, () => { estado.diseno = ''; });
+  if (RECEPTOR) confirmarPedido(e.target, [i], pago, () => { estado.diseno = estado.arte = ''; });
   else { medir('pedido', producto(i.id), calcular([i], pago).total); enviarPedido(e.target, mensaje([i], pago), [i]); }
 });
 $('#formCarrito').addEventListener('change', e => {
@@ -2758,19 +2805,33 @@ function crearEstudio() {
 
   /* Une la bota y el bordado en una sola imagen de 1600 px, bordada a ese tamaño */
   const HD = 1600;
-  function componer() {
-    const foto = $('#estFoto'), cv = document.createElement('canvas'); cv.width = cv.height = HD;
+  function componer(foto = $('#estFoto'), lista = [capas.logo, capas.texto]) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = HD;
     const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = '#f2f5f6'; ctx.fillRect(0, 0, HD, HD);
     const nw = foto.naturalWidth, nh = foto.naturalHeight, lado = Math.min(nw, nh), ox = (nw - lado) / 2, oy = (nh - lado) / 2;
     ctx.drawImage(foto, ox, oy + lado * ENCUADRE.y, lado * ENCUADRE.lado, lado * ENCUADRE.lado, 0, 0, HD, HD);
-    for (const c of [capas.logo, capas.texto]) {
+    for (const c of lista) {
       if (!c.mascara) continue;
       const n = puntadas(c, c.w * HD);
       ctx.save(); ctx.translate(c.x * HD, c.y * HD); ctx.rotate(c.giro * Math.PI / 180);
       ctx.drawImage(n, -n.width / 2, -n.height / 2); ctx.restore();
     }
     return cv;
+  }
+
+  /* Copia del diseño aceptado: si después cambia de cuero, se vuelve a poner sobre la foto de ese cuero */
+  let usado = null;
+  async function arte(i) {
+    if (!usado || usado.id !== i.arte) return;
+    const p = producto(i.id), hay = !p.sinEstudio?.includes(i.cuero) && (p.fotos[i.cuero] || i.cuero === p.cuero), base = hay ? fotoEn(p, i.cuero, i.suela) : p.img;
+    for (const src of [base.replace('.webp', '-hd.webp'), base]) {
+      try {
+        const foto = new Image(); foto.src = src;
+        await new Promise((ok, no) => { foto.onload = ok; foto.onerror = no; });
+        return componer(foto, usado.capas).toDataURL('image/jpeg', .82);
+      } catch (e) {}
+    }
   }
 
   /* Composición final: solo se crea al pulsar Guardar HD */
@@ -2796,8 +2857,8 @@ function crearEstudio() {
     if (capas.logo.lienzo) partes.push(`${capas.logo.nombre === 'Logo propio' ? 'Logo propio' : 'Figura ' + capas.logo.nombre} en hilo ${capas.logo.hilo[0]}`);
     if (t.lienzo) partes.push(`Texto "${t.contenido.replace(/\n/g, ' / ')}" en letra ${t.fuente}, hilo ${t.hilo[0]}`);
     estado.diseno = partes.join('. ');
-    /* Se guarda la imagen del diseño para mandarla con el pedido */
-    try { (estado.imagenes ||= {})[estado.diseno] = componer().toDataURL('image/jpeg', .82); } catch (e) {}
+    estado.arte = Date.now().toString(36); estado.recien = true;
+    usado = { id: estado.arte, capas: [{ ...capas.logo }, { ...capas.texto }] };
     estado.borrador = { ...estado.borrador, custom: true, cuero };
     if (estado.borrador.id) history.back();                    /* venía del pedido: regresa a él con el diseño puesto */
     else { const b = estado.borrador; estado.borrador = null; abrirPedido(onix.id, b, true); }
@@ -2805,7 +2866,7 @@ function crearEstudio() {
 
   /* Al abrir ya hay una herradura bordada: cualquier color o tamaño se ve de inmediato */
   usarFigura('d-herradura');
-  return { refrescar, ponerCuero };
+  return { refrescar, ponerCuero, arte };
 }
 
 /* ==================================================================
