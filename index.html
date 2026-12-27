@@ -1809,7 +1809,12 @@ function festivos(y) {
   return f;
 }
 const esHabil = d => d.getDay() % 6 !== 0 && !festivos(d.getFullYear()).has(d.toDateString());
-function sumarHabiles(n, desde = new Date()) {
+/* La fecha siempre es la de Colombia, aunque el celular tenga otra zona horaria */
+function hoyColombia() {
+  try { const [a, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number); if (a && m && d) return new Date(a, m - 1, d); } catch (e) {}
+  return new Date();
+}
+function sumarHabiles(n, desde = hoyColombia()) {
   const d = new Date(desde.getFullYear(), desde.getMonth(), desde.getDate());
   while (n > 0) { d.setDate(d.getDate() + 1); if (esHabil(d)) n--; }
   return d;
@@ -3076,10 +3081,11 @@ $('#formResena').addEventListener('input', e => { if (e.target.value) marcar(e.t
 
 /* Tiempo de elaboración: fechas reales según el día en que se mira la página */
 function pintarTiempo(dias) {
-  const bordado = dias === 10, inicio = sumarHabiles(1), fin = sumarHabiles(dias);
+  const bordado = dias === 10, hoy = hoyColombia(), inicio = sumarHabiles(1), fin = sumarHabiles(dias);
+  const descanso = esHabil(hoy) ? '' : ` Hoy es ${hoy.getDay() % 6 ? 'festivo' : DIAS[hoy.getDay()]}: los días hábiles empiezan a contar el ${fechaLarga(inicio)}.`;
   $('#tiempoFecha').textContent = fechaLarga(fin);
   $('#taller').innerHTML = [
-    ['Confirmas y abonas la mitad', 'Hoy', 'Revisamos contigo talla, horma y cuero antes de cortar.'],
+    ['Confirmas y abonas la mitad', `Hoy, ${fechaCorta(hoy)}`, 'Revisamos contigo talla, horma y cuero antes de cortar.' + descanso],
     ['Corte del cuero', fechaCorta(inicio), 'Se cortan las piezas de tu par en el cuero que elegiste.'],
     ...(bordado ? [['Bordado', '', 'Tu nombre, hierro o logo se borda en la pieza antes de armar la bota.']] : []),
     ['Armado y montada', '', 'Se unen las piezas y se montan en la horma de tu talla.'],
@@ -3089,6 +3095,20 @@ function pintarTiempo(dias) {
 }
 pintarTiempo(8);
 $('#tiempoTipo').addEventListener('change', e => pintarTiempo(+e.target.value));
+/* Si la página queda abierta y cambia el día, todas las fechas se vuelven a calcular solas */
+let diaVisto = hoyColombia().toDateString();
+function revisarDia() {
+  const d = hoyColombia().toDateString();
+  if (d === diaVisto) return;
+  diaVisto = d;
+  pintarTiempo(+$('#tiempoTipo input:checked').value);
+  if (paginaActual() === 'pagPedido') actualizarPedido();
+  if (paginaActual() === 'pagCarrito') $('#carTotales').innerHTML = totalesHTML(calcular(estado.carrito, estado.pago));
+}
+setInterval(revisarDia, 60000);
+addEventListener('pageshow', revisarDia);
+addEventListener('focus', revisarDia);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarDia(); });
 
 $('#legal').textContent = [LEGAL.nombre, LEGAL.nit && 'NIT ' + LEGAL.nit, LEGAL.direccion, LEGAL.correo].filter(Boolean).join(' · ');
 
