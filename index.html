@@ -268,9 +268,9 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
   border-radius: 0 0 34px 34px;
 }
 /* Cambio de bota en vertical. Orden: fondo < botas < textos y controles. Sin halo ni sombras añadidas */
-@property --tono { syntax: '<color>'; inherits: true; initial-value: #f8f6f3; }
-.hero-foto { --tono: #f8f6f3; --swap-distance: 125%; transition: --tono 700ms var(--curva); overflow: clip; }
-.carro { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: pan-y; background: var(--tono); }
+@property --fondo-carro { syntax: '<color>'; inherits: true; initial-value: #f8f6f3; }
+.hero-foto { --fondo-carro: #f8f6f3; --swap-distance: 125%; transition: --fondo-carro 700ms var(--curva); overflow: clip; }
+.carro { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: pan-y; background: var(--fondo-carro); }
 .lamina { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; }
 .lamina.fuera { visibility: hidden; }
 /* Foto con su color real. Solo se suavizan las orillas de arriba y abajo para que no se vea un corte al moverse */
@@ -295,7 +295,7 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
   .hero h1 { font-size: clamp(28px, 7.5vw, 52px); }
   .hero-texto p { font-size: 15px; line-height: 1.45; }
   .hero-texto .btn { padding-inline: 10px; font-size: 14.5px; gap: 6px; white-space: nowrap; } .hero-texto .btn .ico { width: 18px; height: 18px; }
-  .carro-ctl { z-index: 3; left: 0; right: 0; bottom: 0; height: 62px; padding-right: 12px; justify-content: flex-end; background: var(--tono); } .puntos { display: none !important; }
+  .carro-ctl { z-index: 3; left: 0; right: 0; bottom: 0; height: 62px; padding-right: 12px; justify-content: flex-end; background: var(--fondo-carro); } .puntos { display: none !important; }
   .cuenta { display: block; color: #171518; font-weight: 700; font-size: 14px; padding-right: 4px; }
 }
 .puntos { display: flex; gap: 5px; padding: 8px 10px; border-radius: 99px; background: rgba(23, 21, 24, .82); }
@@ -1448,7 +1448,7 @@ const PRODUCTOS = [
     desc: 'La misma Ónix que ya conoces, montada sobre la suela Tres Tornillos: dentada, gruesa y color miel. Se ve más ruda y también recibe tu logo.',
     tiene: ['Suela Tres Tornillos dentada, color miel', 'Cordones y cierre lateral interno', 'Puntera cosida y doble costura en los costados', 'Tres colores: café, clara y negra', 'Espacio en la caña para bordar tu logo o tu nombre'],
     para: 'Finca, trabajo y quien quiere una bota con presencia' },
-  { id: 'hart-version-2', nombre: 'Hart Versión 2', cat: 'botas', estandar: 350000, personalizado: 350000, img: 'img/hart2-conac.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Nuevo', sinCierre: true, tam: 'media',
+  { id: 'hart-version-2', nombre: 'Hart Versión 2', cat: 'botas', estandar: 350000, personalizado: 350000, img: 'img/hart2-conac.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Nuevo', sinCierre: true,
     fotos: { 'Cuero Negro': 'img/hart2-negro.webp' },
     galeria: [['De lado', 'img/hart2-conac-lado.webp', { cuero: 'Cuero Coñac' }], ['Bordado', 'img/hart2-detalle.webp', { cuero: 'Cuero Coñac' }], ['Suela', 'img/hart2-conac-suela.webp', { cuero: 'Cuero Coñac' }], ['Negra de lado', 'img/hart2-negro-lado.webp', { cuero: 'Cuero Negro' }], ['Negra, suela', 'img/hart2-negro-suela.webp', { cuero: 'Cuero Negro' }]],
     gancho: 'Tu hierro en la caña, a la vista de todos',
@@ -1492,6 +1492,12 @@ const PRODUCTOS = [
     desc: 'El corte vaquero de siempre con sus pespuntes en la caña y el empeine, y un cierre lateral para que no batalles al ponértela ni al quitártela.',
     tiene: ['Corte vaquero de caña media', 'Cierre lateral', 'Pespuntes decorativos en caña y empeine', 'Bitono café y miel, o en un solo tono', 'Se le puede bordar el nombre'],
     para: 'Fiestas llaneras, ferias, cabalgatas y fines de semana' },
+  { id: 'botin-chelsea-bordado', nombre: 'Botín Chelsea Bordado', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-bordado-tabaco.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Nuevo', sinCierre: true,
+    fotos: { 'Cuero Coñac': 'img/chelsea-bordado-conac.webp', 'Cuero Negro': 'img/chelsea-bordado-negro.webp' },
+    gancho: 'Bordado vaquero y puntera cuadrada, sin cordones',
+    desc: 'El Chelsea con más carácter llanero: bordado en el empeine, puntera cuadrada y costados plisados en cuero. Lo calzas de un tirón y sales.',
+    tiene: ['Bordado de estilo vaquero en el empeine', 'Puntera cuadrada', 'Elástico con costados plisados en cuero, sin cordones ni cierre', 'Tiradores arriba para calzarlo fácil', 'Detalle PR COLEO con los colores de la bandera', 'Suela café con vira cosida a la vista', 'Tres colores: tabaco claro, coñac y negro'],
+    para: 'Coleo, ferias, cabalgatas y salir de noche' },
   { id: 'botin-ts-chelsea', nombre: 'Botín TS Chelsea', cat: 'botines', estandar: 320000, personalizado: 320000, img: 'img/chelsea-ts.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Clásico', sinCierre: true,
     fotos: { 'Bitono café y negro': 'img/chelsea-bitono.webp' },
     colores: [{ nombre: 'Cuero Miel', hex: '#8c6343', nota: 'Tono miel cálido · Brillo suave', img: 'img/chelsea-ts.webp' }, { nombre: 'Bitono café y negro', hex: 'linear-gradient(90deg, #5a3a2c 50%, #1c1b1b 50%)', nota: 'Caña café y capellada negra', img: 'img/chelsea-bitono.webp' }],
@@ -1644,7 +1650,7 @@ const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini
 const fotoEn = (p, cuero, suela) => p.fotosSuela?.[suela]?.[cuero] || p.fotos?.[cuero] || p.img;
 /* REFERENCIAS: el número de la foto es su lugar en esta lista (TS-01 es la primera).
    Las nuevas se agregan SIEMPRE al final para no cambiar los números. Se consultan en la página r/ */
-const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro'];
+const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro', 'chelsea-bordado-tabaco', 'chelsea-bordado-conac', 'chelsea-bordado-negro'];
 const fotoItem = i => i.foto || fotoEn(producto(i.id), i.cuero, i.suela);
 /* IMAGEN DEL DISEÑO: la bota con el logo puesto, para el cuero y la suela de ese par */
 const claveArte = i => [i.arte, i.id, i.cuero, i.suela].join('|');
@@ -2892,7 +2898,7 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.datase
 
 /* ---------- CARRUSEL DE LA PORTADA ----------
    La bota sale en vertical y la siguiente entra al mismo tiempo. Cambia el orden o quita modelos aquí. */
-const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
+const CARRUSEL = ['lowely', 'ts-horse-horus', 'botin-chelsea-bordado', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
 {
   const carro = $('#carro'), marco = carro.parentElement, CADA = 3800, total = CARRUSEL.length, CURVA = 'cubic-bezier(.22,1,.36,1)', ancha = matchMedia('(min-width: 768px)');
   /* Fondo claro según el cuero de cada bota */
@@ -2912,7 +2918,7 @@ const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-versi
     return (g.decode ? g.decode() : Promise.resolve()).then(() => { i.src = src; }, () => {});
   };
   const marcar = () => {
-    marco.style.setProperty('--tono', TONOS[producto(CARRUSEL[n]).cuero] || '#f8f6f3');
+    marco.style.setProperty('--fondo-carro', TONOS[producto(CARRUSEL[n]).cuero] || '#f8f6f3');
     puntos.forEach((p, k) => p.classList.toggle('on', k === n)); $('#cuenta').textContent = `${n + 1} / ${total}`;
     cargar(n); cargar(n + 1);
   };
