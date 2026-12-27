@@ -966,7 +966,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
         <svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg>
         <input type="search" id="buscar" placeholder="Buscar modelo" aria-label="Buscar modelo" autocomplete="off" enterkeyhint="search">
       </div>
-      <nav class="filtros" id="filtros" aria-label="Categorías y modelos"></nav>
+      <nav class="filtros" id="filtros" aria-label="Modelos"></nav>
     </div>
     <div class="bento" id="bento"></div>
     <div class="vacio" id="vacio" hidden>
@@ -1442,7 +1442,7 @@ const PRODUCTOS = [
     para: 'Tu primer par, el trabajo y el diario' }
 ];
 
-const CATEGORIAS = [['todos', 'Todos'], ['botas', 'Botas'], ['onix', 'Ónix'], ['botines', 'Botines']];
+const CATEGORIAS = [['todos', 'Todos']];   /* para volver a mostrar un grupo: ['botas', 'Botas'], ['onix', 'Ónix'] o ['botines', 'Botines'] */
 
 const CUEROS = [
   { nombre: 'Cuero Tabaco Claro', hex: '#6d5644', nota: 'Marrón tierra medio · Mate suave', img: 'img/cuero-tabaco-claro.webp' },
@@ -1786,13 +1786,14 @@ function filtrar() {
   $('#bento').classList.toggle('filtrado', n < PRODUCTOS.length);
   $('#vacio').hidden = n > 0;
   $('#conteo').textContent = n === 1 ? '1 modelo' : `${n} modelos`;
-  document.querySelectorAll('#filtros .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === categoria));
+  document.querySelectorAll('#filtros [data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === categoria && !q));
 }
 $('#filtros').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]');
   if (!b) return;
   vibrar();
-  transicion(() => { categoria = b.dataset.cat; filtrar(); }, true);
+  /* «Todos» también borra lo que se haya buscado */
+  transicion(() => { categoria = b.dataset.cat; $('#buscar').value = ''; filtrar(); }, true);
   b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 });
 $('#buscar').addEventListener('input', filtrar);
