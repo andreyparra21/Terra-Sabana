@@ -1423,7 +1423,7 @@ const TELEFONO = '573125962533';
 const RECEPTOR = '';
 /* ANUNCIOS: pega aquí los números de tus píxeles para medir la pauta. Vacío = no se carga nada.
    meta: Administrador de eventos de Facebook e Instagram. tiktok: TikTok Ads, Activos, Eventos. */
-const PAUTA = { meta: '', tiktok: 'DCOL7FJC77UF53HM4SE0' };
+const PAUTA = { meta: '1171457935496760', tiktok: 'DCOL7FJC77UF53HM4SE0' };
 /* DATOS LEGALES DEL VENDEDOR: salen al pie de la página. Lo que quede vacío no se muestra */
 const LEGAL = { nombre: '', nit: '', direccion: '', correo: '' };
 /* En el dominio propio usa la misma dirección que está abierta */
@@ -3191,6 +3191,7 @@ function encenderPixeles() {
   midiendo = true;
   if (PAUTA.meta) {
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set', 'autoConfig', false, PAUTA.meta);   /* sin recoger botones ni textos por su cuenta */
     fbq('init', PAUTA.meta); fbq('track', 'PageView');
   }
   if (PAUTA.tiktok) {
