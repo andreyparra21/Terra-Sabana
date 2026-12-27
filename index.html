@@ -896,6 +896,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 @keyframes introAparece { from { opacity: 0; } }
 @keyframes introSube { from { transform: none; visibility: visible; pointer-events: auto; } to { transform: translateY(-101%); visibility: hidden; pointer-events: none; } }
 @keyframes introSalta { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.permiso { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .permiso p { grid-column: 1 / -1; }
+@media (min-width: 700px) { .permiso { grid-template-columns: 1fr auto auto; align-items: center; } .permiso p { grid-column: auto; } }
 </style>
 </head>
 <body>
@@ -1416,7 +1418,7 @@ const TELEFONO = '573125962533';
 const RECEPTOR = '';
 /* ANUNCIOS: pega aquí los números de tus píxeles para medir la pauta. Vacío = no se carga nada.
    meta: Administrador de eventos de Facebook e Instagram. tiktok: TikTok Ads, Activos, Eventos. */
-const PAUTA = { meta: '', tiktok: '' };
+const PAUTA = { meta: '', tiktok: 'DCOL7FJC77UF53HM4SE0' };
 /* DATOS LEGALES DEL VENDEDOR: salen al pie de la página. Lo que quede vacío no se muestra */
 const LEGAL = { nombre: '', nit: '', direccion: '', correo: '' };
 /* En el dominio propio usa la misma dirección que está abierta */
@@ -3199,7 +3201,7 @@ if (PAUTA.meta || PAUTA.tiktok) {
     a.innerHTML = '<p>¿Nos dejas medir tu visita para mejorar los anuncios? <a href="#datos">Más información</a></p><button class="btn" type="button">No</button><button class="btn btn-cuero" type="button">Sí, acepto</button>';
     /* En la portada va debajo de las botas; si llegó directo a un modelo, bajo «Otros modelos» */
     (new URLSearchParams(location.search).get('modelo') ? $('#tira') : $('.hero')).after(a);
-    a.querySelectorAll('button').forEach((b, n) => b.addEventListener('click', () => { guardar('ts-medir', !!n); a.remove(); if (n) encenderPixeles(); }));
+    a.querySelectorAll('button').forEach((b, n) => b.addEventListener('click', () => { guardar('ts-medir', !!n); a.remove(); if (n) { encenderPixeles(); if (paginaActual() === 'pagPedido') medir('ver', estado.actual); } }));
   }
 }
 document.addEventListener('click', e => { if (e.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]')) medir('whatsapp'); if (e.target.closest('a[href="#datos"]')) $('#datos').open = true; });
