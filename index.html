@@ -255,24 +255,38 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
   background: #f6f7f4;
   border-radius: 0 0 34px 34px;
 }
-.carro { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.carro::-webkit-scrollbar { display: none; }
-.lamina { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background: #f6f7f4 50% 60% / cover no-repeat; }
-.lamina img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+/* Cambio de bota en vertical. Orden: fondo < halo < sombra < botas < textos y controles */
+@property --tono { syntax: '<color>'; inherits: true; initial-value: #f3efe8; }
+@property --aura { syntax: '<color>'; inherits: true; initial-value: #d9b896; }
+.hero-foto { --tono: #f3efe8; --aura: #d9b896; --swap-distance: 125%; transition: --tono 700ms var(--curva), --aura 700ms var(--curva); overflow: clip; }
+.carro { position: absolute; inset: 0; overflow: hidden; overflow: clip; isolation: isolate; touch-action: pan-y; background: radial-gradient(75% 70% at 50% 46%, #ffffff 0%, var(--tono) 100%); }
+.lamina { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; }
+.lamina.fuera { visibility: hidden; }
+/* multiply: el blanco de la foto toma el tono del fondo y no se nota el cuadro */
+.lamina img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; mix-blend-mode: multiply; -webkit-mask: linear-gradient(transparent, #000 7%, #000 95%, transparent); mask: linear-gradient(transparent, #000 7%, #000 95%, transparent); -webkit-user-drag: none; transition: scale .4s var(--curva); }
+.lamina:active img { scale: .985; }
+@media (hover: hover) and (pointer: fine) { .lamina:hover img { scale: 1.012; } }
+.halo { position: absolute; z-index: 0; left: 50%; top: 45%; width: clamp(220px, 55vmin, 520px); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+.halo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: .5; background: conic-gradient(from 0deg, var(--aura), transparent 28%, var(--aura) 50%, transparent 78%, var(--aura)); -webkit-mask: radial-gradient(closest-side, transparent 34%, #000 66%, transparent 100%); mask: radial-gradient(closest-side, transparent 34%, #000 66%, transparent 100%); animation: vortice 28s linear infinite; }
+.quieto .halo::before { animation-play-state: paused; }
+@keyframes vortice { to { rotate: 360deg; } }
+/* Las fotos ya traen su sombra real: esta solo acompaña la salida y la llegada */
+.sombra { position: absolute; z-index: 1; left: 50%; bottom: 12%; width: clamp(200px, 70%, 620px); height: clamp(16px, 4%, 30px); margin-left: calc(clamp(200px, 70%, 620px) / -2); border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgba(0, 31, 3, .34), transparent); }
 .lamina:focus-visible { outline-offset: -6px; }
-.lamina-pie { position: absolute; left: 16px; bottom: 16px; display: grid; padding: 10px 18px 11px; border-radius: 18px; background: #001f03; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; }
+.lamina-pie { position: absolute; z-index: 4; left: 16px; bottom: 16px; display: grid; padding: 10px 18px 11px; border-radius: 18px; background: #001f03; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; }
 .lamina-pie b { font: 700 19px/1.2 var(--serif); }
-.carro-ctl { position: absolute; right: 12px; bottom: 16px; display: flex; align-items: center; gap: 6px; }
+.carro-ctl { position: absolute; z-index: 5; right: 12px; bottom: 16px; display: flex; align-items: center; gap: 6px; }
 .carro-ctl .icono { background: #001f03; color: #fff; }
 .carro-ctl .flecha { display: none; }
 .cuenta { display: none; }
 /* En celular: la bota completa bajo el encabezado, y nombre y controles en una franja aparte */
 @media (max-width: 959px) {
   .hero, main > .hero { min-height: 0; }
-  .hero-foto { height: calc(clamp(304px, 40svh, 500px) + 62px + env(safe-area-inset-top)); background: #f6f7f4; }
-  .lamina { background-size: 100% auto; background-position: 50% 50%; }
+  .hero-foto { height: calc(clamp(304px, 40svh, 500px) + 62px + env(safe-area-inset-top)); }
+  .carro::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 62px; background: var(--tono); }
+  .halo { top: calc((100% - 62px) / 2); } .sombra { bottom: calc(62px + 5%); }
   .lamina img { top: env(safe-area-inset-top); bottom: 62px; height: calc(100% - 62px - env(safe-area-inset-top)); object-position: 50% 42%; }
-  .lamina-pie { left: 0; right: 0; bottom: 0; height: 62px; align-content: center; border-radius: 0; background: #f6f7f4; color: #001f03; padding: 0 150px 0 var(--margen); }
+  .lamina-pie { left: 0; right: 0; bottom: 0; height: 62px; align-content: center; border-radius: 0; background: none; color: #001f03; padding: 0 150px 0 var(--margen); }
   .lamina-pie b { white-space: nowrap; }
   .hero .hero-texto { padding-top: 12px; padding-bottom: 14px; gap: 9px; }
   .hero h1 { font-size: clamp(28px, 7.5vw, 52px); }
@@ -2743,49 +2757,100 @@ sincronizar();
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.dataset.wa); });
 
 /* ---------- CARRUSEL DE LA PORTADA ----------
-   Usa el desplazamiento nativo (fluido en Safari). Cambia el orden o quita modelos aquí. */
+   La bota sale en vertical y la siguiente entra al mismo tiempo. Cambia el orden o quita modelos aquí. */
 const CARRUSEL = ['lowely', 'ts-horse-horus', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
 {
-  const carro = $('#carro'), CADA = 3800, total = CARRUSEL.length;
-  const lamina = (p, copia) => `<button class="lamina" type="button" data-accion="pedir" data-id="${p.id}"${copia ? ' tabindex="-1" aria-hidden="true"' : ''} style="background-image:url('${mini(p.img)}')"><img data-src="${p.img}" width="1080" height="1080" decoding="async" alt="${esc(p.nombre)} en ${esc(p.cuero)}"><span class="lamina-pie"><b>${esc(p.nombre)}</b><span class="num">${precioTxt(p)}</span></span></button>`;
-  /* Al final va una copia de la primera para que la vuelta no se note */
-  carro.insertAdjacentHTML('beforeend', CARRUSEL.slice(1).map(id => lamina(producto(id))).join('') + lamina(producto(CARRUSEL[0]), true));
+  const carro = $('#carro'), marco = carro.parentElement, CADA = 3800, total = CARRUSEL.length, CURVA = 'cubic-bezier(.22,1,.36,1)', ancha = matchMedia('(min-width: 768px)');
+  /* Fondo pastel y halo según el cuero de cada bota */
+  const TONOS = { 'Cuero Tabaco Claro': ['#f1ece5', '#cdb096'], 'Cuero Tabaco Petrolizado': ['#efebe4', '#c9b39a'], 'Cuero Coñac': ['#f6ebe6', '#e0ab98'], 'Cuero Miel': ['#f8efdf', '#ecc083'], 'Cuero Negro': ['#e9eeea', '#a9bfae'], 'Bitono café y miel': ['#f8eedd', '#eebb72'] };
+  const lamina = p => `<button class="lamina fuera" type="button" data-accion="pedir" data-id="${p.id}"><img src="${mini(p.img)}" data-src="${p.img}" width="1080" height="1080" decoding="async" draggable="false" alt="${esc(p.nombre)} en ${esc(p.cuero)}"><span class="lamina-pie"><b>${esc(p.nombre)}</b><span class="num">${precioTxt(p)}</span></span></button>`;
+  carro.insertAdjacentHTML('beforeend', CARRUSEL.slice(1).map(id => lamina(producto(id))).join('') + '<span class="halo" aria-hidden="true"></span><span class="sombra" aria-hidden="true"></span>');
+  marco.classList.add('anima');                                  /* el halo se detiene cuando no se ve */
   $('#puntos').innerHTML = CARRUSEL.map(() => '<i></i>').join('');
-  const laminas = [...carro.children], puntos = [...$('#puntos').children];
-  let n = 0, pausado = quieto, visible = true, espera = 0, reloj, quietud;
+  const laminas = [...carro.querySelectorAll('.lamina')], puntos = [...$('#puntos').children], halo = $('.halo', carro), sombra = $('.sombra', carro);
+  let n = 0, pausado = quieto, visible = true, espera = 0, reloj, isAnimating = false;
 
-  /* Solo se descarga la foto grande de la lámina que se ve y de la que sigue */
-  const cargar = k => { const i = $('img', laminas[k]); if (i?.dataset.src) { i.src = i.dataset.src; delete i.dataset.src; } };
-  const marcar = () => { puntos.forEach((p, k) => p.classList.toggle('on', k === n % total)); $('#cuenta').textContent = `${n % total + 1} / ${total}`; cargar(n); if (n < total) cargar(n + 1); };
-  const ir = (k, suave = true) => carro.scrollTo({ left: k * carro.clientWidth, behavior: suave && !quieto ? 'smooth' : 'instant' });
-  const alInicio = () => { if (n === total) { ir(0, false); n = 0; marcar(); } };
-  function mover(d) {
-    alInicio();
-    if (n + d < 0) { ir(total, false); n = total; }
-    ir(n + d);
+  /* Cambia la versión liviana por la grande cuando ya está lista, sin parpadeo */
+  const cargar = k => {
+    const i = $('img', laminas[(k + total) % total]), src = i.dataset.src;
+    if (!src) return Promise.resolve();
+    delete i.dataset.src;
+    const g = new Image(); g.src = src;
+    return (g.decode ? g.decode() : Promise.resolve()).then(() => { i.src = src; }, () => {});
+  };
+  const marcar = () => {
+    const [tono, aura] = TONOS[producto(CARRUSEL[n]).cuero] || TONOS['Cuero Tabaco Claro'];
+    marco.style.setProperty('--tono', tono); marco.style.setProperty('--aura', aura);
+    puntos.forEach((p, k) => p.classList.toggle('on', k === n)); $('#cuenta').textContent = `${n + 1} / ${total}`;
+    cargar(n); cargar(n + 1);
+  };
+
+  /* Movimiento de una bota. sinFondo: true en el producto (PNG transparente) permite un giro leve */
+  function mover(el, entra, d, dur) {
+    const g = producto(el.dataset.id).sinFondo, lejos = carro.clientHeight * (ancha.matches ? 1.15 : 1.25) * (entra ? -d : d), borde = ancha.matches ? .96 : .92;
+    carro.style.setProperty('--swap-distance', Math.abs(lejos) + 'px');
+    const centro = { transform: `translateY(0) rotate(${g ? -4 : 0}deg) scale(1)` }, orilla = { transform: `translateY(${lejos}px) rotate(${g ? -2 : 0}deg) scale(${borde})` };
+    return $('img', el).animate(entra ? [{ ...orilla, opacity: .15 }, { ...centro, opacity: 1 }] : [{ ...centro, opacity: 1 }, { opacity: 1, offset: .65 }, { ...orilla, opacity: 0 }], { duration: dur, easing: CURVA });
+  }
+  /* d = 1: sale hacia abajo y entra por arriba. d = -1: al revés */
+  async function cambiar(d) {
+    if (isAnimating) return;
+    isAnimating = true;
+    const sale = laminas[n], sig = (n + d + total) % total, entra = laminas[sig];
+    /* Espera la foto grande solo un instante; si no llega, usa la liviana */
+    await Promise.race([cargar(sig), new Promise(ok => setTimeout(ok, 250))]);
+    n = sig; marcar();
+    const foco = document.activeElement === sale, dur = quieto ? 160 : ancha.matches ? 680 : 560, fotos = [$('img', sale), $('img', entra)], a = [];
+    entra.classList.remove('fuera');
+    if (quieto) a.push(sale.animate([{ opacity: 1 }, { opacity: 0 }], dur), entra.animate([{ opacity: 0 }, { opacity: 1 }], dur));
+    else {
+      fotos.forEach(f => { f.style.willChange = 'transform, opacity'; });
+      a.push(mover(sale, false, d, dur), mover(entra, true, d, dur));
+      a.push(sombra.animate([{ opacity: 1, transform: 'scaleX(1)' }, { opacity: 0, transform: 'scaleX(.65) translateY(16px)', offset: .3 }, { opacity: 0, transform: 'scaleX(.65) translateY(16px)', offset: .45 }, { opacity: 1, transform: 'scaleX(1)', offset: .85 }, { opacity: 0, transform: 'scaleX(1)' }], dur + 160));
+      halo.animate([{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], { duration: dur + 220, easing: 'ease-in-out' });
+      const pie = ancha.matches ? { y: 10, blur: 'blur(3px)', ms: 340 } : { y: 8, blur: 'none', ms: 280 };
+      $('.lamina-pie', sale).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards', id: 'pie' });
+      a.push($('.lamina-pie', entra).animate([{ opacity: 0, transform: `translateY(${pie.y}px)`, filter: pie.blur }, { opacity: 1, transform: 'none', filter: pie.blur === 'none' ? 'none' : 'blur(0)' }], { duration: pie.ms, delay: 80, fill: 'backwards', easing: CURVA }));
+    }
+    if (foco) entra.focus({ preventScroll: true });
+    await Promise.race([Promise.allSettled(a.map(x => x.finished)), new Promise(ok => setTimeout(ok, dur + 400))]);
+    sale.classList.add('fuera');
+    $('.lamina-pie', sale).getAnimations().forEach(x => x.cancel());
+    fotos.forEach(f => { f.style.willChange = ''; });
+    isAnimating = false;
   }
   function programar() {
     clearTimeout(reloj);
+    marco.classList.toggle('quieto', pausado);
     if (pausado || !visible || document.hidden || paginaActual()) return;
-    reloj = setTimeout(() => { if (Date.now() >= espera) mover(1); programar(); }, CADA);
+    reloj = setTimeout(() => { if (Date.now() >= espera) cambiar(1); programar(); }, CADA);
   }
-  carro.addEventListener('scroll', () => {
-    const k = Math.round(carro.scrollLeft / Math.max(1, carro.clientWidth));
-    if (k !== n && laminas[k]) { n = k; marcar(); }
-    clearTimeout(quietud); quietud = setTimeout(alInicio, 180);
-  }, { passive: true });
   /* Si la persona lo mueve, espera antes de volver a avanzar solo */
-  for (const t of ['pointerdown', 'touchstart', 'wheel']) carro.addEventListener(t, () => { espera = Date.now() + 6000; }, { passive: true });
-  document.querySelectorAll('[data-carro]').forEach(b => b.addEventListener('click', () => { espera = Date.now() + 6000; mover(+b.dataset.carro); }));
+  const aMano = d => { espera = Date.now() + 6000; cambiar(d); };
+  document.querySelectorAll('[data-carro]').forEach(b => b.addEventListener('click', () => aMano(+b.dataset.carro)));
+  /* Deslizar a los lados cambia de bota; hacia arriba o abajo sigue moviendo la página */
+  let toque = null, deslizo = false;
+  carro.addEventListener('pointerdown', e => { espera = Date.now() + 6000; deslizo = false; toque = e.isPrimary && e.button === 0 ? [e.clientX, e.clientY] : null; });
+  addEventListener('pointerup', e => {
+    if (!toque || !e.isPrimary) return;
+    const x = e.clientX - toque[0], y = e.clientY - toque[1];
+    toque = null;
+    if (Math.abs(x) >= 45 && Math.abs(x) > Math.abs(y)) { deslizo = true; setTimeout(() => { deslizo = false; }, 350); aMano(x < 0 ? 1 : -1); }
+  });
+  addEventListener('pointercancel', () => { toque = null; });
+  carro.addEventListener('click', e => { if (deslizo) { e.preventDefault(); e.stopPropagation(); deslizo = false; } }, true);
+  addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || !visible || paginaActual() || e.target.closest?.('input, textarea, select, video, [contenteditable]')) return;
+    aMano(e.key === 'ArrowRight' ? 1 : -1);
+  });
   const rotular = () => { $('#carroPausa').setAttribute('aria-label', pausado ? 'Reanudar carrusel' : 'Pausar carrusel'); $('#carroPausa path').setAttribute('d', pausado ? 'M8 5.5v13l10.5-6.5L8 5.5Z' : 'M9 6v12M15 6v12'); };
   $('#carroPausa').addEventListener('click', () => { pausado = !pausado; rotular(); programar(); });
   document.addEventListener('visibilitychange', programar);
   new MutationObserver(programar).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   if ('IntersectionObserver' in window) new IntersectionObserver(([x]) => { visible = x.isIntersecting; programar(); }).observe(carro);
-  let ancho = carro.clientWidth;
-  addEventListener('resize', () => { if (carro.clientWidth && carro.clientWidth !== ancho) { ancho = carro.clientWidth; ir(n, false); } });
   marcar(); rotular();
-  addEventListener('load', programar);
+  /* Las demás fotos se bajan de a una cuando la página ya cargó, salvo con ahorro de datos */
+  addEventListener('load', async () => { programar(); if (navigator.connection?.saveData) return; for (let k = 2; k < total; k++) await cargar(k); });
 }
 
 /* Aparición suave al bajar */
