@@ -951,7 +951,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <h2><button type="button" class="video-cab" id="plegarConf" aria-expanded="false" aria-controls="confCuerpo"><span class="sello-caja" aria-hidden="true"><svg><use href="#i-sello"/></svg></span><span>Compra protegida<small>Ver los 60 días de garantía</small></span><svg class="ico galon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button></h2>
       <div class="video-cuerpo" id="confCuerpo" inert><div><div class="conf-dentro">
       <ul class="garantes">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Garantía de 60 días.</b> Si sale con un defecto de elaboración, respondemos por tu calzado.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Garantía de 60 días.</b> Si sale con un defecto de fabricación, lo arreglamos o lo cambiamos, y si no tiene solución te devolvemos el dinero. Ese envío lo pagamos nosotros. <a href="#garantia">Ver condiciones</a></span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Cambio de talla.</b> En pares estándar, dentro de los 5 días hábiles después de recibirlos. <a href="#cambios">Ver condiciones</a></span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pagas la mitad para empezar</b> y la otra mitad cuando tu par esté listo, antes de despacharlo. Un solo par estándar también va contraentrega.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sigues tu envío.</b> Te damos el número de guía de Inter Rapidísimo. Si tu compra pasa de $500.000, el envío es gratis; si no, el flete lo pagas tú.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sabes quién te vende.</b> Taller en Tame, Arauca, con atención directa en el +57 312 596 2533.</span></li>
@@ -1139,7 +1140,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
       <details name="faq"><summary>¿Cómo sé cuál es mi talla?</summary><p>Al pedir, toca «¿No sabes tu talla?» y escribe cuánto mide tu pie en centímetros. La confirmamos contigo antes de cortar el cuero.</p></details>
       <details name="faq" id="datos"><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Si aceptas la medición de anuncios, Meta y TikTok reciben qué modelos viste, sin tu nombre ni tu celular. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
-      <details name="faq"><summary>¿Qué garantía tienen?</summary><p>60 días de garantía artesanal. Las botas y botines llevan Grasa Premium de obsequio para cuidar el cuero.</p></details>
+      <details name="faq" id="garantia"><summary>¿Qué cubre la garantía?</summary><p>Los defectos de fabricación, como costuras o suelas, durante 60 días calendario. Primero arreglamos tu par; si no tiene arreglo, te lo cambiamos; y si definitivamente no se puede solucionar, te devolvemos el dinero. El envío por un defecto de fabricación lo asumimos nosotros. No cubre desgaste por uso ni mal uso. Para pedirla, envía fotos y tus datos al WhatsApp +57 312 596 2533.</p></details>
+      <details name="faq" id="cambios"><summary>¿Puedo cambiar la talla?</summary><p>Sí, en pares estándar sin personalizar. Tienes 5 días hábiles después de recibirlos, y deben estar nuevos, limpios y en su empaque original. Los envíos de ida y vuelta por Inter Rapidísimo los paga el cliente. Los pares con logo, nombre o bordado no tienen cambio de talla ni devolución, porque se hacen solo para ti; la garantía por defectos de fabricación sí los cubre. Escríbenos con fotos y tus datos al WhatsApp +57 312 596 2533.</p></details>
     </div>
   </section>
 </main>
@@ -1888,6 +1890,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
     <div class="grupo" id="zonaCustom">
       ${p.estudio ? `<p class="aviso" id="pedDiseno"></p><button class="btn" type="button" data-accion="estudio" id="pedEstudio"></button>` : ''}
       <label class="campo">¿Qué quieres personalizar?<textarea name="nota" maxlength="220" placeholder="Nombre, hierro, colores de hilo">${esc(s.nota)}</textarea></label>
+      <p class="aviso">Revisa bien la talla: los pares personalizados no tienen cambio de talla ni devolución. La garantía por defectos sí los cubre. <a href="#cambios">Ver condiciones</a></p>
     </div>
     <div>${[...(eligeAcabado(p) ? [['Suela', 'suela', suelas, s.suela], ['Cierre', 'cierre', cierres, s.cierre]] : []), ['Horma', 'horma', HORMAS, s.horma]].map(([t, k, l, v]) => `
       <details class="desp"><summary><i>${opFoto(l.find(x => x.nombre === v), true)}</i><div>${t}<b style="display:block">${esc(v)}</b></div></summary>${grupoFoto(k, k, l, v)}</details>`).join('')}</div>
@@ -2121,6 +2124,7 @@ function mensaje(items, pago) {
   else l.push('Modalidad: Fabricación', `Anticipo 50%: ${cop(c.anticipo)}`, `Saldo antes de despachar: ${cop(c.saldo)}`);
   l.push(`Entrega de fabricación: ${c.dias} días hábiles`, c.gratis ? 'Envío: GRATIS por Inter Rapidísimo' : 'Envío: Inter Rapidísimo, flete a cargo del comprador', ...(c.gratis ? ['Incluye obsequio sorpresa de Terra Sabana (compra de más de $500.000)'] : []));
   if (items.some(i => producto(i.id).grasa)) l.push('Obsequio: Grasa Premium en botas y botines');
+  if (items.some(i => i.custom)) l.push('Acepto que los pares personalizados no tienen cambio de talla ni devolución');
   l.push('', '*Datos de envío*', `Nombre: ${d.nombre}`, `Ciudad: ${d.ciudad}`, `Cédula: ${d.cedula}`, `Celular: ${d.celular}`);
   if (origen !== 'directo') l.push('', `Llegué por: ${origen}`);
 
@@ -2833,6 +2837,15 @@ verRuta('Bogotá');
   const conf = si => { $('#confianza').classList.toggle('abierto', si); $('#confCuerpo').inert = !si; $('#plegarConf').setAttribute('aria-expanded', si); };
   $('#plegarConf').addEventListener('click', () => conf(!$('#confianza').classList.contains('abierto')));
   document.addEventListener('click', e => { if (e.target.closest('a[href="#confianza"]')) conf(true); });
+  /* Los enlaces a las condiciones abren la pregunta; dentro de un pedido se leen ahí mismo, sin perder lo escrito */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#garantia"], a[href="#cambios"]');
+    if (!a) return;
+    const d = $(a.getAttribute('href'));
+    if (!paginaActual()) { d.open = true; return; }
+    e.preventDefault();
+    a.closest('.aviso').textContent = $('p', d).textContent;
+  });
   $('#capitulos').addEventListener('click', e => {
     const b = e.target.closest('[data-seg]');
     if (!b) return;
