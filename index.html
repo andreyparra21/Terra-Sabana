@@ -263,12 +263,12 @@ svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wi
 /* En celular: la bota completa bajo el encabezado, y nombre y controles en una franja aparte */
 @media (max-width: 959px) {
   .hero, main > .hero { min-height: 0; }
-  .hero-foto { height: calc(clamp(238px, 32svh, 460px) + 136px + env(safe-area-inset-top)); background: #f4f6fb; }
+  .hero-foto { height: calc(clamp(304px, 40svh, 500px) + 62px + env(safe-area-inset-top)); background: #f4f6fb; }
   .lamina { background-size: 100% auto; background-position: 50% 50%; }
-  .lamina img { top: calc(74px + env(safe-area-inset-top)); bottom: 62px; height: auto; height: calc(100% - 136px - env(safe-area-inset-top)); object-position: 50% 52%; }
+  .lamina img { top: env(safe-area-inset-top); bottom: 62px; height: calc(100% - 62px - env(safe-area-inset-top)); object-position: 50% 42%; }
   .lamina-pie { left: 0; right: 0; bottom: 0; height: 62px; align-content: center; border-radius: 0; background: #f4f6fb; color: #030407; padding: 0 150px 0 var(--margen); }
   .lamina-pie b { white-space: nowrap; }
-  .hero-texto { padding-top: 18px; padding-bottom: 14px; gap: 10px; }
+  .hero-texto { padding-top: 6px; padding-bottom: 14px; gap: 8px; }
   .hero h1 { font-size: clamp(28px, 7.5vw, 52px); }
   .hero-texto p { font-size: 15px; line-height: 1.45; }
   .hero-texto .btn { padding-inline: 10px; font-size: 14.5px; gap: 6px; white-space: nowrap; } .hero-texto .btn .ico { width: 18px; height: 18px; }
@@ -639,6 +639,25 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
   .preguntas details[open]::details-content { height: auto; }
 }
 
+/* Barra superior de vidrio líquido. Es el único desenfoque en celular, para que Safari siga fluido */
+.cabecera.vidrio {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .4) 55%, rgba(255, 255, 255, .54));
+  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.04); backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 12px 32px rgba(3, 4, 7, .1), inset 0 1.5px 1px rgba(255, 255, 255, .95), inset 0 -1.5px 2px rgba(255, 255, 255, .55), inset 0 -10px 18px rgba(255, 255, 255, .18);
+}
+.cabecera.vidrio::before { content: ""; position: absolute; inset: 1px; border-radius: inherit; pointer-events: none; background: radial-gradient(60% 90% at 14% -20%, rgba(255, 255, 255, .75), transparent 70%), radial-gradient(40% 80% at 92% 120%, rgba(255, 255, 255, .5), transparent 70%); }
+.cabecera.vidrio > * { position: relative; }
+:root[data-tema="claro"] .cabecera .sello { background: transparent; }
+:root[data-tema="nocturno"] .cabecera.vidrio {
+  background: linear-gradient(180deg, rgba(20, 27, 44, .66), rgba(6, 9, 16, .62));
+  -webkit-backdrop-filter: blur(16px) saturate(185%); backdrop-filter: blur(16px) saturate(185%);
+  border-color: rgba(255, 255, 255, .2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .3), inset 0 1.5px 1px rgba(255, 255, 255, .38), inset 0 -1.5px 2px rgba(255, 255, 255, .12);
+}
+:root[data-tema="nocturno"] .cabecera.vidrio::before { background: radial-gradient(55% 80% at 14% -20%, rgba(255, 255, 255, .26), transparent 70%), radial-gradient(40% 70% at 92% 120%, rgba(255, 255, 255, .12), transparent 70%); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .cabecera.vidrio, :root[data-tema="nocturno"] .cabecera.vidrio { background: var(--surface-solid); } }
+
 /* Pedidos reales y reseñas */
 .op-intro { margin: 8px 0 22px; }
 .reales { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--margen) * -1); padding: 4px var(--margen) 12px; scroll-padding-inline: var(--margen); scrollbar-width: none; }
@@ -891,7 +910,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
     </div>
     <div class="hero-texto">
       <h1 id="tituloHero">Calzado artesanal en cuero 100% genuino, hecho a tu medida</h1>
-      <p>Botas y botines cosidos a mano, con envíos a toda Colombia.</p>
+      <p>Botas y botines cosidos a mano, a tu talla y horma.</p>
       <div class="acciones">
         <a class="btn btn-cuero" href="#catalogo">Ver catálogo</a>
         <a class="btn btn-wa" data-wa="Hola Terra Sabana, quiero hacer un pedido." href="https://api.whatsapp.com/send?phone=573125962533" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
