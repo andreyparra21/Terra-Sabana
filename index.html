@@ -1228,7 +1228,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
       <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>En compras de más de $500.000 el envío es gratis a toda Colombia y va un obsequio sorpresa de Terra Sabana. Con dos pares ya llegas a ese valor. Para un solo par, el flete lo paga el comprador y depende de tu ciudad. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
       <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
       <details name="faq"><summary>¿Cómo sé cuál es mi talla?</summary><p>Al pedir, toca «¿No sabes tu talla?» y escribe cuánto mide tu pie en centímetros. La confirmamos contigo antes de cortar el cuero.</p></details>
-      <details name="faq" id="datos"><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Si aceptas la medición de anuncios, Meta y TikTok reciben qué modelos viste, sin tu nombre ni tu celular. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
+      <details name="faq" id="datos"><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Si aceptas la medición, Google, Meta y TikTok reciben qué modelos viste, sin tu nombre ni tu celular. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
       <details name="faq" id="garantia"><summary>¿Qué cubre la garantía?</summary><p>Los defectos de fabricación, como costuras o suelas, durante 60 días calendario. Primero arreglamos tu par; si no tiene arreglo, te lo cambiamos; y si definitivamente no se puede solucionar, te devolvemos el dinero. El envío por un defecto de fabricación lo asumimos nosotros. No cubre desgaste por uso ni mal uso. Para pedirla, envía fotos y tus datos al WhatsApp +57 312 596 2533.</p></details>
       <details name="faq" id="cambios"><summary>¿Puedo cambiar la talla?</summary><p>Sí, en pares estándar sin personalizar. Tienes 5 días hábiles después de recibirlos, y deben estar nuevos, limpios y en su empaque original. Los envíos de ida y vuelta por Inter Rapidísimo los paga el cliente. Los pares con logo, nombre o bordado no tienen cambio de talla ni devolución, porque se hacen solo para ti; la garantía por defectos de fabricación sí los cubre. Escríbenos con fotos y tus datos al WhatsApp +57 312 596 2533.</p></details>
     </div>
@@ -1423,7 +1423,7 @@ const TELEFONO = '573125962533';
 const RECEPTOR = '';
 /* ANUNCIOS: pega aquí los números de tus píxeles para medir la pauta. Vacío = no se carga nada.
    meta: Administrador de eventos de Facebook e Instagram. tiktok: TikTok Ads, Activos, Eventos. */
-const PAUTA = { meta: '1171457935496760', tiktok: 'DCOL7FJC77UF53HM4SE0' };
+const PAUTA = { meta: '1171457935496760', tiktok: 'DCOL7FJC77UF53HM4SE0', google: 'G-1SLLB3PF6N' };
 /* DATOS LEGALES DEL VENDEDOR: salen al pie de la página. Lo que quede vacío no se muestra */
 const LEGAL = { nombre: '', nit: '', direccion: '', correo: '' };
 /* En el dominio propio usa la misma dirección que está abierta */
@@ -3183,16 +3183,24 @@ if (RECEPTOR) {
 
 /* ---------- MEDICIÓN DE ANUNCIOS ----------
    Solo funciona si hay píxeles en PAUTA y la persona acepta. Nunca se envían nombre, celular ni cédula. */
-const EVENTOS = { ver: ['ViewContent', 'ViewContent'], carrito: ['AddToCart', 'AddToCart'], pedido: ['Lead', 'SubmitForm'], whatsapp: ['Contact', 'Contact'], interesado: ['CompleteRegistration', 'CompleteRegistration'] };
+const EVENTOS = { ver: ['ViewContent', 'ViewContent', 'view_item'], carrito: ['AddToCart', 'AddToCart', 'add_to_cart'], pedido: ['Lead', 'SubmitForm', 'generate_lead'], whatsapp: ['Contact', 'Contact', 'contacto_whatsapp'], interesado: ['CompleteRegistration', 'CompleteRegistration', 'sign_up'] };
 let midiendo = false;
 function medir(que, p, valor) {
   if (!midiendo) return;
-  const [m, t] = EVENTOS[que], d = p ? { content_ids: [p.id], content_name: p.nombre, content_type: 'product', value: valor || p.estandar, currency: 'COP' } : valor ? { value: valor, currency: 'COP' } : {};
+  const [m, t, g] = EVENTOS[que], d = p ? { content_ids: [p.id], content_name: p.nombre, content_type: 'product', value: valor || p.estandar, currency: 'COP' } : valor ? { value: valor, currency: 'COP' } : {};
   try { if (PAUTA.meta) fbq('track', m, d); } catch (e) {}
+  try { if (PAUTA.google) gtag('event', g, p ? { currency: 'COP', value: d.value, items: [{ item_id: p.id, item_name: p.nombre }] } : d); } catch (e) {}
   try { if (PAUTA.tiktok) ttq.track(t, p ? { contents: [{ content_id: p.id, content_name: p.nombre, content_type: 'product' }], value: d.value, currency: 'COP' } : d); } catch (e) {}
 }
 function encenderPixeles() {
   midiendo = true;
+  if (PAUTA.google) {                            /* Google Analytics: visitas, sin señales para anuncios */
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', PAUTA.google, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + PAUTA.google; document.head.append(g);
+  }
   if (PAUTA.meta) {
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     fbq('set', 'autoConfig', false, PAUTA.meta);   /* sin recoger botones ni textos por su cuenta */
@@ -3202,18 +3210,19 @@ function encenderPixeles() {
     !function (w, d, t) { w.TiktokAnalyticsObject = t; var q = w[t] = w[t] || []; q.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent']; q.setAndDefer = function (o, m) { o[m] = function () { o.push([m].concat([].slice.call(arguments, 0))); }; }; q.methods.forEach(function (m) { q.setAndDefer(q, m); }); q.load = function (id, n) { var r = 'https://analytics.tiktok.com/i18n/pixel/events.js'; q._i = q._i || {}; q._i[id] = []; q._i[id]._u = r; q._t = q._t || {}; q._t[id] = +new Date; q._o = q._o || {}; q._o[id] = n || {}; var s = d.createElement('script'); s.async = !0; s.src = r + '?sdkid=' + id + '&lib=' + t; var a = d.getElementsByTagName('script')[0]; a.parentNode.insertBefore(s, a); }; q.load(PAUTA.tiktok); q.page(); }(window, document, 'ttq');
   }
 }
-if (PAUTA.meta || PAUTA.tiktok) {
-  const dijo = leer('ts-medir', null);
+if (PAUTA.meta || PAUTA.tiktok || PAUTA.google) {
+  /* Se vuelve a preguntar una vez porque se sumó Google; quien ya dijo que no, sigue en no */
+  const dijo = leer('ts-medir-2', leer('ts-medir', null) === false ? false : null);
   if (dijo === true) encenderPixeles();
   else if (dijo === null) {
     const a = document.createElement('div');
     a.className = 'permiso';
-    a.innerHTML = '<p>¿Nos dejas medir tu visita para mejorar los anuncios? <a href="#datos">Más información</a></p><button class="btn" type="button">No</button><button class="btn btn-cuero" type="button">Sí, acepto</button>';
+    a.innerHTML = '<p>¿Nos dejas medir tu visita para mejorar la página y los anuncios? <a href="#datos">Más información</a></p><button class="btn" type="button">No</button><button class="btn btn-cuero" type="button">Sí, acepto</button>';
     /* En la portada va debajo de las botas; si llegó directo a un modelo, bajo «Otros modelos» */
     (new URLSearchParams(location.search).get('modelo') ? $('#tira') : $('.hero')).after(a);
     const fijar = () => { if (scrollY > 110) { a.classList.add('fija'); removeEventListener('scroll', fijar); } };
     addEventListener('scroll', fijar, { passive: true });
-    a.querySelectorAll('button').forEach((b, n) => b.addEventListener('click', () => { guardar('ts-medir', !!n); a.remove(); if (n) { encenderPixeles(); if (paginaActual() === 'pagPedido') medir('ver', estado.actual); } }));
+    a.querySelectorAll('button').forEach((b, n) => b.addEventListener('click', () => { guardar('ts-medir-2', !!n); a.remove(); if (n) { encenderPixeles(); if (paginaActual() === 'pagPedido') medir('ver', estado.actual); } }));
   }
 }
 document.addEventListener('click', e => { if (e.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]')) medir('whatsapp'); if (e.target.closest('a[href="#datos"]')) $('#datos').open = true; });
