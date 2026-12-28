@@ -1044,7 +1044,7 @@ html:has(:is(#pagEstudio, #pagCarrito, #pagListo):not([hidden])) .permiso { disp
       <ul class="garantes">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Garantía de 60 días.</b> Si sale con un defecto de fabricación, lo arreglamos o lo cambiamos, y si no tiene solución te devolvemos el dinero. Ese envío lo pagamos nosotros. <a href="#garantia">Ver condiciones</a></span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Cambio de talla.</b> En pares estándar, dentro de los 5 días hábiles después de recibirlos. <a href="#cambios">Ver condiciones</a></span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pagas la mitad para empezar</b> y la otra mitad cuando tu par esté listo, antes de despacharlo. Un solo par estándar también va contraentrega.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pagas la mitad para empezar</b> y la otra mitad cuando tu par esté listo, antes de despacharlo. Un solo par estándar también va contraentrega: haces un abono para el envío y pagas la bota al recibirla.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sigues tu envío.</b> Te damos el número de guía de Inter Rapidísimo. Si tu compra pasa de $500.000, el envío es gratis; si no, el flete lo pagas tú.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Sabes quién te vende.</b> Taller en Tame, Arauca, con atención directa en el +57 312 596 2533.</span></li>
       </ul>
@@ -1225,9 +1225,9 @@ html:has(:is(#pagEstudio, #pagCarrito, #pagListo):not([hidden])) .permiso { disp
     <h2 id="tituloPre">Preguntas frecuentes</h2>
     <div>
       <details name="faq"><summary>¿Cómo pago?</summary><p>En dos partes: 50% de anticipo para empezar a fabricar y el otro 50% cuando tu par esté listo, antes de despacharlo. Recibimos Nequi, Daviplata y transferencia bancaria.</p></details>
-      <details name="faq"><summary>¿Hay contraentrega?</summary><p>Sí, para un solo par estándar, sin logo ni personalización. Pedimos un anticipo aproximado de $40.000 o $50.000 COP según el modelo, y el resto lo pagas al recibir.</p></details>
+      <details name="faq"><summary>¿Hay contraentrega?</summary><p>Sí, para un solo par estándar, sin logo ni personalización. Pedimos un abono aproximado de $40.000 a $50.000, que cubre el envío y la comisión de Inter Rapidísimo. Ese abono va aparte del valor de la bota, que pagas completo al recibirla. Con tu ciudad te confirmamos el valor exacto.</p></details>
       <details name="faq"><summary>¿Cuánto se demora?</summary><p>8 días hábiles para pares estándar y 10 para personalizados, contados desde el anticipo y sin sábados, domingos ni festivos. A eso súmale el tiempo de la transportadora hasta tu ciudad.</p></details>
-      <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>En compras de más de $500.000 el envío es gratis a toda Colombia y va un obsequio sorpresa de Terra Sabana. Con dos pares ya llegas a ese valor. Para un solo par, el flete lo paga el comprador y depende de tu ciudad. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
+      <details name="faq"><summary>¿Cuánto vale el envío?</summary><p>En compras de más de $500.000 el envío es gratis a toda Colombia y va un obsequio sorpresa de Terra Sabana. Con dos pares ya llegas a ese valor. Para un solo par, el flete lo paga el comprador y depende de tu ciudad; si pides contraentrega, ya va dentro del abono. Escríbenos y te lo cotizamos con Inter Rapidísimo.</p></details>
       <details name="faq"><summary>¿Y si tengo el pie ancho?</summary><p>Hacemos tres hormas: normal, pie ancho o empeine alto, y pie delgado. La eliges al hacer el pedido, en tallas de la 18 a la 44.</p></details>
       <details name="faq"><summary>¿Cómo sé cuál es mi talla?</summary><p>Al pedir, toca «¿No sabes tu talla?» y escribe cuánto mide tu pie en centímetros. La confirmamos contigo antes de cortar el cuero.</p></details>
       <details name="faq" id="datos"><summary>¿Cómo usan mis datos?</summary><p>Terra Sabana, en Tame, Arauca, usa tu nombre, cédula, celular, dirección y correo solo para hacer tu pedido, enviarlo y contactarte sobre él. La dirección, el celular y la cédula se comparten con Inter Rapidísimo para el envío. No los vendemos. Si aceptas las cookies, Google, Meta y TikTok reciben qué modelos viste, sin tu nombre ni tu celular. Puedes pedir que los corrijamos o borremos escribiendo al WhatsApp +57 312 596 2533.</p></details>
@@ -1628,7 +1628,9 @@ const REALES = [
 
 const REGLAS = {
   diasEstandar: 8, diasCustom: 10,
-  envioGratis: 500000, limiteReferencia: 300000, anticipoMenor: 40000, anticipoMayor: 50000,
+  envioGratis: 500000,
+  /* Contraentrega: abono aproximado, aparte del valor de la bota. Cubre el envío y la comisión */
+  abonoDesde: 40000, abonoHasta: 50000,
   bloqueo: 'Con 2 o más pares o referencias personalizadas aplica modalidad Fabricación con el 50% de anticipo.'
 };
 
@@ -1697,9 +1699,13 @@ function calcular(items, pagoElegido) {
   const custom = items.some(i => i.custom);
   const permiteContra = pares === 1 && !custom;
   const contra = permiteContra && pagoElegido === 'contraentrega';
-  const anticipo = contra ? (total < REGLAS.limiteReferencia ? REGLAS.anticipoMenor : REGLAS.anticipoMayor) : Math.round(total / 2);
-  return { pares, total, gratis: total >= REGLAS.envioGratis, falta: Math.max(0, REGLAS.envioGratis - total), custom, permiteContra, contra, anticipo, saldo: total - anticipo, dias: custom ? REGLAS.diasCustom : REGLAS.diasEstandar };
+  const anticipo = contra ? REGLAS.abonoDesde : Math.round(total / 2);
+  return { pares, total, gratis: total >= REGLAS.envioGratis, falta: Math.max(0, REGLAS.envioGratis - total), custom, permiteContra, contra, anticipo, saldo: contra ? total : total - anticipo, dias: custom ? REGLAS.diasCustom : REGLAS.diasEstandar };
 }
+
+const numero = n => cop(n).replace(/\s*COP$/, '');
+/* Contraentrega: rango aproximado. Fabricación: la mitad exacta */
+const abonoDe = c => c.contra ? `${numero(REGLAS.abonoDesde)} a ${numero(REGLAS.abonoHasta)}` : cop(c.anticipo);
 
 let relojToast;
 function avisar(texto) {
@@ -1860,10 +1866,11 @@ const fechaCorta = d => `${d.getDate()} de ${MESES[d.getMonth()]}`;
 const fechaLarga = d => `${DIAS[d.getDay()]} ${fechaCorta(d)}`;
 
 const totalesHTML = c => `
-  <div class="fila"><span>Total</span><span class="num">${cop(c.total)}</span></div>
-  <div class="fila"><span>${c.contra ? 'Anticipo aproximado' : 'Anticipo 50%'}</span><strong class="num">${cop(c.anticipo)}</strong></div>
+  <div class="fila"><span>${c.contra ? 'Tu bota' : 'Total'}</span><span class="num">${cop(c.total)}</span></div>
+  <div class="fila"><span>${c.contra ? 'Abono aprox.' : 'Anticipo 50%'}</span><strong class="num">${abonoDe(c)}</strong></div>
   <div class="fila"><span>${c.contra ? 'Al recibir' : 'Antes de despachar'}</span><strong class="num">${cop(c.saldo)}</strong></div>
-  <div class="fila suave plazo"><span>Listo en ${c.dias} días hábiles</span><span>${c.gratis ? 'Envío gratis' : 'Flete aparte'}</span></div>
+  <div class="fila suave plazo"><span>Listo en ${c.dias} días hábiles</span><span>${c.gratis ? 'Envío gratis' : c.contra ? '' : 'Flete aparte'}</span></div>
+  ${c.contra ? '<p class="suave" style="font-size:14px">El abono cubre el envío y la comisión, y va aparte del valor de la bota. Te confirmamos el valor exacto con tu ciudad.</p>' : ''}
   <div class="fila"><span>Si abonas hoy, queda listo</span><strong>${fechaCorta(sumarHabiles(c.dias))}</strong></div>
   ${!c.total ? '' : c.gratis ? '<p class="promo ya">Tu envío va gratis y llevas un obsequio sorpresa de Terra Sabana.</p>' : `<div class="promo"><p>Suma otro par: te faltan ${cop(c.falta)} para <b>envío gratis y un obsequio sorpresa</b>.</p><i style="--p:${Math.round(c.total / REGLAS.envioGratis * 100)}%"></i></div>`}`;
 
@@ -2128,7 +2135,7 @@ function confirmarPedido(form, items, pago, alTerminar) {
 function mostrarListo(numero, items, c) {
   $('#listoNumero').textContent = 'Pedido ' + numero;
   $('#listoResumen').innerHTML = items.map(i => `<div><strong>${esc(producto(i.id).nombre)}</strong><p class="suave">${detalle(i)} · ${i.cant} ${i.cant === 1 ? 'par' : 'pares'}</p></div>`).join('') + `<div class="totales">${totalesHTML(c)}</div>`;
-  $('#listoPasos').innerHTML = [`Te escribimos al ${esc(estado.datos.celular)} para ${c.gratis ? 'confirmar tu envío gratis' : 'confirmar el flete'} y recibir el anticipo de ${cop(c.anticipo)}.`, `Con el anticipo empezamos a hacer tu par: ${c.dias} días hábiles.`, c.contra ? 'Lo despachamos por Inter Rapidísimo con número de guía y pagas el resto al recibir.' : `Cuando esté listo pagas los ${cop(c.saldo)} que faltan, lo despachamos por Inter Rapidísimo y te damos el número de guía.`].map(x => `<li>${x}</li>`).join('');
+  $('#listoPasos').innerHTML = [`Te escribimos al ${esc(estado.datos.celular)} para ${c.contra ? `confirmarte el abono, aproximado de ${abonoDe(c)}, que cubre el envío y la comisión.` : `${c.gratis ? 'confirmar tu envío gratis' : 'confirmar el flete'} y recibir el anticipo de ${cop(c.anticipo)}.`}`, `Con el ${c.contra ? 'abono' : 'anticipo'} empezamos a hacer tu par: ${c.dias} días hábiles.`, c.contra ? `Lo despachamos por Inter Rapidísimo con número de guía y pagas ${cop(c.saldo)} al recibir.` : `Cuando esté listo pagas los ${cop(c.saldo)} que faltan, lo despachamos por Inter Rapidísimo y te damos el número de guía.`].map(x => `<li>${x}</li>`).join('');
   $('#listoWa').href = enlaceWA(`Hola Terra Sabana, tengo una pregunta sobre mi pedido ${numero}.`);
   mostrarPagina('pagListo', { reemplaza: true });
   $('#listoTitulo').focus({ preventScroll: true });
@@ -2234,7 +2241,7 @@ function sincronizar() {
   if (RECEPTOR) { const b = $('[data-accion="dock-wa"]'); b.innerHTML = c.pares ? 'Hacer pedido' : '<svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar'; }
   document.querySelectorAll('[data-contador]').forEach(b => { b.hidden = !c.pares; b.textContent = c.pares; });
   $('#dockTexto').innerHTML = c.pares
-    ? `<b>${cop(c.total)}</b><small>${c.contra ? 'Anticipo aprox.' : '50%:'} ${cop(c.anticipo)}</small>`
+    ? `<b>${cop(c.total)}</b><small>${c.contra ? '+ abono de envío' : `50%: ${cop(c.anticipo)}`}</small>`
     : '<b>Ver cotización</b><small>Aún sin pares</small>';
   if (!$('#pagCarrito').hidden) pintarCarrito();
 }
@@ -2280,9 +2287,9 @@ function mensaje(items, pago) {
     l.push(`Valor: ${cop(precioDe(i) * i.cant)}`, ...(refFoto(i) ? [`Referencia: ${refFoto(i)}`] : []), '');
   });
   l.push(`*Total: ${cop(c.total)}*`);
-  if (c.contra) l.push('Modalidad: Contraentrega (1 par estándar)', `Anticipo aproximado: ${cop(c.anticipo)}`, `Saldo aproximado al recibir: ${cop(c.saldo)}`);
+  if (c.contra) l.push('Modalidad: Contraentrega (1 par estándar)', `Abono aproximado (envío y comisión, aparte del valor de la bota): ${abonoDe(c)}`, `Pago al recibir: ${cop(c.saldo)}`);
   else l.push('Modalidad: Fabricación', `Anticipo 50%: ${cop(c.anticipo)}`, `Saldo antes de despachar: ${cop(c.saldo)}`);
-  l.push(`Entrega de fabricación: ${c.dias} días hábiles`, c.gratis ? 'Envío: GRATIS por Inter Rapidísimo' : 'Envío: Inter Rapidísimo, flete a cargo del comprador', ...(c.gratis ? ['Incluye obsequio sorpresa de Terra Sabana (compra de más de $500.000)'] : []));
+  l.push(`Entrega de fabricación: ${c.dias} días hábiles`, c.gratis ? 'Envío: GRATIS por Inter Rapidísimo' : c.contra ? 'Envío: Inter Rapidísimo, cubierto con el abono' : 'Envío: Inter Rapidísimo, flete a cargo del comprador', ...(c.gratis ? ['Incluye obsequio sorpresa de Terra Sabana (compra de más de $500.000)'] : []));
   if (items.some(i => producto(i.id).grasa)) l.push('Obsequio: Grasa Premium en botas y botines');
   if (items.some(i => i.custom)) l.push('Acepto que los pares personalizados no tienen cambio de talla ni devolución');
   l.push('', '*Datos de envío*', `Nombre: ${d.nombre}`, `Ciudad: ${d.ciudad}`, `Cédula: ${d.cedula}`, `Celular: ${d.celular}`);
