@@ -1417,6 +1417,7 @@ html:has(:is(#pagEstudio, #pagCarrito, #pagListo):not([hidden])) .permiso { disp
    - estandar / personalizado: precios en COP, sin puntos.
    - cierre: opción marcada al abrir el pedido (nombre exacto de CIERRES).
    - sinCierre: true = el modelo no lleva cierre lateral.
+   - cierrePorCuero: cuero que solo se hace con un cierre; al elegirlo, el cierre cambia solo.
    - galeria: fotos extra que salen debajo de la principal: ['texto', 'archivo', opciones que se marcan al tocarla].
    - colores: colores propios del modelo cuando no son un cuero de la lista (por ejemplo, bitonos).
    - sinEstudio: cueros cuya foto no sirve para probar el logo.
@@ -1444,8 +1445,8 @@ const PRODUCTOS = [
     fotosSuela: { 'Suela Tres Tornillos': { 'Cuero Tabaco Petrolizado': 'img/onix-3t-petrolizado.webp', 'Cuero Negro': 'img/onix-3t-negro.webp', 'Cuero Miel': 'img/onix-3t-miel.webp' } },
     galeria: [['Tres Tornillos', 'img/onix-3t-petrolizado.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Tres Tornillos' }], ['Tres Tornillos negra', 'img/onix-3t-negro.webp', { cuero: 'Cuero Negro', suela: 'Suela Tres Tornillos' }], ['Tres Tornillos clara', 'img/onix-3t-miel.webp', { cuero: 'Cuero Miel', suela: 'Suela Tres Tornillos' }],
       ['Cordón claro', 'img/onix-miel-cordon.webp', { cuero: 'Cuero Miel', suela: 'Suela Atena' }], ['De lado', 'img/onix-3t-petrolizado-lado.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Tres Tornillos' }], ['Negra de lado', 'img/onix-3t-negro-lado.webp', { cuero: 'Cuero Negro', suela: 'Suela Tres Tornillos' }], ['Clara de lado', 'img/onix-3t-miel-lado.webp', { cuero: 'Cuero Miel', suela: 'Suela Tres Tornillos' }]],
-    sinEstudio: ['Cuero Tabaco Claro'],
-    fotos: { 'Cuero Tabaco Claro': 'img/onix-tabaco-claro.webp', 'Cuero Negro': 'img/onix-negro.webp', 'Cuero Miel': 'img/onix-miel.webp', 'Cuero Tabaco Petrolizado': 'img/onix-petrolizado.webp' },
+    sinEstudio: ['Cuero Tabaco Claro', 'Cuero Avellana', 'Cuero Arena'],
+    fotos: { 'Cuero Avellana': 'img/onix-avellana.webp', 'Cuero Arena': 'img/onix-arena.webp', 'Cuero Tabaco Claro': 'img/onix-tabaco-claro.webp', 'Cuero Negro': 'img/onix-negro.webp', 'Cuero Miel': 'img/onix-miel.webp', 'Cuero Tabaco Petrolizado': 'img/onix-petrolizado.webp' },
     gancho: 'Tu marca, tu hierro o tu nombre, en tu propia bota',
     desc: 'La bota que más se presta para hacerla tuya. Llévala limpia, para todos los días, o pruébale tu logo aquí mismo y mira cómo queda antes de pedirla.',
     tiene: ['Cordones y cierre lateral interno: la amarras una vez y te la pones con el cierre', 'Eliges suela: Atena o Tres Tornillos', 'Eliges cierre: con orejita o sin orejita', 'Puntera cosida y ojaletes metálicos', 'Bordado en 15 colores de hilo'],
@@ -1457,12 +1458,12 @@ const PRODUCTOS = [
     tiene: ['Cierre lateral metálico en tono bronce, a la vista', 'Cordones con ojaletes metálicos del mismo tono', 'Punta lisa, sin costuras encima', 'Costura en contraste y talón reforzado', 'Suela dentada color miel con vira cosida'],
     para: 'Salir, viajar y el uso diario con jean' },
   { id: 'onix-tres-tornillos', nombre: 'Ónix Tres Tornillos', cat: 'onix', estandar: 271000, personalizado: 309000, img: 'img/onix-3t-petrolizado.webp', cuero: 'Cuero Tabaco Petrolizado', estudio: true, grasa: true, etiqueta: 'Suela dentada', cierre: 'Sin orejita',
-    suela: 'Suela Tres Tornillos', soloSuela: true,
-    fotos: { 'Cuero Negro': 'img/onix-3t-negro.webp', 'Cuero Miel': 'img/onix-3t-miel.webp' },
-    galeria: [['De lado', 'img/onix-3t-petrolizado-lado.webp', { cuero: 'Cuero Tabaco Petrolizado' }], ['Negra', 'img/onix-3t-negro.webp', { cuero: 'Cuero Negro' }], ['Negra de lado', 'img/onix-3t-negro-lado.webp', { cuero: 'Cuero Negro' }], ['Clara', 'img/onix-3t-miel.webp', { cuero: 'Cuero Miel' }], ['Clara de lado', 'img/onix-3t-miel-lado.webp', { cuero: 'Cuero Miel' }]],
+    suela: 'Suela Tres Tornillos', soloSuela: true, sinEstudio: ['Cuero Coñac'], cierrePorCuero: { 'Cuero Coñac': 'Sin cierre lateral' },
+    fotos: { 'Cuero Negro': 'img/onix-3t-negro.webp', 'Cuero Miel': 'img/onix-3t-miel.webp', 'Cuero Coñac': 'img/onix-3t-conac-sin-cierre.webp' },
+    galeria: [['Coñac sin cierre', 'img/onix-3t-conac-sin-cierre.webp', { cuero: 'Cuero Coñac' }], ['De lado', 'img/onix-3t-petrolizado-lado.webp', { cuero: 'Cuero Tabaco Petrolizado' }], ['Negra', 'img/onix-3t-negro.webp', { cuero: 'Cuero Negro' }], ['Negra de lado', 'img/onix-3t-negro-lado.webp', { cuero: 'Cuero Negro' }], ['Clara', 'img/onix-3t-miel.webp', { cuero: 'Cuero Miel' }], ['Clara de lado', 'img/onix-3t-miel-lado.webp', { cuero: 'Cuero Miel' }]],
     gancho: 'La Ónix con la suela que se hace notar',
     desc: 'La misma Ónix que ya conoces, montada sobre la suela Tres Tornillos: dentada, gruesa y color miel. Se ve más ruda y también recibe tu logo.',
-    tiene: ['Suela Tres Tornillos dentada, color miel', 'Cordones y cierre lateral interno', 'Puntera cosida y doble costura en los costados', 'Tres colores: café, clara y negra', 'Espacio en la caña para bordar tu logo o tu nombre'],
+    tiene: ['Suela Tres Tornillos dentada, color miel', 'Cordones y cierre lateral interno, o solo cordones', 'Puntera cosida y doble costura en los costados', 'Café, clara y negra con cierre, o coñac sin cierre', 'Espacio en la caña para bordar tu logo o tu nombre'],
     para: 'Finca, trabajo y quien quiere una bota con presencia' },
   { id: 'onix-tres-tornillos-personalizada', nombre: 'Ónix Tres Tornillos Personalizada', cat: 'onix', estandar: 309000, personalizado: 309000, img: 'img/pedido-el-palmar-negra.webp', cuero: 'Cuero Negro', grasa: true, etiqueta: 'Nuevo', cierre: 'Sin orejita', siempreCustom: true,
     suela: 'Suela Tres Tornillos', soloSuela: true,
@@ -1490,15 +1491,25 @@ const PRODUCTOS = [
     tiene: ['El bordado ya está incluido en el precio', 'Se borda la pieza antes de armar, para que quede bien asentado', 'Cordones y cierre lateral interno', 'Eliges cuero, suela y cierre', 'Listas en 10 días hábiles'],
     para: 'Regalos, fincas con hierro propio y dotación de empresas' },
   { id: 'ts-horse-horus', nombre: 'TS Horse Horus', cat: 'botas', estandar: 420000, personalizado: 420000, img: 'img/ts-horse-horus-fucsia.webp', cuero: 'Cuero Tabaco Petrolizado', grasa: true, etiqueta: 'Edición insignia', sinCierre: true,
+    fotos: { 'Cuero Miel': 'img/ts-horse-horus-miel.webp', 'Cuero Negro': 'img/ts-horse-horus-negro.webp' },
+    galeria: [['Fucsia, de lado', 'img/ts-horse-horus-fucsia-lado.webp', { cuero: 'Cuero Tabaco Petrolizado' }], ['Miel', 'img/ts-horse-horus-miel.webp', { cuero: 'Cuero Miel' }], ['Negra', 'img/ts-horse-horus-negro.webp', { cuero: 'Cuero Negro' }]],
     gancho: 'La bota insignia de la casa',
     desc: 'La que se pone el que quiere que le pregunten por las botas. Bordado en el empeine, detalle tricolor y elástico lateral para ponértela sin pelear con cordones.',
-    tiene: ['Elástico lateral reforzado, sin cordones', 'Bordado artesanal en el empeine', 'Detalle con los colores de la bandera', 'Dos tiradores arriba para calzarla fácil', 'Vira natural cosida y suela dentada'],
+    tiene: ['Elástico lateral reforzado, sin cordones', 'Bordado artesanal en el empeine', 'Detalle con los colores de la bandera', 'Dos tiradores arriba para calzarla fácil', 'Vira natural cosida y suela dentada', 'Tres colores: café con fucsia, miel y negro con dorado'],
     para: 'Coleo, ferias, cabalgatas y ocasiones especiales' },
   { id: 'ts-trevor-puro-coleo', nombre: 'TS Trevor Puro Coleo', cat: 'botas', estandar: 381000, personalizado: 381000, img: 'img/ts-trevor-puro-coleo.webp', cuero: 'Cuero Tabaco Claro', grasa: true, etiqueta: 'Coleo y faena',
+    galeria: [['Cordón rosado', 'img/ts-trevor-rosado-angulo.webp', { cuero: 'Cuero Tabaco Claro' }], ['Rosado, de lado', 'img/ts-trevor-rosado.webp', { cuero: 'Cuero Tabaco Claro' }], ['Rosado, de frente', 'img/ts-trevor-rosado-frente.webp', { cuero: 'Cuero Tabaco Claro' }]],
     gancho: 'Hecha para el coleo y la faena',
     desc: 'Una bota firme para jornadas exigentes, con el emblema de coleo bordado en la lengüeta y el talón. Se nota de dónde viene.',
     tiene: ['Emblema COLEO bordado en lengüeta y talón', 'Doble vira para una base más firme', 'Cordones con ojaletes metálicos', 'Suela dentada de buen agarre', 'Se puede personalizar en la caña y el talón'],
     para: 'Coleadores, trabajo de campo y manga de coleo' },
+  { id: 'triar', nombre: 'Triar', cat: 'botas', estandar: 361000, personalizado: 361000, img: 'img/triar-miel.webp', cuero: 'Cuero Miel', grasa: true, etiqueta: 'Vaquera',
+    fotos: { 'Cuero Tabaco Petrolizado': 'img/triar-petrolizado.webp' },
+    galeria: [['Café con pespuntes', 'img/triar-petrolizado.webp', { cuero: 'Cuero Tabaco Petrolizado' }]],
+    gancho: 'Vaquera de caña media, con bordado que se nota',
+    desc: 'Corte vaquero con bordado en la caña y en el empeine. Escógela en miel, con herradura metálica, o en café con pespuntes.',
+    tiene: ['Caña media de corte vaquero', 'Bordado en la caña y en el empeine', 'Tiradores de cuero para calzarla fácil', 'En miel: herradura metálica y suela clara', 'En café: pespuntes vaqueros y cierre lateral'],
+    para: 'Ferias, cabalgatas y fiestas del llano' },
   { id: 'femm', nombre: 'Femm', cat: 'botas', estandar: 351000, personalizado: 371000, img: 'img/femm.webp', cuero: 'Cuero Coñac', grasa: true, etiqueta: 'Femenina',
     gancho: 'Con tu nombre y tu caballo',
     desc: 'Bota para mujer, delicada en los detalles y fuerte en el cuero. Lleva flecos en el empeine y la puedes pedir con tu nombre y un caballo bordado.',
@@ -1572,6 +1583,8 @@ const CUEROS = [
   { nombre: 'Cuero Tabaco Petrolizado', hex: '#332922', nota: 'Marrón café tostado · Brillo sutil', img: 'img/cuero-tabaco-petrolizado.webp' },
   { nombre: 'Cuero Coñac', hex: '#6e3c2c', nota: 'Marrón rojizo intenso · Satinado', img: 'img/cuero-conac.webp' },
   { nombre: 'Cuero Miel', hex: '#8c6343', nota: 'Tono miel cálido · Brillo suave', img: 'img/cuero-miel.webp' },
+  { nombre: 'Cuero Avellana', hex: '#ac6c3e', nota: 'Marrón claro cálido · Mate suave', img: 'img/cuero-avellana.webp' },
+  { nombre: 'Cuero Arena', hex: '#ba7e26', nota: 'Amarillo tostado con vetas · Mate', img: 'img/cuero-arena.webp' },
   { nombre: 'Cuero Negro', hex: '#232221', nota: 'Negro azabache · Brillo satinado', img: 'img/cuero-negro.webp' }
 ];
 const SUELAS = [
@@ -1582,6 +1595,8 @@ const CIERRES = [
   { nombre: 'Con orejita', nota: 'Mayor protección y ajuste', img: 'img/cierre-con-orejita.webp' },
   { nombre: 'Sin orejita', nota: 'Estilo clásico y limpio', img: 'img/cierre-sin-orejita.webp' }
 ];
+/* Solo en los modelos que tienen esa versión: se anota en cierrePorCuero */
+const SIN_CIERRE = { nombre: 'Sin cierre lateral', nota: 'Solo cordones, con ganchos metálicos', img: 'img/cierre-sin-cierre.webp' };
 /* ancho: proporción del dibujo del pie dentro de la bota */
 const HORMAS = [
   { nombre: 'Horma normal', nota: 'La medida de siempre para tu talla', ancho: 1 },
@@ -1671,14 +1686,14 @@ const estado = {
 /* La suela y el cierre solo se escogen en la Ónix; los demás modelos los traen fijos */
 const eligeAcabado = p => p.cat === 'onix';
 const suelasDe = p => p.soloSuela ? SUELAS.filter(x => x.nombre === p.suela) : SUELAS;
-const cierresDe = () => CIERRES;
+const cierresDe = p => p.cierrePorCuero ? [...CIERRES, SIN_CIERRE] : CIERRES;
 /* Versión liviana de cada foto (carpeta img/mini). Si agregas una foto sin versión mini, anótala aquí */
 const SIN_MINI = [];
 const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini/');
 const fotoEn = (p, cuero, suela) => p.fotosSuela?.[suela]?.[cuero] || p.fotos?.[cuero] || p.img;
 /* REFERENCIAS: el número de la foto es su lugar en esta lista (TS-01 es la primera).
    Las nuevas se agregan SIEMPRE al final para no cambiar los números. Se consultan en la página r/ */
-const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro', 'chelsea-bordado-tabaco', 'chelsea-bordado-conac', 'chelsea-bordado-negro', 'ercce-lisa', 'ercce-lisa-cierre', 'ercce-lisa-frente', 'pedido-el-palmar-negra'];
+const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro', 'chelsea-bordado-tabaco', 'chelsea-bordado-conac', 'chelsea-bordado-negro', 'ercce-lisa', 'ercce-lisa-cierre', 'ercce-lisa-frente', 'pedido-el-palmar-negra', 'onix-avellana', 'onix-arena', 'onix-3t-conac-sin-cierre', 'ts-horse-horus-miel', 'ts-horse-horus-negro', 'ts-horse-horus-fucsia-lado', 'ts-trevor-rosado-angulo', 'ts-trevor-rosado', 'ts-trevor-rosado-frente', 'triar-miel', 'triar-petrolizado'];
 const fotoItem = i => i.foto || fotoEn(producto(i.id), i.cuero, i.suela);
 /* IMAGEN DEL DISEÑO: la bota con el logo puesto, para el cuero y la suela de ese par */
 const claveArte = i => [i.arte, i.id, i.cuero, i.suela].join('|');
@@ -1775,7 +1790,7 @@ const hormaSVG = a => `<svg viewBox="0 0 320 200" role="img" aria-hidden="true">
   <g class="horma-pie" style="transform:scaleY(${a})"><path class="pie-f" d="M-112 0C-112-22-94-28-72-26C-38-23-10-22 18-32C46-41 74-39 84-26C92-12 92 14 84 26C70 38 40 38 14 32C-14 25-40 23-72 26C-94 28-112 22-112 0Z"/><ellipse class="pie-f" cx="101" cy="-20" rx="14" ry="11"/><ellipse class="pie-f" cx="103" cy="0" rx="9" ry="7"/><ellipse class="pie-f" cx="98" cy="14" rx="8" ry="6"/><ellipse class="pie-f" cx="90" cy="26" rx="7" ry="5.5"/><ellipse class="pie-f" cx="79" cy="35" rx="6" ry="5"/></g>
   </g></svg>`;
 const opFoto = (o, chica) => o.ancho ? hormaSVG(o.ancho) : o.img ? `<img src="${chica ? mini(o.img) : o.img}" width="760" height="475" alt="${esc(o.nombre)}" decoding="async">` : '<p>Pide la foto por WhatsApp</p>';
-const LISTAS = { suela: SUELAS, cierre: CIERRES, horma: HORMAS };
+const LISTAS = { suela: SUELAS, cierre: [...CIERRES, SIN_CIERRE], horma: HORMAS };
 const grupoFoto = (name, tipo, lista, elegido) => {
   const o = lista.find(x => x.nombre === elegido) || lista[0];
   return `<div class="grupo con-foto" data-tipo="${tipo}" role="radiogroup" aria-label="${tipo}">
@@ -2232,7 +2247,17 @@ function ponerArte(visor, u, limpia) {
 }
 
 let ultimoTotal = '';
+/* Hay cueros que solo se hacen con un cierre: al cambiar de cuero, el cierre se acomoda para que coincida con la foto */
+function acomodarCierre(p, form) {
+  if (!p.cierrePorCuero) return;
+  const cuero = form.elements.cuero.value, visor = $('#pedCuerpo .visor');
+  if (visor.dataset.cueroCierre === cuero) return;
+  visor.dataset.cueroCierre = cuero;
+  const va = p.cierrePorCuero[cuero] || (form.elements.cierre.value === SIN_CIERRE.nombre ? p.cierre : ''), op = va && [...form.querySelectorAll('[name="cierre"]')].find(x => x.value === va);
+  if (op && !op.checked) { op.checked = true; op.dispatchEvent(new Event('change', { bubbles: true })); }
+}
 function actualizarPedido() {
+  acomodarCierre(estado.actual, $('#formPedido'));
   const i = leerPedido(), p = estado.actual, form = $('#formPedido');
   const c = calcular([i], form.elements.pago?.value);
   const visor = $('#pedCuerpo .visor'), pinta = i.cuero + '|' + i.suela;
@@ -2959,7 +2984,7 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.datase
 
 /* ---------- CARRUSEL DE LA PORTADA ----------
    La bota sale en vertical y la siguiente entra al mismo tiempo. Cambia el orden o quita modelos aquí. */
-const CARRUSEL = ['lowely', 'onix-tres-tornillos-personalizada', 'ts-horse-horus', 'botin-chelsea-bordado', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
+const CARRUSEL = ['lowely', 'onix-tres-tornillos-personalizada', 'ts-horse-horus', 'botin-chelsea-bordado', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'triar', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
 {
   const carro = $('#carro'), marco = carro.parentElement, CADA = 3800, total = CARRUSEL.length, CURVA = 'cubic-bezier(.22,1,.36,1)', ancha = matchMedia('(min-width: 768px)');
   /* Fondo claro según el cuero de cada bota */
