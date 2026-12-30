@@ -27,7 +27,7 @@
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="img/bota-cierre-dorado.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/onix-palmar-miel-fucsia.webp" type="image/webp" fetchpriority="high">
 
 <!-- Fuentes: se cargan sin bloquear la página. Las de bordado NO van aquí: las pide el estudio al abrirse -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -554,7 +554,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--leather-pri
 @media (min-width: 700px) {
   .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 18px; }
   .bento:not(.filtrado) .grande { grid-row: span 2; }
-  .bento:not(.filtrado) .grande .foto { flex: 1; aspect-ratio: auto; min-height: 0; }
+  .bento:not(.filtrado) .grande .foto { flex: 1; aspect-ratio: auto; min-height: 0; background: #f9f9f9; }
+  .bento:not(.filtrado) .grande .foto img { object-fit: contain; }
   .bento:not(.filtrado) .grande h3 { font-size: 34px; }
   .cat-cabeza { grid-template-columns: 1fr minmax(240px, 340px); align-items: end; }
   .filtros { grid-column: 1 / -1; margin-inline: 0; padding-inline: 5px; }
@@ -999,9 +1000,9 @@ html:has(:is(#pagEstudio, #pagCarrito, #pagListo):not([hidden])) .permiso { disp
          La primera foto va aquí para que aparezca de inmediato; las demás las agrega el JS -->
     <div class="hero-foto" role="region" aria-roledescription="carrusel" aria-label="Modelos Terra Sabana">
       <div class="carro" id="carro">
-        <button class="lamina" type="button" data-accion="pedir" data-id="lowely">
-          <img src="img/bota-cierre-dorado.webp" width="1000" height="1000" fetchpriority="high" alt="Bota Lowely con cierre metálico a la vista">
-          <span class="lamina-pie"><b>Lowely</b><span class="num">$360.000 COP</span></span>
+        <button class="lamina" type="button" data-accion="pedir" data-id="onix-personalizadas">
+          <img src="img/onix-palmar-miel-fucsia.webp" width="1000" height="1000" fetchpriority="high" alt="Bota Ónix personalizada con el logo de Ganadería El Palmar">
+          <span class="lamina-pie"><b>Ónix Personalizadas</b><span class="num">$350.000 COP</span></span>
         </button>
       </div>
       <div class="carro-ctl">
@@ -1441,7 +1442,18 @@ const LEGAL = { nombre: '', nit: '', direccion: '', correo: '' };
 const URL_TIENDA = location.hostname === 'terrasabana.com.co' ? location.origin + '/' : 'https://terrasabana.com.co/';
 
 const PRODUCTOS = [
-  { id: 'onix-sin-personalizar', nombre: 'Ónix Sin Personalizar', cat: 'onix', estandar: 350000, personalizado: 350000, envioIncluido: true, img: 'img/onix-conac.webp', cuero: 'Cuero Coñac', estudio: true, etiqueta: 'Prueba tu logo', cierre: 'Con orejita', tam: 'grande',
+  { id: 'onix-personalizadas', nombre: 'Ónix Personalizadas', cat: 'onix', estandar: 350000, personalizado: 350000, envioIncluido: true, img: 'img/onix-palmar-miel-fucsia.webp', cuero: 'Cuero Miel', etiqueta: 'La del anuncio', cierre: 'Con orejita', siempreCustom: true, tam: 'grande',
+    suela: 'Suela Atena',
+    fotos: { 'Cuero Tabaco Claro': 'img/onix-palmar-cafe.webp', 'Cuero Tabaco Petrolizado': 'img/onix-palmar-chocolate.webp' },
+    fotosSuela: { 'Suela Tres Tornillos': { 'Cuero Tabaco Petrolizado': 'img/pedido-los-acasios.webp' } },
+    galeria: [['El Palmar café', 'img/onix-palmar-cafe.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['El Palmar oscura', 'img/onix-palmar-chocolate.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }], ['Costura fucsia', 'img/onix-costura-fucsia.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }], ['Yoly y Fabi', 'img/onix-personalizadas.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }],
+      ['Rancho M&M', 'img/pedido-rancho-mm.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }], ['Quiroga', 'img/pedido-quiroga.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['El Palmar', 'img/pedido-el-palmar.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }],
+      ['Castro', 'img/pedido-castro.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }], ['Fabricasti', 'img/onix-fabricasti.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['La Cotiza', 'img/pedido-la-cotiza.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['Floral', 'img/pedido-floral.webp', { cuero: 'Cuero Miel', suela: 'Suela Atena' }]],
+    gancho: 'Nadie más va a tener una igual',
+    desc: 'Escoge un diseño del taller como punto de partida o mándanos el tuyo: hierro, apellido, finca o empresa. Lo bordamos en la pieza de cuero antes de armar la bota.',
+    tiene: ['El bordado ya está incluido en el precio', 'Se borda la pieza antes de armar, para que quede bien asentado', 'Cordones y cierre lateral interno', 'Eliges cuero, suela y cierre', 'Listas en 10 días hábiles'],
+    para: 'Regalos, fincas con hierro propio y dotación de empresas' },
+  { id: 'onix-sin-personalizar', nombre: 'Ónix Sin Personalizar', cat: 'onix', estandar: 350000, personalizado: 350000, envioIncluido: true, img: 'img/onix-conac.webp', cuero: 'Cuero Coñac', estudio: true, etiqueta: 'Prueba tu logo', cierre: 'Con orejita',
     suela: 'Suela Atena',
     fotosSuela: { 'Suela Tres Tornillos': { 'Cuero Tabaco Petrolizado': 'img/onix-3t-petrolizado.webp', 'Cuero Negro': 'img/onix-3t-negro.webp', 'Cuero Miel': 'img/onix-3t-miel.webp' } },
     galeria: [['Tres Tornillos', 'img/onix-3t-petrolizado.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Tres Tornillos' }], ['Tres Tornillos negra', 'img/onix-3t-negro.webp', { cuero: 'Cuero Negro', suela: 'Suela Tres Tornillos' }], ['Tres Tornillos clara', 'img/onix-3t-miel.webp', { cuero: 'Cuero Miel', suela: 'Suela Tres Tornillos' }],
@@ -1481,16 +1493,6 @@ const PRODUCTOS = [
     desc: 'Bota de caña alta y sin cordones, con la caña lisa para que el bordado sea el protagonista. Te la pones y sales.',
     tiene: ['Caña alta sin cordones', 'Espacio amplio en la caña para tu hierro, iniciales o figura', 'Doble costura en contraste', 'Suela dentada color miel con vira cosida', 'Dos colores: coñac y negro'],
     para: 'Ganaderos, cabalgatas, ferias y fiestas del llano' },
-  { id: 'onix-personalizadas', nombre: 'Ónix Personalizadas', cat: 'onix', estandar: 350000, personalizado: 350000, envioIncluido: true, img: 'img/onix-personalizadas.webp', cuero: 'Cuero Tabaco Claro', etiqueta: 'Más pedida', cierre: 'Con orejita', siempreCustom: true,
-    suela: 'Suela Atena',
-    fotos: { 'Cuero Tabaco Petrolizado': 'img/pedido-castro.webp', 'Cuero Miel': 'img/pedido-floral.webp' },
-    fotosSuela: { 'Suela Tres Tornillos': { 'Cuero Tabaco Petrolizado': 'img/pedido-los-acasios.webp' } },
-    galeria: [['Rancho M&M', 'img/pedido-rancho-mm.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }], ['Quiroga', 'img/pedido-quiroga.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['El Palmar', 'img/pedido-el-palmar.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }],
-      ['Castro', 'img/pedido-castro.webp', { cuero: 'Cuero Tabaco Petrolizado', suela: 'Suela Atena' }], ['Fabricasti', 'img/onix-fabricasti.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['La Cotiza', 'img/pedido-la-cotiza.webp', { cuero: 'Cuero Tabaco Claro', suela: 'Suela Atena' }], ['Floral', 'img/pedido-floral.webp', { cuero: 'Cuero Miel', suela: 'Suela Atena' }]],
-    gancho: 'Nadie más va a tener una igual',
-    desc: 'Escoge un diseño del taller como punto de partida o mándanos el tuyo: hierro, apellido, finca o empresa. Lo bordamos en la pieza de cuero antes de armar la bota.',
-    tiene: ['El bordado ya está incluido en el precio', 'Se borda la pieza antes de armar, para que quede bien asentado', 'Cordones y cierre lateral interno', 'Eliges cuero, suela y cierre', 'Listas en 10 días hábiles'],
-    para: 'Regalos, fincas con hierro propio y dotación de empresas' },
   { id: 'ts-horse-horus', nombre: 'TS Horse Horus', cat: 'botas', estandar: 420000, personalizado: 420000, img: 'img/ts-horse-horus-fucsia.webp', cuero: 'Cuero Tabaco Petrolizado', etiqueta: 'Edición insignia', sinCierre: true,
     fotos: { 'Cuero Miel': 'img/ts-horse-horus-miel.webp', 'Cuero Negro': 'img/ts-horse-horus-negro.webp' },
     galeria: [['Fucsia, de lado', 'img/ts-horse-horus-fucsia-lado.webp', { cuero: 'Cuero Tabaco Petrolizado' }], ['Miel', 'img/ts-horse-horus-miel.webp', { cuero: 'Cuero Miel' }], ['Negra', 'img/ts-horse-horus-negro.webp', { cuero: 'Cuero Negro' }]],
@@ -1628,6 +1630,7 @@ const RESENAS = [
 ];
 /* Vitrina de diseños. id = modelo que se abre al tocarla; vacío = pregunta por WhatsApp */
 const REALES = [
+  { titulo: 'El Palmar, hierro y corona', nota: 'Ónix en Cuero Miel, costura fucsia', img: 'img/onix-palmar-miel-fucsia.webp', id: 'onix-personalizadas' },
   { titulo: 'El Palmar a color', nota: 'Ónix Tres Tornillos negra, logo a todo color', img: 'img/pedido-el-palmar-negra.webp', id: 'onix-tres-tornillos-personalizada' },
   { titulo: 'Rancho M&M', nota: 'Ónix, escudo y corona dorados', img: 'img/pedido-rancho-mm.webp', id: 'onix-personalizadas' },
   { titulo: 'Yoly y Fabi', nota: 'Ónix, caballo dorado', img: 'img/onix-personalizadas.webp', id: 'onix-personalizadas' },
@@ -1694,7 +1697,7 @@ const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini
 const fotoEn = (p, cuero, suela) => p.fotosSuela?.[suela]?.[cuero] || p.fotos?.[cuero] || p.img;
 /* REFERENCIAS: el número de la foto es su lugar en esta lista (TS-01 es la primera).
    Las nuevas se agregan SIEMPRE al final para no cambiar los números. Se consultan en la página r/ */
-const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro', 'chelsea-bordado-tabaco', 'chelsea-bordado-conac', 'chelsea-bordado-negro', 'ercce-lisa', 'ercce-lisa-cierre', 'ercce-lisa-frente', 'pedido-el-palmar-negra', 'onix-avellana', 'onix-arena', 'onix-3t-conac-sin-cierre', 'ts-horse-horus-miel', 'ts-horse-horus-negro', 'ts-horse-horus-fucsia-lado', 'ts-trevor-rosado-angulo', 'ts-trevor-rosado', 'ts-trevor-rosado-frente', 'triar-miel', 'triar-petrolizado'];
+const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro', 'chelsea-bordado-tabaco', 'chelsea-bordado-conac', 'chelsea-bordado-negro', 'ercce-lisa', 'ercce-lisa-cierre', 'ercce-lisa-frente', 'pedido-el-palmar-negra', 'onix-avellana', 'onix-arena', 'onix-3t-conac-sin-cierre', 'ts-horse-horus-miel', 'ts-horse-horus-negro', 'ts-horse-horus-fucsia-lado', 'ts-trevor-rosado-angulo', 'ts-trevor-rosado', 'ts-trevor-rosado-frente', 'triar-miel', 'triar-petrolizado', 'onix-palmar-miel-fucsia', 'onix-palmar-cafe', 'onix-palmar-chocolate', 'onix-costura-fucsia'];
 const fotoItem = i => i.foto || fotoEn(producto(i.id), i.cuero, i.suela);
 /* IMAGEN DEL DISEÑO: la bota con el logo puesto, para el cuero y la suela de ese par */
 const claveArte = i => [i.arte, i.id, i.cuero, i.suela].join('|');
@@ -2992,7 +2995,7 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.datase
 
 /* ---------- CARRUSEL DE LA PORTADA ----------
    La bota sale en vertical y la siguiente entra al mismo tiempo. Cambia el orden o quita modelos aquí. */
-const CARRUSEL = ['lowely', 'onix-tres-tornillos-personalizada', 'ts-horse-horus', 'botin-chelsea-bordado', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'triar', 'ercce', 'hart', 'suansi', 'blakart', 'onix-personalizadas'];
+const CARRUSEL = ['onix-personalizadas', 'lowely', 'onix-tres-tornillos-personalizada', 'ts-horse-horus', 'botin-chelsea-bordado', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'triar', 'ercce', 'hart', 'suansi', 'blakart'];
 {
   const carro = $('#carro'), marco = carro.parentElement, CADA = 3800, total = CARRUSEL.length, CURVA = 'cubic-bezier(.22,1,.36,1)', ancha = matchMedia('(min-width: 768px)');
   /* Fondo claro según el cuero de cada bota */
