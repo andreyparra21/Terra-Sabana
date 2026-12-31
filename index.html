@@ -1428,6 +1428,7 @@ html:has(:is(#pagEstudio, #pagCarrito, #pagListo):not([hidden])) .permiso { disp
    - fotosSuela: foto según la suela y el cuero. suela: la que abre marcada.
    - fotos: fotos del mismo modelo en otros cueros (la foto cambia al tocar el color).
    - siempreCustom: true = la referencia siempre es personalizada.
+   - tallas: [desde, hasta] = solo si el modelo tiene tallas distintas a las de siempre.
    ================================================================== */
 const TELEFONO = '573125962533';
 /* RECEPTOR DE PEDIDOS: pega aquí la dirección de tu aplicación web de Google (termina en /exec).
@@ -1464,6 +1465,13 @@ const PRODUCTOS = [
     desc: 'La bota que más se presta para hacerla tuya. Llévala limpia, para todos los días, o pruébale tu logo aquí mismo y mira cómo queda antes de pedirla.',
     tiene: ['Cordones y cierre lateral interno: la amarras una vez y te la pones con el cierre', 'Eliges suela: Atena o Tres Tornillos', 'Eliges cierre: con orejita o sin orejita', 'Puntera cosida y ojaletes metálicos', 'Bordado en 15 colores de hilo'],
     para: 'Ganaderías, empresas, equipos de trabajo y regalos con nombre' },
+  { id: 'bebe-king', nombre: 'Botas para Bebé King', cat: 'botas', estandar: 350000, personalizado: 350000, envioIncluido: true, img: 'img/bebe-king-rosada.webp', cuero: 'Cuero Coñac', etiqueta: 'Para bebés', cierre: 'Sin orejita', siempreCustom: true, tallas: [20, 33], principal: 'Suela rosada', pista: 'Su nombre y la figura: caballo, toro u otra',
+    fotos: { 'Cuero Tabaco Claro': 'img/bebe-king-miel.webp' },
+    galeria: [['Suela color miel', 'img/bebe-king-miel.webp', { cuero: 'Cuero Tabaco Claro' }]],
+    gancho: 'Sus primeras botas, con su nombre',
+    desc: 'Las botas de los grandes, hechas a la medida de los más chiquitos. Llevan su nombre y su figura grabados en el cuero, y la suela King de dos tonos.',
+    tiene: ['El nombre y la figura grabados ya están incluidos en el precio', 'Suela King bicolor: con rosado o con miel', 'Cordones y cierre lateral, para ponérselas fácil', 'Se hacen desde la talla 20', 'Listas en 10 días hábiles'],
+    para: 'El primer año, cabalgatas en familia y regalos con nombre' },
   /* estandar: 0 = sin precio todavía: se muestra y se pregunta por WhatsApp. Al poner los precios se puede pedir como los demás */
   { id: 'lowely', nombre: 'Lowely', cat: 'botas', estandar: 360000, personalizado: 360000, img: 'img/bota-cierre-dorado.webp', cuero: 'Cuero Tabaco Petrolizado', etiqueta: 'Nuevo', cierre: 'Sin orejita',
     gancho: 'El cierre que se deja ver',
@@ -1697,7 +1705,7 @@ const mini = src => SIN_MINI.includes(src) ? src : src.replace('img/', 'img/mini
 const fotoEn = (p, cuero, suela) => p.fotosSuela?.[suela]?.[cuero] || p.fotos?.[cuero] || p.img;
 /* REFERENCIAS: el número de la foto es su lugar en esta lista (TS-01 es la primera).
    Las nuevas se agregan SIEMPRE al final para no cambiar los números. Se consultan en la página r/ */
-const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro', 'chelsea-bordado-tabaco', 'chelsea-bordado-conac', 'chelsea-bordado-negro', 'ercce-lisa', 'ercce-lisa-cierre', 'ercce-lisa-frente', 'pedido-el-palmar-negra', 'onix-avellana', 'onix-arena', 'onix-3t-conac-sin-cierre', 'ts-horse-horus-miel', 'ts-horse-horus-negro', 'ts-horse-horus-fucsia-lado', 'ts-trevor-rosado-angulo', 'ts-trevor-rosado', 'ts-trevor-rosado-frente', 'triar-miel', 'triar-petrolizado', 'onix-palmar-miel-fucsia', 'onix-palmar-cafe', 'onix-palmar-chocolate', 'onix-costura-fucsia', 'onix-conac-oscuro', 'onix-negra-sport'];
+const REFS = ['onix-3t-miel', 'onix-3t-miel-lado', 'onix-3t-negro', 'onix-3t-negro-lado', 'onix-3t-petrolizado', 'onix-3t-petrolizado-lado', 'onix-conac', 'onix-miel', 'onix-miel-cordon', 'onix-negro', 'onix-petrolizado', 'onix-tabaco-claro', 'bota-cierre-dorado', 'hart2-conac', 'hart2-conac-lado', 'hart2-conac-suela', 'hart2-detalle', 'hart2-negro', 'hart2-negro-lado', 'hart2-negro-suela', 'onix-fabricasti', 'onix-personalizadas', 'pedido-castro', 'pedido-el-palmar', 'pedido-floral', 'pedido-la-cotiza', 'pedido-los-acasios', 'pedido-quiroga', 'pedido-rancho-mm', 'ts-horse-horus-fucsia', 'ts-trevor-puro-coleo', 'femm', 'suansi', 'ercce', 'ercce-un-tono', 'chelsea-bitono', 'chelsea-ts', 'hart', 'hart-colores', 'hart-miel', 'hart-tabaco-claro', 'pedido-hart-tp', 'magnate-conac', 'magnate-miel', 'magnate-negro', 'magnate-rubio', 'magnate-ts', 'riat', 'riat-negro', 'riat-petrolizado', 'rustico-negro', 'rustico-petrolizado', 'rustico-ts', 'blakart-bedoya', 'blakart-conac', 'blakart-miel', 'blakart-negro', 'chelsea-bordado-tabaco', 'chelsea-bordado-conac', 'chelsea-bordado-negro', 'ercce-lisa', 'ercce-lisa-cierre', 'ercce-lisa-frente', 'pedido-el-palmar-negra', 'onix-avellana', 'onix-arena', 'onix-3t-conac-sin-cierre', 'ts-horse-horus-miel', 'ts-horse-horus-negro', 'ts-horse-horus-fucsia-lado', 'ts-trevor-rosado-angulo', 'ts-trevor-rosado', 'ts-trevor-rosado-frente', 'triar-miel', 'triar-petrolizado', 'onix-palmar-miel-fucsia', 'onix-palmar-cafe', 'onix-palmar-chocolate', 'onix-costura-fucsia', 'onix-conac-oscuro', 'onix-negra-sport', 'bebe-king-rosada', 'bebe-king-miel'];
 const fotoItem = i => i.foto || fotoEn(producto(i.id), i.cuero, i.suela);
 /* IMAGEN DEL DISEÑO: la bota con el logo puesto, para el cuero y la suela de ese par */
 const claveArte = i => [i.arte, i.id, i.cuero, i.suela].join('|');
@@ -2032,11 +2040,13 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
   const p = producto(id);
   if (!p) return;
   if (!p.estandar) { abrirWhatsApp(`Hola Terra Sabana, quiero saber el precio de la bota ${p.nombre}.`); return; }
+  const antes = estado.actual;
   estado.actual = p;
   const g = estado.gustos, suelas = suelasDe(p), cierres = cierresDe(p);
   const valido = (lista, ...v) => v.find(x => lista.some(o => o.nombre === x)) || lista[0].nombre;
+  const [tMin, tMax] = p.tallas || [TALLAS.min, TALLAS.max], tIni = p.tallas ? tMin : TALLAS.inicial, deOtro = antes && antes.id !== id && !!antes.tallas !== !!p.tallas;
   const s = {
-    talla: previo.talla || TALLAS.inicial,
+    talla: previo.talla >= tMin && previo.talla <= tMax && !deOtro ? previo.talla : tIni,
     cuero: valido(coloresDe(p), previo.cuero, g.cuero, p.cuero),
     suela: eligeAcabado(p) ? valido(suelas, previo.suela, g.suela, p.suela) : '',
     cierre: eligeAcabado(p) ? valido(cierres, previo.cierre, g.cierre, p.cierre) : '',
@@ -2044,7 +2054,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
     custom: p.siempreCustom || !!previo.custom,
     nota: previo.nota || '', pie: previo.pie || '', cant: previo.cant || 1
   };
-  const tallas = Array.from({ length: TALLAS.max - TALLAS.min + 1 }, (_, i) => TALLAS.min + i);
+  const tallas = Array.from({ length: tMax - tMin + 1 }, (_, i) => tMin + i);
   const extra = p.personalizado - p.estandar;
 
   $('#pedCuerpo').innerHTML = `
@@ -2053,7 +2063,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
       <p class="ped-gancho">${esc(p.gancho)}</p>
       <p class="ped-precio"><b class="num">${cop(p.siempreCustom ? p.personalizado : p.estandar)}</b> <span id="pedArranque">${arranque(p, p.siempreCustom)}</span></p>
       <button class="btn btn-cuero ir-talla" type="button" data-accion="ir-talla">Elegir talla y pedir</button></div>
-    <div class="visor"><figure class="foto foto-pedido" style="background:#f6f6f6 url('${mini(fotoEn(p, s.cuero, s.suela))}') 50% 50% / cover"><img src="${fotoEn(p, s.cuero, s.suela)}" alt="${esc(p.nombre)}" width="1080" height="1080"></figure>${p.galeria ? `<p class="gal-tit">Más fotos y colores</p><div class="galeria" role="group" aria-label="Más fotos de ${esc(p.nombre)}"><button type="button" data-foto="" data-n="-1" aria-pressed="true"><img alt="" width="520" height="520" decoding="async">${p.cat === 'onix' && !p.soloSuela ? 'Suela Atena' : 'Principal'}</button>${p.galeria.map(([t, f], n) => `<button type="button" data-foto="${f}" data-n="${n}" aria-pressed="false"><img src="${mini(f)}" alt="" width="520" height="520" decoding="async">${esc(t)}</button>`).join('')}</div>` : ''}</div>
+    <div class="visor"><figure class="foto foto-pedido" style="background:#f6f6f6 url('${mini(fotoEn(p, s.cuero, s.suela))}') 50% 50% / cover"><img src="${fotoEn(p, s.cuero, s.suela)}" alt="${esc(p.nombre)}" width="1080" height="1080"></figure>${p.galeria ? `<p class="gal-tit">Más fotos y colores</p><div class="galeria" role="group" aria-label="Más fotos de ${esc(p.nombre)}"><button type="button" data-foto="" data-n="-1" aria-pressed="true"><img alt="" width="520" height="520" decoding="async">${p.principal || (p.cat === 'onix' && !p.soloSuela ? 'Suela Atena' : 'Principal')}</button>${p.galeria.map(([t, f], n) => `<button type="button" data-foto="${f}" data-n="${n}" aria-pressed="false"><img src="${mini(f)}" alt="" width="520" height="520" decoding="async">${esc(t)}</button>`).join('')}</div>` : ''}</div>
     ${coloresDe(p).length > 1 ? `<div class="grupo" role="radiogroup" aria-label="Color">
       <p class="titulo">Toca un color para verlo</p>
       ${cuerosHTML('cuero', s.cuero, coloresDe(p))}
@@ -2082,7 +2092,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
       </div></div>`}
     <div class="grupo" id="zonaCustom">
       ${p.estudio ? `<p class="aviso" id="pedDiseno"></p><button class="btn" type="button" data-accion="estudio" id="pedEstudio"></button>` : ''}
-      <label class="campo">¿Qué quieres personalizar?<textarea name="nota" maxlength="220" placeholder="Nombre, hierro, colores de hilo">${esc(s.nota)}</textarea></label>
+      <label class="campo">¿Qué quieres personalizar?<textarea name="nota" maxlength="220" placeholder="${p.pista || 'Nombre, hierro, colores de hilo'}">${esc(s.nota)}</textarea></label>
       <p class="aviso">Revisa bien la talla: los pares personalizados no tienen cambio de talla ni devolución. La garantía por defectos sí los cubre. <a href="#cambios">Ver condiciones</a></p>
     </div>
     <div>${[...(eligeAcabado(p) ? [['Suela', 'suela', suelas, s.suela], ['Cierre', 'cierre', cierres, s.cierre]] : []), ['Horma', 'horma', HORMAS, s.horma]].map(([t, k, l, v]) => `
@@ -2108,7 +2118,7 @@ function abrirPedido(id, previo = {}, reemplaza = false) {
   /* Deja listas las versiones livianas de los otros cueros para que el cambio sea inmediato */
   Object.values(p.fotos || {}).forEach(f => { new Image().src = mini(f); });
   const caja = $('.tallas'), t = $('.tallas input:checked').parentElement;
-  caja.scrollLeft = t.offsetLeft - caja.clientWidth / 2 + t.offsetWidth / 2;
+  caja.scrollLeft += t.getBoundingClientRect().left - caja.getBoundingClientRect().left - caja.clientWidth / 2 + t.offsetWidth / 2;
 }
 
 /* Revisa los datos y explica en español qué falta, junto al campo */
@@ -2995,7 +3005,7 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = enlaceWA(a.datase
 
 /* ---------- CARRUSEL DE LA PORTADA ----------
    La bota sale en vertical y la siguiente entra al mismo tiempo. Cambia el orden o quita modelos aquí. */
-const CARRUSEL = ['onix-personalizadas', 'lowely', 'onix-tres-tornillos-personalizada', 'ts-horse-horus', 'botin-chelsea-bordado', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'triar', 'ercce', 'hart', 'suansi', 'blakart'];
+const CARRUSEL = ['onix-personalizadas', 'lowely', 'bebe-king', 'onix-tres-tornillos-personalizada', 'ts-horse-horus', 'botin-chelsea-bordado', 'onix-tres-tornillos', 'hart-version-2', 'onix-sin-personalizar', 'riat', 'botin-ts-chelsea', 'femm', 'magnate-ts', 'ts-trevor-puro-coleo', 'rustico-ts', 'triar', 'ercce', 'hart', 'suansi', 'blakart'];
 {
   const carro = $('#carro'), marco = carro.parentElement, CADA = 3800, total = CARRUSEL.length, CURVA = 'cubic-bezier(.22,1,.36,1)', ancha = matchMedia('(min-width: 768px)');
   /* Fondo claro según el cuero de cada bota */
